@@ -212,6 +212,8 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import axios from 'axios'
+import { usePage } from '@inertiajs/vue3'
+import { useDatabaseActions } from '@/composables/useDatabaseActions'
 import { 
   Box, Database, Plus, RefreshCw, ExternalLink, Pencil, Trash2, X, Zap, FolderOpen, FileText,
   Users, Shield, KeyRound, Lock, FileEdit, ClipboardList, Activity, Server, AlertTriangle, Clock

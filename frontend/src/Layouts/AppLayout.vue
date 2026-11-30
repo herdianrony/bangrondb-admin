@@ -239,7 +239,7 @@ import axios from 'axios'
 import {
   LayoutDashboard, Database, FileText, FolderOpen,
   Users, Shield, KeyRound, Lock, ShieldCheck,
-  FileEdit, ClipboardList, Activity, Settings, LayoutTemplate, Image as ImageIcon, Settings2, Wrench, Palette, Blocks,
+  FileEdit, ClipboardList, Activity, Settings, LayoutTemplate, Image as ImageIcon, Settings2, Wrench, Palette, Blocks, Inbox, ShoppingCart,
   Box, Menu, X, Plus, ChevronRight, ChevronDown, Search, LogOut, LogIn
 } from 'lucide-vue-next'
 import ToastContainer from '@/Components/ToastContainer.vue'
@@ -355,6 +355,16 @@ function openCreateDb(){
 
 const isActive = (href)=> href==='/' ? window.location.pathname==='/' : window.location.pathname.startsWith(href)
 const isColActive = (db,col)=> window.location.pathname===`/databases/${db}/collections/${col}`
+const navCls = (href)=> isActive(href)
+  ? 'nav-item !bg-indigo-500/10 !text-indigo-200 border border-indigo-500/20'
+  : 'nav-item'
+const can = (action)=>{
+  const role = userRole.value
+  if (role === 'superadmin' || role === 'admin') return true
+  if (action === 'create' && ['editor','user'].includes(role)) return true
+  return false
+}
+const showAccess = computed(()=> accessNav.value.length > 0)
 
 // command palette results – RBAC filtered
 const cmdResults = computed(()=>{
