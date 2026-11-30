@@ -18,7 +18,7 @@
       <div class="card">
         <h3 class="font-semibold mb-2 text-error flex items-center gap-2"><AlertTriangle :size="16" /> Force Delete</h3>
         <textarea v-model="filter2" rows="4" class="input font-mono text-sm">{ "status": "banned" }</textarea>
-        <button class="badge-danger w-full mt-2 text-center cursor-pointer" @click="forceDelete"><Trash2 :size="16" class="inline" /> Force Delete Permanent</button>
+        <button class="badge badge-error w-full mt-2 text-center cursor-pointer" @click="forceDelete"><Trash2 :size="16" class="inline" /> Force Delete Permanent</button>
       </div>
     </div>
     <pre class="code-block">{{ out }}</pre>

@@ -5,7 +5,7 @@
       <template #default>
         <div class="flex items-center justify-between mb-5">
           <h3 class="font-bold text-lg text-base-content">New Database</h3>
-          <button class="btn-ghost-sm" @click="actions.state.showCreate = false">
+          <button class="btn btn-ghost btn-sm" @click="actions.state.showCreate = false">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -23,7 +23,7 @@
           </p>
         </div>
         <div class="flex justify-end gap-2 pt-2 border-t border-base-300/40">
-          <button class="btn-ghost" @click="actions.state.showCreate = false">Cancel</button>
+          <button class="btn btn-ghost" @click="actions.state.showCreate = false">Cancel</button>
           <button class="btn" :disabled="actions.state.busy" @click="actions.submitCreate()">
             <Loader2 v-if="actions.state.busy" class="w-4 h-4 animate-spin" />
             <Plus v-else class="w-4 h-4" />Create
@@ -37,7 +37,7 @@
       <template #default>
         <div class="flex items-center justify-between mb-5">
           <h3 class="font-bold text-lg text-base-content">Rename Database</h3>
-          <button class="btn-ghost-sm" @click="actions.state.showRename = false">
+          <button class="btn btn-ghost btn-sm" @click="actions.state.showRename = false">
             <X class="w-4 h-4" />
           </button>
         </div>
@@ -55,7 +55,7 @@
           </p>
         </div>
         <div class="flex justify-end gap-2 pt-2 border-t border-base-300/40">
-          <button class="btn-ghost" @click="actions.state.showRename = false">Cancel</button>
+          <button class="btn btn-ghost" @click="actions.state.showRename = false">Cancel</button>
           <button class="btn" :disabled="actions.state.busy" @click="actions.submitRename()">
             <Loader2 v-if="actions.state.busy" class="w-4 h-4 animate-spin" />
             <Pencil v-else class="w-4 h-4" />Rename
@@ -79,8 +79,8 @@
           </div>
         </div>
         <div class="flex justify-end gap-2">
-          <button class="btn-ghost-sm" @click="actions.state.showDrop = false">Cancel</button>
-          <button class="btn-sm !bg-error hover:!bg-error" :disabled="actions.state.busy" @click="actions.submitDrop()">
+          <button class="btn btn-ghost btn-sm" @click="actions.state.showDrop = false">Cancel</button>
+          <button class="btn btn-sm !bg-error hover:!bg-error" :disabled="actions.state.busy" @click="actions.submitDrop()">
             <Loader2 v-if="actions.state.busy" class="w-3.5 h-3.5 animate-spin" />
             <Trash2 v-else class="w-3.5 h-3.5" />Delete
           </button>

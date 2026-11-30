@@ -16,7 +16,7 @@
             {{ authUser.username || authUser.sub }} · {{ (authUser.roles||[]).join(',') }}
           </span>
           <span v-else class="badge">guest</span>
-          <button v-if="authToken" class="btn-ghost-sm" @click="logout">
+          <button v-if="authToken" class="btn btn-ghost btn-sm" @click="logout">
             <LogOut :size="14" class="inline mr-1" /> Logout
           </button>
         </div>
@@ -29,12 +29,12 @@
         <button class="btn btn-sm" @click="doLogin">
           <LogIn :size="14" class="inline mr-1" /> Sign In
         </button>
-        <button class="btn-ghost btn-sm" @click="doRegister">Register</button>
+        <button class="btn btn-ghost btn-sm" @click="doRegister">Register</button>
       </div>
       <div v-else class="text-xs text-base-content/70 mt-2 break-all flex items-center gap-2">
         <span>Token: {{ authToken.slice(0,60) }}…</span>
-        <button class="btn-ghost-sm" @click="copyToken" title="Copy token"><Copy :size="14" /></button>
-        <button class="btn-ghost-sm" @click="testMe" title="Test /auth/me">
+        <button class="btn btn-ghost btn-sm" @click="copyToken" title="Copy token"><Copy :size="14" /></button>
+        <button class="btn btn-ghost btn-sm" @click="testMe" title="Test /auth/me">
           <Play :size="14" class="inline mr-1" /> /auth/me
         </button>
       </div>
@@ -47,7 +47,7 @@
           <input v-model="db" class="input input-sm w-36" placeholder="app"/></div>
         <div><label class="section-label">Collection</label>
           <input v-model="col" class="input input-sm w-44" placeholder="users"/></div>
-        <button class="btn-ghost btn-sm" @click="load">
+        <button class="btn btn-ghost btn-sm" @click="load">
           <RefreshCw :size="14" class="inline mr-1" /> Load ACL
         </button>
         <button class="btn btn-sm" @click="save">
@@ -72,7 +72,7 @@
       <div class="card lg:col-span-2">
         <h3 class="font-semibold mb-3">Roles & Permissions</h3>
         <div class="table-container">
-        <table class="data-table">
+        <table class="table table-zebra table-sm data-table">
           <thead>
             <tr>
               <th class="text-left">Role</th>
@@ -192,7 +192,7 @@
           <h3 class="font-semibold">API Keys</h3>
         </div>
         <div class="table-container">
-          <table class="data-table">
+          <table class="table table-zebra table-sm data-table">
             <thead>
               <tr><th class="text-left">Key</th><th>Roles</th><th></th></tr>
             </thead>
@@ -201,7 +201,7 @@
                 <td class="font-mono">{{ k.key }}</td>
                 <td>{{ (k.roles||[]).join(', ') }}</td>
                 <td class="text-right">
-                  <button @click="acl.api_keys.splice(i,1)" class="btn-ghost-sm text-error" title="Delete">
+                  <button @click="acl.api_keys.splice(i,1)" class="btn btn-ghost btn-sm text-error" title="Delete">
                     <X :size="14" />
                   </button>
                 </td>
@@ -212,10 +212,10 @@
         <div class="flex gap-2 mt-2">
           <input v-model="newApiKey" placeholder="sk_..." class="input input-sm flex-1"/>
           <input v-model="newApiRoles" placeholder="roles" class="input input-sm w-32"/>
-          <button class="btn-ghost btn-sm" @click="addApiKey">
+          <button class="btn btn-ghost btn-sm" @click="addApiKey">
             <Plus :size="14" class="inline mr-1" /> Add
           </button>
-          <button class="btn-ghost btn-sm" @click="genApiKey">
+          <button class="btn btn-ghost btn-sm" @click="genApiKey">
             <RefreshCw :size="14" class="inline mr-1" /> Generate
           </button>
         </div>
@@ -227,12 +227,12 @@
             <FileText :size="16" class="text-primary" />
             <h3 class="font-semibold">Audit Log</h3>
           </div>
-          <button class="btn-ghost-sm" @click="loadAudit" title="Refresh">
+          <button class="btn btn-ghost btn-sm" @click="loadAudit" title="Refresh">
             <RefreshCw :size="14" />
           </button>
         </div>
         <div class="table-container max-h-64 overflow-auto text-[11px]">
-          <table class="data-table w-full">
+          <table class="table table-zebra table-sm data-table w-full">
             <thead>
               <tr>
                 <th class="text-left">time</th><th>user</th><th>action</th><th>target</th><th>status</th>
@@ -245,7 +245,7 @@
                 <td class="font-mono">{{ a.action }}</td>
                 <td>{{ a.db }}<span v-if="a.collection">.{{a.collection}}</span></td>
                 <td>
-                  <span :class="a.status==='ok' || a.status==='allowed' ? 'badge badge-success' : a.status==='forbidden' ? 'badge badge-danger' : 'badge badge-warning'">
+                  <span :class="a.status==='ok' || a.status==='allowed' ? 'badge badge-success' : a.status==='forbidden' ? 'badge badge-error' : 'badge badge-warning'">
                     {{ a.status }}
                   </span>
                 </td>

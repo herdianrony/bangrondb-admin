@@ -21,23 +21,23 @@
           <input v-model="col" placeholder="users" class="input w-44"/>
         </div>
         <div class="flex gap-2">
-          <button class="btn-ghost" @click="loadSchema">Load Schema</button>
+          <button class="btn btn-ghost" @click="loadSchema">Load Schema</button>
           <button class="btn flex items-center gap-2" @click="saveSchema">
             <Save :size="16" />
             Save Schema
           </button>
-          <button class="btn-ghost-sm" @click="loadPreset('task')">Load Task Example</button>
+          <button class="btn btn-ghost btn-sm" @click="loadPreset('task')">Load Task Example</button>
         </div>
         <div class="ml-auto flex gap-2 text-xs">
-          <button :class="tab==='builder' ? 'btn' : 'btn-ghost'" @click="tab='builder'" class="flex items-center gap-1">
+          <button :class="tab==='builder' ? 'btn' : 'btn btn-ghost'" @click="tab='builder'" class="flex items-center gap-1">
             <Puzzle :size="14" />
             Builder
           </button>
-          <button :class="tab==='json' ? 'btn' : 'btn-ghost'" @click="tab='json'" class="flex items-center gap-1">
+          <button :class="tab==='json' ? 'btn' : 'btn btn-ghost'" @click="tab='json'" class="flex items-center gap-1">
             <FileJson :size="14" />
             JSON
           </button>
-          <button :class="tab==='validate' ? 'btn' : 'btn-ghost'" @click="tab='validate'" class="flex items-center gap-1">
+          <button :class="tab==='validate' ? 'btn' : 'btn btn-ghost'" @click="tab='validate'" class="flex items-center gap-1">
             <Check :size="14" />
             Validate
           </button>

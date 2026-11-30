@@ -13,9 +13,9 @@
             <span class="text-base-content/55"> • {{ rules.type }}</span>
           </span>
           <span class="flex gap-2">
-            <span v-if="rules.unique" class="badge-warning">UNIQUE</span>
+            <span v-if="rules.unique" class="badge badge-warning">UNIQUE</span>
             <span v-if="rules.readonly" class="badge">readonly</span>
-            <span v-if="rules.relation" class="badge-info flex items-center gap-1"><Link :size="10"/> relation</span>
+            <span v-if="rules.relation" class="badge badge-info flex items-center gap-1"><Link :size="10"/> relation</span>
           </span>
         </label>
 
@@ -27,7 +27,7 @@
               {{ opt.label }}
             </option>
           </select>
-          <button type="button" class="btn-ghost-sm" @click="loadRelation(field, rules)" title="Reload relation"><RefreshCw :size="14"/></button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="loadRelation(field, rules)" title="Reload relation"><RefreshCw :size="14"/></button>
         </div>
 
         <!-- ENUM with badge colors -->
@@ -63,7 +63,7 @@
           </div>
           <div class="flex gap-2">
             <input v-model="tagInputs[field]" @keydown.enter.prevent="addTag(field)" class="input flex-1" placeholder="add tag + Enter"/>
-            <button type="button" class="btn-ghost-sm" @click="addTag(field)"><Plus :size="14"/></button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="addTag(field)"><Plus :size="14"/></button>
           </div>
         </div>
 

@@ -1,13 +1,11 @@
 <template>
   <Teleport to="body">
-    <Transition name="modal">
-      <div v-if="modelValue" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div class="fixed inset-0 bg-base-100/80 backdrop-blur-sm" @click="closable && close()"></div>
-        <div class="relative card w-full animate-scale-in" :class="maxWidthClass">
-          <slot :close="close" />
-        </div>
+    <div v-if="modelValue" class="modal modal-open" role="dialog" aria-modal="true">
+      <div class="modal-box w-full" :class="maxWidthClass">
+        <slot :close="close" />
       </div>
-    </Transition>
+      <div class="modal-backdrop" @click="closable && close()"></div>
+    </div>
   </Teleport>
 </template>
 
@@ -19,9 +17,7 @@ const props = defineProps({
   closable: { type: Boolean, default: true },
   maxWidth: { type: String, default: 'max-w-sm' },
 })
-
 const emit = defineEmits(['update:modelValue', 'close'])
-
 const maxWidthClass = props.maxWidth
 
 function close() {
@@ -29,18 +25,11 @@ function close() {
   emit('update:modelValue', false)
   emit('close')
 }
+function onKey(e) { if (e.key === 'Escape') close() }
 
-function onKey(e) {
-  if (e.key === 'Escape') close()
-}
-
-watch(
-  () => props.modelValue,
-  (open) => {
-    if (open) window.addEventListener('keydown', onKey)
-    else window.removeEventListener('keydown', onKey)
-  }
-)
-
+watch(() => props.modelValue, (open) => {
+  if (open) window.addEventListener('keydown', onKey)
+  else window.removeEventListener('keydown', onKey)
+})
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>

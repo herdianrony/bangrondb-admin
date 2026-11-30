@@ -5,7 +5,7 @@
       <div class="flex gap-3 flex-wrap">
         <input v-model="db" class="input w-40" placeholder="db"/>
         <input v-model="col" class="input w-48" placeholder="collection"/>
-        <button class="btn-ghost flex items-center gap-2" @click="load"><RefreshCw :size="16" /> Load Config</button>
+        <button class="btn btn-ghost flex items-center gap-2" @click="load"><RefreshCw :size="16" /> Load Config</button>
         <button class="btn flex items-center gap-2" @click="save"><Save :size="16" /> Save</button>
       </div>
     </div>

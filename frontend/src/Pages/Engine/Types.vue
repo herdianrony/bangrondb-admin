@@ -48,7 +48,7 @@
         <div class="card">
           <div v-if="dataList.data.length===0" class="text-center py-12 text-base-content/55 text-sm">Belum ada data untuk tipe ini.</div>
           <div v-else class="overflow-x-auto">
-            <table class="w-full text-sm">
+            <table class="table table-zebra table-sm w-full">
               <thead>
                 <tr class="text-left text-[11px] uppercase tracking-wider text-base-content/55 border-b border-base-300/40">
                   <th v-for="f in fieldNames" :key="f" class="px-3 py-2 font-medium">{{ f }}</th>

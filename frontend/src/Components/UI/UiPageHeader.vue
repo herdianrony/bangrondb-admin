@@ -1,33 +1,18 @@
 <template>
-  <div class="mb-6">
-    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-      <div class="flex items-start gap-3 min-w-0">
-        <div v-if="icon" 
-          class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary border border-primary grid place-items-center flex-shrink-0 mt-0.5">
-          <component :is="icon" :size="18" class="text-primary" />
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-[20px] sm:text-[22px] font-[700] tracking-tight text-base-content flex items-center gap-2 flex-wrap">
-            {{ title }}
-            <slot name="badge" />
-          </h1>
-          <p v-if="description" class="text-base-content/70 text-[13px] mt-1 max-w-2xl">
-            {{ description }}
-          </p>
-          <!-- breadcrumbs slot -->
-          <div v-if="$slots.breadcrumbs" class="mt-2">
-            <slot name="breadcrumbs" />
-          </div>
-        </div>
+  <div class="mb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+    <div class="flex items-start gap-3 min-w-0">
+      <div v-if="icon" class="grid size-10 shrink-0 place-items-center rounded-box bg-primary text-primary-content">
+        <component :is="icon" :size="18" />
       </div>
-      <div v-if="$slots.actions" class="flex items-center gap-2 flex-shrink-0">
-        <slot name="actions" />
+      <div class="min-w-0">
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2 flex-wrap">
+          {{ title }}<slot name="badge" />
+        </h1>
+        <p v-if="description" class="text-sm text-base-content/65 mt-1 max-w-2xl">{{ description }}</p>
+        <div v-if="$slots.breadcrumbs" class="mt-2"><slot name="breadcrumbs" /></div>
       </div>
     </div>
-    <!-- meta / info bar -->
-    <div v-if="$slots.meta" class="mt-3 text-[11px] text-base-content/55">
-      <slot name="meta" />
-    </div>
+    <div v-if="$slots.actions" class="flex items-center gap-2 shrink-0"><slot name="actions" /></div>
   </div>
 </template>
 

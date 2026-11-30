@@ -122,14 +122,14 @@
           <div class="flex gap-2">
             <a
               :href="`/app/documents?db=${db}&col=${col.name}`"
-              class="btn-ghost-sm flex-1 text-center flex items-center justify-center gap-1.5"
+              class="btn btn-ghost btn-sm flex-1 text-center flex items-center justify-center gap-1.5"
             >
               <ExternalLink class="w-3.5 h-3.5" />
               Documents
             </a>
             <a
               :href="`/app/schema?db=${db}&col=${col.name}`"
-              class="btn-ghost-sm flex-1 text-center flex items-center justify-center gap-1.5"
+              class="btn btn-ghost btn-sm flex-1 text-center flex items-center justify-center gap-1.5"
             >
               <Pencil class="w-3.5 h-3.5" />
               Edit Schema
@@ -176,7 +176,7 @@
             </h3>
             <p class="text-xs text-base-content/55 mt-1">Create in <span class="font-mono text-base-content/70">{{ db }}</span></p>
           </div>
-          <button class="btn-ghost-sm" @click="closeCreateModal">
+          <button class="btn btn-ghost btn-sm" @click="closeCreateModal">
             <X class="w-4 h-4" />
           </button>
         </div>

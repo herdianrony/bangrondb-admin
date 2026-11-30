@@ -15,7 +15,7 @@
         <button v-if="!installed" class="btn flex items-center gap-2" @click="installCms" :disabled="busy">
           <Download :size="15" /> Install CMS
         </button>
-        <button class="btn-ghost flex items-center gap-2" @click="loadAll" :disabled="busy">
+        <button class="btn btn-ghost flex items-center gap-2" @click="loadAll" :disabled="busy">
           <RefreshCw :size="14" :class="{ 'animate-spin': busy }" /> Refresh
         </button>
         <button class="btn flex items-center gap-2" @click="newPage" :disabled="!installed">
@@ -67,8 +67,8 @@
             <div class="flex items-center justify-between mb-3">
               <h2 class="text-sm font-semibold text-base-content">{{ form._id ? 'Edit Halaman' : 'Halaman Baru' }}</h2>
               <div class="flex gap-2">
-                <button class="btn-ghost-sm" @click="cancelEdit">Batal</button>
-                <button class="btn-sm flex items-center gap-1.5" @click="save" :disabled="busy"><Save :size="13" /> Simpan Draft</button>
+                <button class="btn btn-ghost btn-sm" @click="cancelEdit">Batal</button>
+                <button class="btn btn-sm flex items-center gap-1.5" @click="save" :disabled="busy"><Save :size="13" /> Simpan Draft</button>
               </div>
             </div>
             <div class="grid sm:grid-cols-2 gap-3">
@@ -252,9 +252,9 @@ function iconFor(name) {
 }
 function statusClass(s) {
   return ({
-    published: 'badge-success', draft: 'badge-warning',
-    scheduled: 'badge-info', archived: 'badge-ghost'
-  })[s] || 'badge-ghost'
+    published: 'badge badge-success', draft: 'badge badge-warning',
+    scheduled: 'badge badge-info', archived: 'badge badge-ghost'
+  })[s] || 'badge badge-ghost'
 }
 function formatDate(v) {
   if (!v) return '—'

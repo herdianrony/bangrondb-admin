@@ -11,10 +11,10 @@
       <div class="card">
         <div class="flex justify-between items-center mb-2">
           <h3 class="font-semibold">Active Refresh Tokens</h3>
-          <button class="btn-ghost-sm" @click="load"><RefreshCw :size="14" /></button>
+          <button class="btn btn-ghost btn-sm" @click="load"><RefreshCw :size="14" /></button>
         </div>
         <div class="table-container">
-          <table class="data-table">
+          <table class="table table-zebra table-sm data-table">
             <thead>
               <tr><th class="text-left">JTI</th><th>User</th><th>Expires</th><th></th></tr>
             </thead>
@@ -24,7 +24,7 @@
                 <td>{{ t.username || t.user_id }}</td>
                 <td>{{ new Date(t.exp*1000).toLocaleString() }}</td>
                 <td>
-                  <button class="btn-ghost-sm badge-danger" @click="revoke(t.jti)" title="Revoke">
+                  <button class="btn btn-ghost btn-sm badge badge-error" @click="revoke(t.jti)" title="Revoke">
                     <AlertTriangle :size="14" class="inline mr-1" /> revoke
                   </button>
                 </td>
@@ -36,10 +36,10 @@
       <div class="card">
         <div class="flex justify-between items-center mb-2">
           <h3 class="font-semibold">Blacklist</h3>
-          <button class="btn-ghost-sm" @click="loadBL"><RefreshCw :size="14" /></button>
+          <button class="btn btn-ghost btn-sm" @click="loadBL"><RefreshCw :size="14" /></button>
         </div>
         <div class="table-container">
-          <table class="data-table">
+          <table class="table table-zebra table-sm data-table">
             <thead>
               <tr><th class="text-left">JTI</th><th>Reason</th><th>Revoked</th></tr>
             </thead>

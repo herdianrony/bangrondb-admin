@@ -12,7 +12,7 @@
     <div class="card flex gap-3 items-end flex-wrap">
       <input v-model="db" class="input w-56" placeholder="database name"/>
       <button class="btn flex items-center gap-2" @click="load"><Heart :size="16" /> Check Health</button>
-      <button class="btn-ghost flex items-center gap-2" @click="vacuum"><HardDrive :size="16" /> Vacuum</button>
+      <button class="btn btn-ghost flex items-center gap-2" @click="vacuum"><HardDrive :size="16" /> Vacuum</button>
       <span class="badge" v-if="last">updated {{ last }}</span>
     </div>
     <div class="grid md:grid-cols-3 gap-4" v-if="health.metrics">

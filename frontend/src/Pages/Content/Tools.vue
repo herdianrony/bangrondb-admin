@@ -64,7 +64,7 @@
           <div><label class="section-label">Collection</label><input v-model="impCol" class="input text-sm" placeholder="posts" /></div>
           <div><label class="section-label">JSON (array dokumen)</label><textarea v-model="impJson" class="input text-xs font-mono" rows="8" placeholder='[{"title":"Contoh"}]'></textarea></div>
           <label class="flex items-center gap-2 text-xs text-base-content/70 cursor-pointer"><input type="checkbox" v-model="impReplace" class="rounded" /> Timpa data lama</label>
-          <button class="btn-sm flex items-center gap-1.5" @click="doImport"><Upload :size="13" /> Import</button>
+          <button class="btn btn-sm flex items-center gap-1.5" @click="doImport"><Upload :size="13" /> Import</button>
         </div>
       </div>
     </div>
@@ -93,7 +93,7 @@
         <select v-model="dbName" class="input text-sm w-36"><option v-for="d in dbs" :key="d" :value="d">{{ d }}</option></select>
         <select v-model="colName" class="input text-sm w-40"><option v-for="c in collections" :key="c" :value="c">{{ c }}</option></select>
         <input v-model="docId" class="input text-sm w-52" placeholder="document _id" />
-        <button class="btn-ghost-sm" @click="loadRevisions">Muat</button>
+        <button class="btn btn-ghost btn-sm" @click="loadRevisions">Muat</button>
       </div>
       <div v-for="r in revisions" :key="r._id" class="flex items-center gap-3 px-3 py-2 rounded-lg border border-base-300/40 bg-base-300/20 mb-1.5">
         <span class="text-xs font-mono text-primary">v{{ r.revision }}</span>

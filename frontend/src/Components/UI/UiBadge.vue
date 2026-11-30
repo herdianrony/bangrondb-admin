@@ -1,29 +1,28 @@
 <template>
-  <span :class="badgeClass">
-    <slot />
-  </span>
+  <span :class="badgeClass"><slot /></span>
 </template>
 
 <script setup>
 import { computed } from 'vue'
+
 const props = defineProps({
-  color: { type: String, default: 'slate' }, // slate, indigo, emerald, amber, red, violet
-  size: { type: String, default: 'md' } // sm, md
+  color: { type: String, default: 'neutral' }, // neutral | primary | secondary | accent | info | success | warning | error
+  size: { type: String, default: 'md' }, // xs | sm | md | lg
 })
-const badgeClass = computed(()=>{
-  const base = 'inline-flex items-center font-[550] border rounded-full'
-  const sizes = {
-    sm: 'text-[9px] px-1.5 py-0.5',
-    md: 'text-[10px] px-2 py-0.5'
-  }
-  const colors = {
-    slate: 'bg-base-300/30 text-base-content border-base-300/50',
-    indigo: 'bg-primary text-primary border-primary',
-    emerald: 'bg-success text-success border-success',
-    amber: 'bg-warning text-warning border-warning',
-    red: 'bg-error text-error border-error',
-    violet: 'bg-secondary text-secondary border-secondary',
-  }
-  return [base, sizes[props.size], colors[props.color] || colors.slate].join(' ')
-})
+const colors = {
+  slate: 'badge badge-ghost',
+  neutral: 'badge-neutral',
+  indigo: 'badge-primary',
+  primary: 'badge-primary',
+  secondary: 'badge-secondary',
+  violet: 'badge-secondary',
+  emerald: 'badge badge-success',
+  success: 'badge badge-success',
+  amber: 'badge badge-warning',
+  warning: 'badge badge-warning',
+  red: 'badge-error',
+  error: 'badge-error',
+}
+const sizes = { sm: 'badge-sm', xs: 'badge-xs', md: '', lg: 'badge-lg' }
+const badgeClass = computed(() => ['badge', colors[props.color] ?? 'badge badge-ghost', sizes[props.size] ?? ''].filter(Boolean).join(' '))
 </script>

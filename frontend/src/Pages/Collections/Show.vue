@@ -3,7 +3,7 @@
     <!-- Breadcrumb & Header -->
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3 min-w-0">
-        <a :href="`/databases/${db}`" class="btn-ghost-sm !p-2 flex-shrink-0" title="Back to Database">
+        <a :href="`/databases/${db}`" class="btn btn-ghost btn-sm !p-2 flex-shrink-0" title="Back to Database">
           <ArrowLeft class="w-4 h-4" />
         </a>
         <div class="min-w-0">
@@ -45,7 +45,7 @@
             onlyTrashed
           </label>
         </div>
-        <button class="btn-ghost-sm" @click="showFilters = !showFilters" :class="{ '!bg-primary !border-primary !text-primary': showFilters }">
+        <button class="btn btn-ghost btn-sm" @click="showFilters = !showFilters" :class="{ '!bg-primary !border-primary !text-primary': showFilters }">
           <Filter class="w-3.5 h-3.5" />
           <span class="hidden sm:inline">Filters</span>
         </button>

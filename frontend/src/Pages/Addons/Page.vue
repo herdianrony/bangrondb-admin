@@ -14,10 +14,10 @@
         </div>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button v-for="a in (page.actions || [])" :key="a.action" class="btn-ghost-sm" @click="runAction(a)">
+        <button v-for="a in (page.actions || [])" :key="a.action" class="btn btn-ghost btn-sm" @click="runAction(a)">
           <component :is="iconFor(a.icon)" :size="13" /> {{ a.label }}
         </button>
-        <button v-if="page.collection" class="btn-ghost-sm" @click="load"><RefreshCw :size="13" :class="{ 'animate-spin': busy }" /> Refresh</button>
+        <button v-if="page.collection" class="btn btn-ghost btn-sm" @click="load"><RefreshCw :size="13" :class="{ 'animate-spin': busy }" /> Refresh</button>
       </div>
     </div>
 
@@ -39,7 +39,7 @@
       </div>
       <div v-if="filtered.length===0" class="text-center py-12 text-base-content/55 text-sm">Belum ada data.</div>
       <div v-else class="overflow-x-auto">
-        <table class="w-full text-sm">
+        <table class="table table-zebra table-sm w-full">
           <thead>
             <tr class="text-left text-[11px] uppercase tracking-wider text-base-content/55 border-b border-base-300/40">
               <th v-for="f in columns" :key="f.name" class="px-3 py-2 font-medium">{{ f.label || f.name }}</th>

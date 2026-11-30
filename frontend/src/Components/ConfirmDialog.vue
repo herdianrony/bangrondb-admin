@@ -1,22 +1,16 @@
 <template>
   <AppModal :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)" @close="$emit('cancel')">
-    <template #default>
-      <div class="flex items-start gap-3 mb-4">
-        <div v-if="danger" class="w-10 h-10 rounded-xl bg-error border border-error grid place-items-center flex-shrink-0">
-          <AlertTriangle class="w-5 h-5 text-error" />
-        </div>
-        <div class="min-w-0 flex-1 pt-1">
-          <h3 class="font-bold text-base-content text-sm">{{ title }}</h3>
-          <p v-if="message" class="text-xs text-base-content/70 mt-1 whitespace-pre-line">{{ message }}</p>
-        </div>
+    <div role="alert" class="alert" :class="danger ? 'alert-error' : 'alert-info'">
+      <AlertTriangle class="size-5 shrink-0" />
+      <div class="min-w-0">
+        <h3 class="font-bold">{{ title }}</h3>
+        <p v-if="message" class="text-sm opacity-80 whitespace-pre-line">{{ message }}</p>
       </div>
-      <div class="flex justify-end gap-2">
-        <button class="btn-ghost-sm" @click="$emit('cancel')">Batal</button>
-        <button :class="danger ? 'btn-sm !bg-error hover:!bg-error' : 'btn-sm'" @click="$emit('confirm')">
-          {{ confirmText }}
-        </button>
-      </div>
-    </template>
+    </div>
+    <div class="modal-action">
+      <button class="btn btn-ghost" @click="$emit('cancel')">Batal</button>
+      <button class="btn" :class="danger ? 'btn-error' : 'btn-primary'" @click="$emit('confirm')">{{ confirmText }}</button>
+    </div>
   </AppModal>
 </template>
 
@@ -24,13 +18,12 @@
 import { AlertTriangle } from '@lucide/vue'
 import AppModal from '@/Components/AppModal.vue'
 
-const props = defineProps({
+defineProps({
   modelValue: { type: Boolean, default: false },
   title: { type: String, default: 'Konfirmasi' },
   message: { type: String, default: '' },
   confirmText: { type: String, default: 'OK' },
   danger: { type: Boolean, default: false },
 })
-
-const emit = defineEmits(['update:modelValue', 'confirm', 'cancel'])
+defineEmits(['update:modelValue', 'confirm', 'cancel'])
 </script>

@@ -3,7 +3,7 @@
     <!-- ═══ Breadcrumb & Header ═══ -->
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3 min-w-0">
-        <a href="/app/collections" class="btn-ghost-sm !p-2 flex-shrink-0" title="Back to Collections">
+        <a href="/app/collections" class="btn btn-ghost btn-sm !p-2 flex-shrink-0" title="Back to Collections">
           <ArrowLeft class="w-4 h-4" />
         </a>
         <div class="min-w-0">
@@ -91,7 +91,7 @@
 
         <!-- Filter toggle -->
         <button
-          class="btn-ghost-sm flex items-center gap-1.5"
+          class="btn btn-ghost btn-sm flex items-center gap-1.5"
           :class="{ '!bg-primary !border-primary !text-primary': showFilters }"
           @click="showFilters = !showFilters"
         >
@@ -172,7 +172,7 @@
         {{ activeFilterCount }} filter{{ activeFilterCount > 1 ? 's' : '' }}
         <button @click="clearAllFilters" class="ml-1 hover:text-base-content"><X class="w-3 h-3 inline" /></button>
       </span>
-      <span v-if="relationFields.length" class="badge badge-violet">
+      <span v-if="relationFields.length" class="badge badge-secondary">
         <Link class="w-3 h-3 mr-1" />
         {{ relationFields.length }} relation{{ relationFields.length > 1 ? 's' : '' }}
       </span>

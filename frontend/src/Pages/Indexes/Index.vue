@@ -15,7 +15,7 @@
       <input v-model="field" placeholder="field e.g. email / address.city" class="input flex-1"/>
       <input v-model="idxName" placeholder="index name (optional)" class="input w-48"/>
       <button class="btn flex items-center gap-2" @click="create"><Plus :size="16" /> Create Index</button>
-      <button class="btn-ghost flex items-center gap-2" @click="load"><RefreshCw :size="16" /> Refresh</button>
+      <button class="btn btn-ghost flex items-center gap-2" @click="load"><RefreshCw :size="16" /> Refresh</button>
     </div>
     <div class="card">
       <h3 class="font-semibold mb-2 flex items-center gap-2"><Zap :size="18" class="text-warning" /> Indexes</h3>

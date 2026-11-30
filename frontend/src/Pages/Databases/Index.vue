@@ -21,7 +21,7 @@
         <Plus class="w-4 h-4" />
         Create DB
       </button>
-      <button class="btn-ghost" @click="load">
+      <button class="btn btn-ghost" @click="load">
         <RefreshCw class="w-4 h-4" />
         Refresh
       </button>
@@ -42,14 +42,14 @@
           <span class="badge">SQLite</span>
         </div>
         <div class="flex gap-2">
-          <button class="btn-ghost-sm flex-1" @click="openDb(db)">
+          <button class="btn btn-ghost btn-sm flex-1" @click="openDb(db)">
             <ExternalLink class="w-3.5 h-3.5" />
             Open
           </button>
-          <button class="btn-ghost-sm" @click="renameDb(db)">
+          <button class="btn btn-ghost btn-sm" @click="renameDb(db)">
             <Pencil class="w-3.5 h-3.5" />
           </button>
-          <button class="btn-ghost-sm !text-error !border-error/40 hover:!bg-error/20" @click="drop(db)">
+          <button class="btn btn-ghost btn-sm !text-error !border-error/40 hover:!bg-error/20" @click="drop(db)">
             <Trash2 class="w-3.5 h-3.5" />
           </button>
         </div>

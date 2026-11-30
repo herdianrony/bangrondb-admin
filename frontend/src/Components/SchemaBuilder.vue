@@ -43,7 +43,7 @@
         </button>
       </div>
       <!-- Right actions -->
-      <button class="btn-ghost-sm" @click="$emit('import')"><Code2 :size="13" /> Import</button>
+      <button class="btn btn-ghost btn-sm" @click="$emit('import')"><Code2 :size="13" /> Import</button>
       <button class="btn-ghost-sm" @click="copyJson"><ClipboardCopy :size="13" /> Salin</button>
     </div>
 

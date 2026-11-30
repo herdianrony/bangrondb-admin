@@ -8,7 +8,7 @@
         <h1 class="text-2xl font-bold tracking-tight text-base-content">Themes</h1>
         <p class="text-base-content/55 text-sm mt-0.5">Aktifkan tema, ubah opsi, dan lihat hasil render halaman</p>
       </div>
-      <a href="/t/tentang" target="_blank" class="ml-auto btn-ghost-sm flex items-center gap-1.5"><ExternalLink :size="13" /> Lihat situs</a>
+      <a href="/t/tentang" target="_blank" class="ml-auto btn btn-ghost btn-sm flex items-center gap-1.5"><ExternalLink :size="13" /> Lihat situs</a>
     </div>
 
     <div class="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">

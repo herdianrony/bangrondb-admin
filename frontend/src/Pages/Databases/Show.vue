@@ -2,7 +2,7 @@
   <div class="space-y-5 animate-fade-in">
     <!-- Breadcrumb -->
     <div class="flex items-center gap-3">
-      <a href="/" class="btn-ghost-sm !p-2 flex-shrink-0" title="Back to Dashboard">
+      <a href="/" class="btn btn-ghost btn-sm !p-2 flex-shrink-0" title="Back to Dashboard">
         <ArrowLeft class="w-4 h-4" />
       </a>
       <div class="min-w-0">
@@ -19,7 +19,7 @@
           <Plus class="w-4 h-4" />
           <span class="hidden sm:inline">New Collection</span>
         </button>
-        <button class="btn-ghost" @click="load">
+        <button class="btn btn-ghost" @click="load">
           <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
         </button>
       </div>

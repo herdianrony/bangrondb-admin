@@ -14,7 +14,7 @@
     <div class="card">
       <div class="text-sm text-base-content flex items-center gap-2">
         Hooks loaded from API for <code>{{ db }}/{{ col }}</code>:
-        <button class="btn-ghost-sm flex items-center gap-1" @click="load"><RefreshCw :size="14" /> Load</button>
+        <button class="btn btn-ghost btn-sm flex items-center gap-1" @click="load"><RefreshCw :size="14" /> Load</button>
       </div>
       <pre class="code-block mt-2">{{ out }}</pre>
     </div>

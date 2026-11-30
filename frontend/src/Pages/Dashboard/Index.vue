@@ -16,20 +16,18 @@
           <Plus class="w-4 h-4" />
           <span class="hidden sm:inline">New Database</span>
         </button>
-        <button class="btn-ghost" @click="load">
+        <button class="btn btn-ghost" @click="load">
           <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
         </button>
       </div>
     </div>
 
     <!-- KPIs -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="kpi-card" v-for="k in kpis" :key="k.label">
-        <div class="flex items-center gap-2 text-base-content/55 mb-2">
-          <component :is="k.icon" class="w-4 h-4" />
-          <span class="text-xs font-medium">{{ k.label }}</span>
-        </div>
-        <div class="text-2xl font-bold text-base-content tracking-tight">{{ k.value }}</div>
+    <div class="stats stats-vertical shadow w-full lg:stats-horizontal">
+      <div class="stat" v-for="k in kpis" :key="k.label">
+        <div class="stat-figure text-primary"><component :is="k.icon" class="w-5 h-5" /></div>
+        <div class="stat-title">{{ k.label }}</div>
+        <div class="stat-value text-3xl">{{ k.value }}</div>
       </div>
     </div>
 
@@ -37,15 +35,13 @@
     <div class="flex items-center justify-between bg-base-300/30/40 border border-base-300/50 rounded-2xl px-4 py-3 text-sm">
       <div>
         Hi, <b class="text-base-content">{{ username }}</b> 
-        <span class="ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold"
+        <span class="badge badge-sm ml-2"
           :class="{
-            'bg-error text-error': role==='superadmin',
-            'bg-warning text-warning': role==='admin',
-            'bg-blue-500/10 text-blue-300': role==='editor',
-            'bg-slate-700 text-base-content': !['superadmin','admin','editor'].includes(role)
-          }">
-          {{ role }}
-        </span>
+            'badge-error': role==='superadmin',
+            'badge badge-warning': role==='admin',
+            'badge badge-info': role==='editor',
+            'badge badge-ghost': !['superadmin','admin','editor'].includes(role)
+          }">{{ role }}</span>
         <span class="text-base-content/55 ml-3 text-xs">Login: {{ auth?.login_at ? new Date(auth.login_at*1000).toLocaleString() : '-' }}</span>
       </div>
       <div class="text-[11px] text-base-content/55 hidden md:block">
@@ -92,7 +88,7 @@
           <a href="/audit" class="text-[11px] text-primary hover:underline">view all →</a>
         </div>
         <div class="overflow-auto max-h-64">
-          <table class="w-full text-xs">
+          <table class="table table-zebra table-sm w-full">
             <thead class="text-base-content/55 border-b border-base-300/50">
               <tr><th class="text-left py-1.5">Time</th><th class="text-left">Action</th><th>User</th><th>Status</th></tr>
             </thead>

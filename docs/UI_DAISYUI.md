@@ -2,6 +2,12 @@
 
 Frontend Bangron Studio memakai **Tailwind CSS 4.3** dan **DaisyUI 5.8** (versi terbaru), dengan Inertia.js 3 dan Vue 3.5.
 
+Skill resmi DaisyUI terpasang di `~/.agents/skills/daisyui` (symlink ke Hermes). Ikuti aturan `daisyui`, `daisyui-usage`, dan `daisyui-colors` saat menambah UI baru.
+
+## Komponen yang dipakai
+
+UI kit (`src/Components/UI/`) sekarang memakai class DaisyUI resmi: `btn` + `btn-primary/ghost/error`, `card` + `card-body`, `fieldset` + `fieldset-legend`, `input`, `select`, `textarea`, `badge`, `table table-zebra`, `skeleton`, `hero`, `modal modal-box modal-action`, `toast` + `alert`, `stats stat stat-title stat-value`.
+
 ## Setup
 
 - `postcss.config.js` → `@tailwindcss/postcss` (bukan plugin `tailwindcss` lama)

@@ -100,7 +100,7 @@
             <!-- ═══ Footer ═══ -->
             <div class="px-6 py-4 border-t border-base-300/40 flex items-center justify-between bg-base-200/50">
               <div class="flex items-center gap-3">
-                <button class="btn-ghost-sm" @click="validateServer()">
+                <button class="btn btn-ghost btn-sm" @click="validateServer()">
                   <ShieldCheck class="w-3.5 h-3.5" />
                   Validate
                 </button>

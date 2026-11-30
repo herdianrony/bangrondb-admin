@@ -36,7 +36,7 @@
           Apply & Save
         </button>
         <p class="text-xs text-base-content/70">Kunci enkripsi TIDAK disimpan di database. Simpan di .env atau secret manager.</p>
-        <div v-if="msg" class="badge-success flex items-center gap-2">
+        <div v-if="msg" class="badge badge-success flex items-center gap-2">
           <CheckCircle :size="14" />
           {{ msg }}
         </div>
