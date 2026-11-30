@@ -63,6 +63,7 @@ $col->saveConfiguration();</pre>
         </CardContent>
       </UiCard>
     </div>
+    </UiPageHeader>
   </div>
 </template>
 
