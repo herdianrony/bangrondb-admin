@@ -239,7 +239,7 @@ import axios from 'axios'
 import {
   LayoutDashboard, Database, FileText, FolderOpen,
   Users, Shield, KeyRound, Lock, ShieldCheck,
-  FileEdit, ClipboardList, Activity, Settings, LayoutTemplate, Image as ImageIcon, Settings2, Wrench, Palette,
+  FileEdit, ClipboardList, Activity, Settings, LayoutTemplate, Image as ImageIcon, Settings2, Wrench, Palette, Blocks,
   Box, Menu, X, Plus, ChevronRight, ChevronDown, Search, LogOut, LogIn
 } from 'lucide-vue-next'
 import ToastContainer from '@/Components/ToastContainer.vue'
@@ -265,6 +265,7 @@ const allNav = [
   { label:'Tokens', href:'/tokens', icon:Lock, roles:['editor','admin','superadmin','user'], perm:'read' },
   { label:'ACL', href:'/acl', icon:ShieldCheck, roles:['admin','superadmin'], perm:'manage_acl' },
   // Editor
+  { label:'Engine Types', href:'/engine/studio', icon:Blocks, roles:['admin','superadmin'], group:'admin', badge:'NEW' },
   { label:'Content', href:'/cms/pages', icon:LayoutTemplate, roles:['editor','admin','superadmin'], group:'editor', badge:'NEW' },
   { label:'Media Library', href:'/cms/media', icon:ImageIcon, roles:['editor','admin','superadmin'], group:'editor' },
   { label:'Singletons', href:'/cms/singletons', icon:Settings2, roles:['editor','admin','superadmin'], group:'editor' },
@@ -361,6 +362,7 @@ const cmdResults = computed(()=>{
   const base = [
     {label:'Dashboard', href:'/', icon:LayoutDashboard, desc:'Overview & KPI', shortcut:'⌘1', roles:['guest','user','editor','admin','superadmin']},
     ...addonNav.value.map(n=>({label:n.label, href:n.href, icon:addonIcon(n.icon), desc:'Addon · '+n.addon, shortcut:'', roles:['editor','admin','superadmin']})),
+    {label:'Engine Types', href:'/engine/studio', icon:Blocks, desc:'Define any content type + auto CRUD', shortcut:'', roles:['admin','superadmin']},
     {label:'Content / Pages', href:'/cms/pages', icon:LayoutTemplate, desc:'Visual page builder', shortcut:'', roles:['editor','admin','superadmin']},
     {label:'Media Library', href:'/cms/media', icon:ImageIcon, desc:'Assets & thumbnails', shortcut:'', roles:['editor','admin','superadmin']},
     {label:'Singletons', href:'/cms/singletons', icon:Settings2, desc:'Global config documents', shortcut:'', roles:['editor','admin','superadmin']},

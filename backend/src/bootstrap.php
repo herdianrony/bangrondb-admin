@@ -13,6 +13,7 @@ use App\Services\BangronService;
 use App\Services\ContentService;
 use App\Services\AddonService;
 use App\Services\ThemeService;
+use App\Services\EngineService;
 use App\Logging\LoggerFactory;
 use Monolog\Logger;
 
@@ -78,6 +79,9 @@ Flight::map('addons', function (): AddonService {
 Flight::map('themes', function (): ThemeService {
     return new ThemeService();
 });
+Flight::map('engine', function (): EngineService {
+    return new EngineService(Flight::bangron()->getClient());
+});
 Flight::register('inertia', Inertia::class);
 
 // Store logger in Flight for global access
@@ -140,6 +144,7 @@ require_once __DIR__ . '/Http/Routes/admin.php';
 require_once __DIR__ . '/Http/Routes/content.php';
 require_once __DIR__ . '/Http/Routes/addons.php';
 require_once __DIR__ . '/Http/Routes/themes.php';
+require_once __DIR__ . '/Http/Routes/engine.php';
 
 // ─── Addons ───────────────────────────────────────────────────────────────
 // Core only discovers folders. Adding a new addon never edits this file.

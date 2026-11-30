@@ -51,6 +51,7 @@ Flight::route('GET /cms/tools', function () {
 // Addon pages are rendered by one generic Vue component.
 Flight::route('GET /addons/@slug/pages/@handle', [\App\Controllers\AddonController::class, 'render']);
 Flight::route('GET /cms/themes', [\App\Controllers\ThemeController::class, 'admin']);
+Flight::route('GET /engine/studio', [\App\Controllers\EngineController::class, 'admin']);
 
 // Public theme-rendered pages
 Flight::route('GET /t/preview/@slug', [\App\Controllers\ThemeController::class, 'preview']);
