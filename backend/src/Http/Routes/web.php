@@ -34,6 +34,11 @@ Flight::route('GET  /auth/me', [WebAuthController::class, 'me']);
 // keep old register page
 Flight::route('GET /auth/register', [InertiaController::class, 'authRegister']);
 
+// Content Studio (CMS)
+Flight::route('GET /cms/pages', function () {
+    \Flight::inertia()->render('Content/Pages', []);
+});
+
 // Admin Studio pages
 Flight::route('GET /users', function () {
     \Flight::inertia()->render('Users/Index', []);
