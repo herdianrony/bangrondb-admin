@@ -75,6 +75,16 @@
           </nav>
         </div>
 
+        <!-- Addons – discovered from filesystem -->
+        <div v-if="addonNav.length">
+          <div class="nav-group-label">Addons</div>
+          <nav class="space-y-1">
+            <a v-for="n in addonNav" :key="n.href" :href="n.href" :class="navCls(n.href)">
+              <component :is="addonIcon(n.icon)" :size="15"/> <span>{{ n.label }}</span>
+            </a>
+          </nav>
+        </div>
+
         <!-- System – superadmin -->
         <div v-if="adminNav.length">
           <div class="nav-group-label">System</div>
@@ -273,7 +283,15 @@ const canSee = (item) => {
 const accessNav = computed(()=> allNav.filter(n=> ['Users','Roles','Permissions','Tokens','ACL'].includes(n.label) && canSee(n)))
 const editorNav = computed(()=> allNav.filter(n=> n.group==='editor' && canSee(n)))
 const adminNav  = computed(()=> allNav.filter(n=> n.group==='admin' && canSee(n)))
-const filteredNavCount = computed(()=> accessNav.value.length + editorNav.value.length + adminNav.value.length)
+const addonNav  = ref([])
+const addonIcon = (name) => ({ Inbox, FileText, Users, ShoppingCart, Activity, Settings, LayoutTemplate, Box })[name] || Box
+async function loadAddons(){
+  try{
+    const r = await axios.get('/addons')
+    addonNav.value = r.data.navigation || []
+  }catch{ addonNav.value = [] }
+}
+const filteredNavCount = computed(()=> accessNav.value.length + editorNav.value.length + adminNav.value.length + addonNav.value.length)
 
 // load auth
 onMounted(async ()=>{
@@ -291,6 +309,7 @@ onMounted(async ()=>{
     }catch{}
   }
   loadDatabases()
+  loadAddons()
   // ⌘K
   const onKey = (e)=>{ if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openCommand.value=true; nextTick(()=>cmdInput.value?.focus()) } if(e.key==='Escape') openCommand.value=false }
   window.addEventListener('keydown', onKey)
@@ -340,6 +359,7 @@ const cmdResults = computed(()=>{
   const q = cmdQ.value.toLowerCase()
   const base = [
     {label:'Dashboard', href:'/', icon:LayoutDashboard, desc:'Overview & KPI', shortcut:'⌘1', roles:['guest','user','editor','admin','superadmin']},
+    ...addonNav.value.map(n=>({label:n.label, href:n.href, icon:addonIcon(n.icon), desc:'Addon · '+n.addon, shortcut:'', roles:['editor','admin','superadmin']})),
     {label:'Content / Pages', href:'/cms/pages', icon:LayoutTemplate, desc:'Visual page builder', shortcut:'', roles:['editor','admin','superadmin']},
     {label:'Media Library', href:'/cms/media', icon:ImageIcon, desc:'Assets & thumbnails', shortcut:'', roles:['editor','admin','superadmin']},
     {label:'Singletons', href:'/cms/singletons', icon:Settings2, desc:'Global config documents', shortcut:'', roles:['editor','admin','superadmin']},

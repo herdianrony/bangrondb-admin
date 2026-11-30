@@ -11,6 +11,7 @@ declare(strict_types=1);
 use App\Inertia\Inertia;
 use App\Services\BangronService;
 use App\Services\ContentService;
+use App\Services\AddonService;
 use App\Logging\LoggerFactory;
 use Monolog\Logger;
 
@@ -69,6 +70,9 @@ Flight::map('content', function (): ContentService {
         $_ENV['CMS_DB'] ?? 'cms',
         $_ENV['JWT_SECRET'] ?? $_ENV['ENCRYPTION_KEY'] ?? null
     );
+});
+Flight::map('addons', function (): AddonService {
+    return new AddonService();
 });
 Flight::register('inertia', Inertia::class);
 
@@ -130,3 +134,9 @@ require_once __DIR__ . '/Http/Routes/auth.php';
 require_once __DIR__ . '/Http/Routes/api.php';
 require_once __DIR__ . '/Http/Routes/admin.php';
 require_once __DIR__ . '/Http/Routes/content.php';
+require_once __DIR__ . '/Http/Routes/addons.php';
+
+// ─── Addons ───────────────────────────────────────────────────────────────
+// Core only discovers folders. Adding a new addon never edits this file.
+Flight::addons()->boot();
+Flight::addons()->registerRoutes();

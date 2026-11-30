@@ -1,0 +1,76 @@
+{
+  "name": "contact-inbox",
+  "label": "Contact Inbox",
+  "version": "1.0.0",
+  "description": "Contoh addon: kotak masuk pesan kontak. Dipasang hanya dengan menyalin folder ini.",
+  "icon": "Inbox",
+  "enabled": true,
+  "pages": [
+    {
+      "handle": "inbox",
+      "label": "Pesan Masuk",
+      "description": "Kelola pesan dari form kontak",
+      "icon": "Inbox",
+      "database": "cms",
+      "collection": "contact_messages",
+      "limit": 100,
+      "sort": {
+        "created_at": -1
+      },
+      "stats": [
+        {
+          "label": "Total Pesan",
+          "collection": "contact_messages"
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Nama",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "string"
+        },
+        {
+          "name": "subject",
+          "label": "Subjek",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "string"
+        },
+        {
+          "name": "created_at",
+          "label": "Waktu",
+          "type": "string"
+        }
+      ],
+      "actions": [
+        {
+          "action": "seed_demo",
+          "label": "Tambah Contoh",
+          "icon": "Play"
+        },
+        {
+          "action": "mark_all_read",
+          "label": "Tandai Dibaca",
+          "icon": "Check"
+        }
+      ],
+      "rowActions": [
+        {
+          "action": "remove",
+          "label": "Hapus",
+          "icon": "Trash2",
+          "confirm": "Hapus pesan ini?",
+          "danger": true
+        }
+      ]
+    }
+  ]
+}

@@ -48,6 +48,9 @@ Flight::route('GET /cms/tools', function () {
     \Flight::inertia()->render('Content/Tools', []);
 });
 
+// Addon pages are rendered by one generic Vue component.
+Flight::route('GET /addons/@slug/pages/@handle', [\App\Controllers\AddonController::class, 'render']);
+
 // Admin Studio pages
 Flight::route('GET /users', function () {
     \Flight::inertia()->render('Users/Index', []);

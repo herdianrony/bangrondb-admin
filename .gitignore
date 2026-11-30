@@ -15,6 +15,9 @@ backend/storage/logs/*
 backend/storage/uploads/*
 !backend/storage/uploads/.gitkeep
 
+# Addon runtime state
+backend/addons/*/installed.json
+
 # Build output
 frontend/dist/
 /public/build/
