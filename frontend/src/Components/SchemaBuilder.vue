@@ -44,7 +44,7 @@
       </div>
       <!-- Right actions -->
       <button class="btn btn-ghost btn-sm" @click="$emit('import')"><Code2 :size="13" /> Import</button>
-      <button class="btn-ghost-sm" @click="copyJson"><ClipboardCopy :size="13" /> Salin</button>
+      <button class="btn btn-ghost btn-sm" @click="copyJson"><ClipboardCopy :size="13" /> Salin</button>
     </div>
 
     <!-- ═══ Field List ═══ -->
@@ -52,11 +52,8 @@
       <div
         v-for="(f, idx) in fieldList"
         :key="f.key"
-        class="bg-base-200 border border-base-300/40 rounded-xl overflow-hidden animate-fade-in"
-        :class="[
-          open[f.key] ? 'border-l-2' : 'border-l-2',
-          typeGroupColor(f.def.type)
-        ]"
+        class="bg-base-200 border border-base-300/40 rounded-xl overflow-hidden"
+        :class="[ open[f.key] ? 'border-l-2' : 'border-l-2', typeGroupColor(f.def.type) ]"
       >
         <!-- ── Collapsed / Header Row ── -->
         <div
@@ -119,12 +116,12 @@
             <!-- Left: Core -->
             <div class="space-y-3 md:col-span-1">
               <div>
-                <label class="section-label">Nama field</label>
+                <label class="block text-xs font-medium text-base-content/60 mb-1.5">Nama field</label>
                 <input :value="f.key" @change="renameField(f.key, $event.target.value)" class="input text-sm font-mono" />
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="section-label">Tipe</label>
+                  <label class="block text-xs font-medium text-base-content/60 mb-1.5">Tipe</label>
                   <select v-model="modelValue[f.key].type" class="input text-sm appearance-none cursor-pointer">
                     <optgroup label="Text" class="text-base-content/55">
                       <option v-for="t in typeGroups.text" :key="t" :value="t">{{ t }}</option>
@@ -150,7 +147,7 @@
                   </select>
                 </div>
                 <div>
-                  <label class="section-label">Label</label>
+                  <label class="block text-xs font-medium text-base-content/60 mb-1.5">Label</label>
                   <input v-model="modelValue[f.key].label" class="input text-sm" :placeholder="toLabel(f.key)" />
                 </div>
               </div>
@@ -161,15 +158,15 @@
                 <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="modelValue[f.key].hidden" class="rounded" /> hidden</label>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <div><label class="section-label">min</label>
+                <div><label class="block text-xs font-medium text-base-content/60 mb-1.5">min</label>
                   <input type="number" v-model.number="modelValue[f.key].min" class="input text-sm" /></div>
-                <div><label class="section-label">max</label>
+                <div><label class="block text-xs font-medium text-base-content/60 mb-1.5">max</label>
                   <input type="number" v-model.number="modelValue[f.key].max" class="input text-sm" /></div>
-                <div><label class="section-label">default</label>
+                <div><label class="block text-xs font-medium text-base-content/60 mb-1.5">default</label>
                   <input v-model="defaultInputs[f.key]" @change="applyDefault(f.key)" class="input text-sm" placeholder="auto" /></div>
               </div>
               <div>
-                <label class="section-label">regex</label>
+                <label class="block text-xs font-medium text-base-content/60 mb-1.5">regex</label>
                 <input v-model="modelValue[f.key].regex" class="input text-sm font-mono" placeholder="/^...$/" />
               </div>
             </div>
@@ -182,7 +179,7 @@
                 <input v-model="modelValue[f.key].icon" @input="ensureUi(f.key)" placeholder="icon name" class="input text-sm" />
               </div>
               <div v-if="isTextLike(f.def)">
-                <label class="section-label">rows</label>
+                <label class="block text-xs font-medium text-base-content/60 mb-1.5">rows</label>
                 <input type="number" v-model.number="modelValue[f.key].rows" min="1" max="20" class="input text-sm w-24" />
               </div>
               <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-base-content">
@@ -194,7 +191,7 @@
 
               <!-- Enum options -->
               <div v-if="isEnumType(f.def)" class="space-y-2">
-                <label class="section-label">Opsi enum (pisahkan koma)</label>
+                <label class="block text-xs font-medium text-base-content/60 mb-1.5">Opsi enum (pisahkan koma)</label>
                 <input
                   :value="(modelValue[f.key].options || modelValue[f.key].enum || []).join(', ')"
                   @change="setEnumOptions(f.key, $event.target.value)"
@@ -224,19 +221,19 @@
               <div v-if="f.def.type === 'relation'" class="space-y-2">
                 <div class="grid grid-cols-2 gap-2">
                   <div>
-                    <label class="section-label">Database</label>
+                    <label class="block text-xs font-medium text-base-content/60 mb-1.5">Database</label>
                     <input v-model="modelValue[f.key].relation.db" placeholder="db" class="input text-sm" />
                   </div>
                   <div>
-                    <label class="section-label">Collection</label>
+                    <label class="block text-xs font-medium text-base-content/60 mb-1.5">Collection</label>
                     <input v-model="modelValue[f.key].relation.collection" placeholder="collection" class="input text-sm" />
                   </div>
                   <div>
-                    <label class="section-label">Field</label>
+                    <label class="block text-xs font-medium text-base-content/60 mb-1.5">Field</label>
                     <input v-model="modelValue[f.key].relation.field" placeholder="_id" class="input text-sm" />
                   </div>
                   <div>
-                    <label class="section-label">Display</label>
+                    <label class="block text-xs font-medium text-base-content/60 mb-1.5">Display</label>
                     <input v-model="modelValue[f.key].relation.display" placeholder="name" class="input text-sm" />
                   </div>
                 </div>
@@ -248,7 +245,7 @@
 
               <details class="text-xs group">
                 <summary class="cursor-pointer text-base-content/55 hover:text-base-content transition-colors select-none">Raw field JSON</summary>
-                <pre class="code-block mt-2 max-h-40 text-[11px]">{{ JSON.stringify(modelValue[f.key], null, 2) }}</pre>
+                <pre class="mockup-code text-xs overflow-auto rounded-box mt-2 max-h-40 text-[11px]">{{ JSON.stringify(modelValue[f.key], null, 2) }}</pre>
               </details>
             </div>
           </div>
@@ -256,7 +253,7 @@
       </div>
 
       <!-- ═══ Empty State ═══ -->
-      <div v-if="!fieldList.length" class="empty-state py-20">
+      <div v-if="!fieldList.length" class="hero text-center py-20">
         <div class="w-16 h-16 rounded-2xl bg-primary border border-primary flex items-center justify-center mx-auto mb-5">
           <Layers :size="28" class="text-primary" />
         </div>
@@ -288,8 +285,8 @@
         <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success/60"></span>{{ indexedCount }} terindeks</span>
       </div>
       <div class="flex gap-2">
-        <button class="btn-ghost-sm" @click="sortAlpha">Urutkan A-Z</button>
-        <button class="btn-ghost-sm" @click="$emit('validate')">Validasi Schema</button>
+        <button class="btn btn-ghost btn-sm" @click="sortAlpha">Urutkan A-Z</button>
+        <button class="btn btn-ghost btn-sm" @click="$emit('validate')">Validasi Schema</button>
       </div>
     </div>
   </div>

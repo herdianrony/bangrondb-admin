@@ -6,22 +6,22 @@
     </div>
     <div class="grid lg:grid-cols-2 gap-4">
       <div class="card space-y-3">
-        <div class="section-label">Source</div>
+        <div class="block text-xs font-medium text-base-content/60 mb-1.5">Source</div>
         <div class="grid grid-cols-2 gap-2">
           <input v-model="db" class="input" placeholder="db"/>
           <input v-model="col" class="input" placeholder="collection e.g. posts"/>
         </div>
-        <div class="section-label">Relation Config</div>
+        <div class="block text-xs font-medium text-base-content/60 mb-1.5">Relation Config</div>
         <input v-model="localField" class="input" placeholder="local_field e.g. author_id"/>
         <input v-model="foreign" class="input" placeholder="foreign e.g. app.users"/>
         <input v-model="as" class="input" placeholder="as e.g. author (optional)"/>
-        <div class="section-label">Filter</div>
+        <div class="block text-xs font-medium text-base-content/60 mb-1.5">Filter</div>
         <textarea v-model="filter" rows="3" class="input font-mono text-sm" placeholder='{}'></textarea>
         <button class="btn w-full flex items-center justify-center gap-2" @click="run"><Play :size="16" /> Populate</button>
       </div>
       <div class="card">
-        <div class="section-label mb-2 flex items-center gap-2"><Database :size="14" /> Output</div>
-        <pre class="code-block h-[300px] overflow-auto">{{ out }}</pre>
+        <div class="block text-xs font-medium text-base-content/60 mb-1.5 mb-2 flex items-center gap-2"><Database :size="14" /> Output</div>
+        <pre class="mockup-code text-xs overflow-auto rounded-box h-[300px]">{{ out }}</pre>
       </div>
     </div>
   </div>

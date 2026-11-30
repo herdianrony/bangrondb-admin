@@ -7,11 +7,11 @@
       </div>
       <div class="grid md:grid-cols-3 gap-3">
         <div>
-          <label class="section-label">Database</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Database</label>
           <input v-model="db" class="input" placeholder="app"/>
         </div>
         <div>
-          <label class="section-label">Collection</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Collection</label>
           <input v-model="col" class="input" placeholder="users"/>
         </div>
         <div class="flex items-end">
@@ -27,7 +27,7 @@
       <div class="card">
         <div class="flex items-center gap-2 mb-2">
           <Filter :size="16" class="text-base-content/70" />
-          <label class="section-label">Filter (Mongo-style)</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Filter (Mongo-style)</label>
         </div>
         <textarea v-model="filter" rows="10" class="input font-mono text-sm"></textarea>
         <div class="flex flex-wrap gap-2 mt-2 text-[11px]">
@@ -37,16 +37,16 @@
       <div class="card">
         <div class="grid grid-cols-2 gap-3 mb-2">
           <div>
-            <label class="section-label">Projection</label>
+            <label class="block text-xs font-medium text-base-content/60 mb-1.5">Projection</label>
             <input v-model="projection" class="input font-mono" placeholder='{"name":1}'/>
           </div>
           <div>
-            <label class="section-label">Sort</label>
+            <label class="block text-xs font-medium text-base-content/60 mb-1.5">Sort</label>
             <input v-model="sort" class="input font-mono" placeholder='{"age":-1}'/>
           </div>
         </div>
-        <label class="section-label">Results ({{ results.length }})</label>
-        <pre class="code-block h-[260px] overflow-auto">{{ JSON.stringify(results, null, 2) }}</pre>
+        <label class="block text-xs font-medium text-base-content/60 mb-1.5">Results ({{ results.length }})</label>
+        <pre class="mockup-code text-xs overflow-auto rounded-box h-[260px]">{{ JSON.stringify(results, null, 2) }}</pre>
       </div>
     </div>
   </div>

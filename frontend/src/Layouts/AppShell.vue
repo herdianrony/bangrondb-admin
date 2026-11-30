@@ -42,7 +42,7 @@
               <div v-if="expandedDbs.has(db.name)" class="ml-4 pl-3 border-l border-base-300/40 space-y-0.5 my-1">
                 <a v-for="c in db.collections" :key="c"
                    :href="`/databases/${db.name}/collections/${c}`"
-                   :class="['nav-item !text-[12px] !py-1.5', isColActive(db.name,c)?'!bg-primary !text-primary':'']">
+                   :class="['!text-[12px] !py-1.5', isColActive(db.name,c)?'!bg-primary !text-primary':'']">
                   <FileText :size="13"/> {{ c }}
                 </a>
                 <div v-if="db.collections?.length===0" class="text-[10px] text-base-content/50 px-2 py-1">empty</div>
@@ -67,7 +67,7 @@
 
         <!-- Workflow – editor+ -->
         <div v-if="editorNav.length">
-          <div class="nav-group-label">Workflow</div>
+          <div class="menu-title">Workflow</div>
           <nav class="space-y-1">
             <a v-for="n in editorNav" :key="n.href" :href="n.href" :class="navCls(n.href)">
               <component :is="n.icon" :size="15"/> <span>{{ n.label }}</span>
@@ -77,7 +77,7 @@
 
         <!-- System – superadmin -->
         <div v-if="adminNav.length">
-          <div class="nav-group-label">System</div>
+          <div class="menu-title">System</div>
           <nav class="space-y-1">
             <a v-for="n in adminNav" :key="n.href" :href="n.href" :class="navCls(n.href)">
               <component :is="n.icon" :size="15"/> <span>{{ n.label }}</span>

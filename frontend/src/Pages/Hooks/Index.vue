@@ -7,7 +7,7 @@
         <div v-for="h in hooks" :key="h.event" class="p-3 rounded-xl bg-base-300/40 border border-base-300/50">
           <div class="font-semibold text-primary flex items-center gap-2"><Code2 :size="14" /> {{ h.event }}</div>
           <div class="text-base-content/70 text-xs mt-1">{{ h.desc }}</div>
-          <pre class="code-block mt-2">{{ h.code }}</pre>
+          <pre class="mockup-code text-xs overflow-auto rounded-box mt-2">{{ h.code }}</pre>
         </div>
       </div>
     </div>
@@ -16,7 +16,7 @@
         Hooks loaded from API for <code>{{ db }}/{{ col }}</code>:
         <button class="btn btn-ghost btn-sm flex items-center gap-1" @click="load"><RefreshCw :size="14" /> Load</button>
       </div>
-      <pre class="code-block mt-2">{{ out }}</pre>
+      <pre class="mockup-code text-xs overflow-auto rounded-box mt-2">{{ out }}</pre>
     </div>
   </div>
 </template>

@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-5 animate-fade-in">
+  <div class="space-y-5">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/15 to-orange-600/10 border border-warning grid place-items-center">
         <Settings2 class="w-5 h-5 text-warning" />
@@ -33,14 +33,14 @@
             <p class="text-[11px] text-base-content/55">{{ current.description || current.handle }}</p>
           </div>
           <div class="flex gap-2">
-            <button class="btn-ghost-sm" @click="copyJson">Salin JSON</button>
+            <button class="btn btn-ghost btn-sm" @click="copyJson">Salin JSON</button>
             <button class="btn-sm flex items-center gap-1.5" @click="save" :disabled="busy"><Save :size="13" /> Simpan</button>
           </div>
         </div>
 
         <div v-if="schemaFields.length" class="grid sm:grid-cols-2 gap-3">
           <div v-for="(def, key) in schemaFields" :key="key">
-            <label class="section-label">{{ def.label || key }}</label>
+            <label class="block text-xs font-medium text-base-content/60 mb-1.5">{{ def.label || key }}</label>
             <select v-if="def.type === 'enum'" v-model="data[key]" class="input text-sm">
               <option v-for="o in (def.options || [])" :key="o" :value="o">{{ o }}</option>
             </select>
@@ -53,7 +53,7 @@
         <div v-else class="text-base-content/55 text-sm">Singleton ini belum punya schema. Data mentah:</div>
 
         <div class="mt-4">
-          <label class="section-label">Raw data (JSON)</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Raw data (JSON)</label>
           <textarea v-model="rawJson" class="input text-sm font-mono" rows="8" @change="parseRaw"></textarea>
           <p v-if="rawError" class="text-[11px] text-error mt-1">{{ rawError }}</p>
         </div>

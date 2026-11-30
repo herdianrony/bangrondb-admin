@@ -1,11 +1,5 @@
 <template>
-  <aside :class="[
-    'fixed top-0 left-0 h-screen z-50 overflow-y-auto transition-transform duration-300 ease-out',
-    'w-[250px]',
-    mobileOpen ? 'translate-x-0' : '-translate-x-full',
-    'lg:translate-x-0 lg:sticky lg:z-auto',
-    'bg-base-200/95 backdrop-blur-2xl border-r border-base-300/40'
-  ]">
+  <aside :class="[ 'fixed top-0 left-0 h-screen z-50 overflow-y-auto transition-transform duration-300 ease-out', 'w-[250px]', mobileOpen ? 'translate-x-0' : '-translate-x-full', 'lg:translate-x-0 lg:sticky lg:z-auto', 'bg-base-200/95 backdrop-blur-2xl border-r border-base-300/40' ]">
     <div class="p-4 flex flex-col h-full">
       <!-- Brand -->
       <div class="flex items-center gap-3 px-2 mb-4 mt-1">
@@ -26,25 +20,25 @@
       <!-- Database Tree -->
       <nav class="space-y-0.5 flex-1">
         <div class="flex items-center justify-between px-3 py-1">
-          <div class="nav-group-label">Databases</div>
+          <div class="menu-title">Databases</div>
           <button class="text-base-content/50 hover:text-primary transition-colors" @click="actions.openCreate()" title="New Database">
             <Plus class="w-3.5 h-3.5" />
           </button>
         </div>
 
         <a href="/"
-           :class="['nav-item', isActive('/') ? 'active' : '']"
+           :class="['', isActive('/') ? 'active' : '']"
            @click="$emit('close')">
-          <LayoutDashboard class="nav-item-icon" />
+          <LayoutDashboard class="" />
           <span>Overview</span>
         </a>
 
         <!-- Database list -->
         <div v-for="db in databases" :key="db.name" class="db-tree-item">
           <a :href="`/databases/${db.name}`"
-             :class="['nav-item', isDbActive(db.name) ? 'active' : '']"
+             :class="['', isDbActive(db.name) ? 'active' : '']"
              @click="toggleDb(db.name); $emit('close')">
-            <Database class="nav-item-icon" />
+            <Database class="" />
             <span class="truncate flex-1">{{ db.name }}</span>
             <ChevronRight :class="['w-3.5 h-3.5 text-base-content/50 transition-transform duration-200', expandedDbs.has(db.name) ? 'rotate-90' : '']" />
           </a>
@@ -54,7 +48,7 @@
             <div v-if="db.loading" class="px-3 py-2 text-[11px] text-base-content/50">Loading...</div>
             <a v-for="col in db.collections" :key="col"
                :href="`/databases/${db.name}/collections/${col}`"
-               :class="['nav-item !py-1.5 text-[12px]', isColActive(db.name, col) ? 'active' : '']"
+               :class="['!py-1.5 text-[12px]', isColActive(db.name, col) ? 'active' : '']"
                @click="$emit('close')">
               <FolderOpen class="w-[16px] h-[16px] flex-shrink-0" />
               <span class="truncate">{{ col }}</span>
@@ -67,30 +61,30 @@
 
         <!-- Access Section -->
         <div class="pt-4 pb-1.5">
-          <div class="nav-group-label">Access Control</div>
+          <div class="menu-title">Access Control</div>
         </div>
-        <a href="/users" :class="['nav-item', isActive('/users') ? 'active' : '']" @click="$emit('close')">
-          <Users class="nav-item-icon" /><span>Users</span>
+        <a href="/users" :class="['', isActive('/users') ? 'active' : '']" @click="$emit('close')">
+          <Users class="" /><span>Users</span>
         </a>
-        <a href="/roles" :class="['nav-item', isActive('/roles') ? 'active' : '']" @click="$emit('close')">
-          <Shield class="nav-item-icon" /><span>Roles</span>
+        <a href="/roles" :class="['', isActive('/roles') ? 'active' : '']" @click="$emit('close')">
+          <Shield class="" /><span>Roles</span>
         </a>
-        <a href="/permissions" :class="['nav-item', isActive('/permissions') ? 'active' : '']" @click="$emit('close')">
-          <KeyRound class="nav-item-icon" /><span>Permissions</span>
+        <a href="/permissions" :class="['', isActive('/permissions') ? 'active' : '']" @click="$emit('close')">
+          <KeyRound class="" /><span>Permissions</span>
         </a>
-        <a href="/tokens" :class="['nav-item', isActive('/tokens') ? 'active' : '']" @click="$emit('close')">
-          <Lock class="nav-item-icon" /><span>Tokens</span>
+        <a href="/tokens" :class="['', isActive('/tokens') ? 'active' : '']" @click="$emit('close')">
+          <Lock class="" /><span>Tokens</span>
         </a>
-        <a href="/acl" :class="['nav-item', isActive('/acl') ? 'active' : '']" @click="$emit('close')">
-          <ShieldCheck class="nav-item-icon" /><span>ACL</span>
+        <a href="/acl" :class="['', isActive('/acl') ? 'active' : '']" @click="$emit('close')">
+          <ShieldCheck class="" /><span>ACL</span>
         </a>
 
         <!-- Auth Section -->
         <div class="pt-3 pb-1">
-          <div class="nav-group-label">Auth</div>
+          <div class="menu-title">Auth</div>
         </div>
-        <a href="/auth/login" :class="['nav-item', isActive('/auth/') ? 'active' : '']" @click="$emit('close')">
-          <LogIn class="nav-item-icon" /><span>Login</span>
+        <a href="/auth/login" :class="['', isActive('/auth/') ? 'active' : '']" @click="$emit('close')">
+          <LogIn class="" /><span>Login</span>
         </a>
       </nav>
 

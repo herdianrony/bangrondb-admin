@@ -10,7 +10,7 @@
           </button>
         </div>
         <div class="mb-5">
-          <label class="section-label">Database Name</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Database Name</label>
           <input
             v-model="actions.state.newName"
             class="input"
@@ -42,7 +42,7 @@
           </button>
         </div>
         <div class="mb-5">
-          <label class="section-label">New Name</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">New Name</label>
           <input
             v-model="actions.state.renameNew"
             class="input"

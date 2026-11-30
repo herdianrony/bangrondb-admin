@@ -21,7 +21,7 @@
         <button class="badge badge-error w-full mt-2 text-center cursor-pointer" @click="forceDelete"><Trash2 :size="16" class="inline" /> Force Delete Permanent</button>
       </div>
     </div>
-    <pre class="code-block">{{ out }}</pre>
+    <pre class="mockup-code text-xs overflow-auto rounded-box">{{ out }}</pre>
   </div>
 </template>
 <script setup>

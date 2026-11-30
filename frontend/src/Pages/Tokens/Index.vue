@@ -14,7 +14,7 @@
           <button class="btn btn-ghost btn-sm" @click="load"><RefreshCw :size="14" /></button>
         </div>
         <div class="table-container">
-          <table class="table table-zebra table-sm data-table">
+          <table class="table table-zebra table-sm">
             <thead>
               <tr><th class="text-left">JTI</th><th>User</th><th>Expires</th><th></th></tr>
             </thead>
@@ -39,7 +39,7 @@
           <button class="btn btn-ghost btn-sm" @click="loadBL"><RefreshCw :size="14" /></button>
         </div>
         <div class="table-container">
-          <table class="table table-zebra table-sm data-table">
+          <table class="table table-zebra table-sm">
             <thead>
               <tr><th class="text-left">JTI</th><th>Reason</th><th>Revoked</th></tr>
             </thead>

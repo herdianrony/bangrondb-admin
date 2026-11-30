@@ -317,8 +317,8 @@ function openCreateDb(){
 const isActive = (href)=> href==='/' ? window.location.pathname==='/' : window.location.pathname.startsWith(href)
 const isColActive = (db,col)=> window.location.pathname===`/databases/${db}/collections/${col}`
 const navCls = (href)=> isActive(href)
-  ? 'nav-item !bg-primary !text-indigo-200 border border-primary'
-  : 'nav-item'
+  ? '!bg-primary !text-indigo-200 border border-primary'
+  : ''
 const can = (action)=>{
   const role = userRole.value
   if (role === 'superadmin' || role === 'admin') return true

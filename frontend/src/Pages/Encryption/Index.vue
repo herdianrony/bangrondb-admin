@@ -11,20 +11,20 @@
       <div class="card space-y-3">
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="section-label">Database</label>
+            <label class="block text-xs font-medium text-base-content/60 mb-1.5">Database</label>
             <input v-model="db" class="input"/>
           </div>
           <div>
-            <label class="section-label">Collection</label>
+            <label class="block text-xs font-medium text-base-content/60 mb-1.5">Collection</label>
             <input v-model="col" class="input"/>
           </div>
         </div>
         <div>
-          <label class="section-label">Encryption Key</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Encryption Key</label>
           <input v-model="key" class="input font-mono" placeholder="32+ char secret"/>
         </div>
         <div>
-          <label class="section-label">Searchable Fields</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Searchable Fields</label>
           <input v-model="fields" class="input" placeholder="email, phone"/>
         </div>
         <label class="text-sm flex items-center gap-2">
@@ -50,7 +50,7 @@
           <li>Unique constraint requires searchable=true</li>
           <li>saveConfiguration() called automatically</li>
         </ul>
-        <pre class="code-block mt-3 overflow-auto">$col->setEncryptionKey($_ENV['KEY']);
+        <pre class="mockup-code text-xs overflow-auto rounded-box mt-3">$col->setEncryptionKey($_ENV['KEY']);
 $col->setSearchableFields(['email','phone'], true);
 $col->saveConfiguration();</pre>
       </div>

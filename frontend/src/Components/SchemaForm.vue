@@ -93,9 +93,9 @@
         <div v-else-if="isArray(rules)">
           <div class="flex gap-2 mb-1" v-for="(v,i) in (model[field]||[])" :key="i">
             <input v-model="model[field][i]" class="input flex-1"/>
-            <button type="button" class="btn-ghost-sm" @click="model[field].splice(i,1)"><X :size="14"/></button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="model[field].splice(i,1)"><X :size="14"/></button>
           </div>
-          <button type="button" class="btn-ghost-sm" @click="addArrayItem(field)"><Plus :size="14"/> item</button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="addArrayItem(field)"><Plus :size="14"/> item</button>
         </div>
 
         <!-- OBJECT / JSON -->
@@ -117,7 +117,7 @@
     </div>
 
     <div class="flex gap-2 pt-2 items-center text-xs">
-      <button type="button" class="btn-ghost-sm" @click="$emit('validate', getPayload())"><Check :size="14"/> Validate via API</button>
+      <button type="button" class="btn btn-ghost btn-sm" @click="$emit('validate', getPayload())"><Check :size="14"/> Validate via API</button>
       <span class="text-base-content/55">Supported: string, text, email, password, url, int, float, bool, array, object, enum, date, datetime, relation, tags</span>
     </div>
     <div v-if="apiError" class="text-error text-sm bg-error/10 p-2 rounded-xl border border-red-900">{{ apiError }}</div>

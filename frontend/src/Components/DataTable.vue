@@ -1,18 +1,18 @@
 <template>
-  <div class="dt-wrapper">
+  <div class="rounded-box border border-base-300 bg-base-200 overflow-hidden">
     <!-- ── Table Scroll Area ── -->
-    <div class="dt-scroll" ref="scrollRef">
-      <table class="dt-table" :style="{ minWidth: tableMinWidth }">
+    <div class="overflow-x-auto" ref="scrollRef">
+      <table class="table table-sm w-full" :style="{ minWidth: tableMinWidth }">
         <!-- ═══ Header ═══ -->
         <thead>
-          <tr class="dt-head-row">
+          <tr class="border-b border-base-300">
             <!-- Checkbox -->
-            <th v-if="selectable" class="dt-col-check">
-              <div class="dt-th-inner">
-                <label class="dt-checkbox-label">
+            <th v-if="selectable" class="w-10 text-center">
+              <div class="flex items-center gap-1 whitespace-nowrap">
+                <label class="flex justify-center">
                   <input
                     type="checkbox"
-                    class="dt-checkbox"
+                    class="checkbox checkbox-sm"
                     :checked="allSelected"
                     :indeterminate="someSelected && !allSelected"
                     @change="toggleAll"
@@ -21,41 +21,41 @@
               </div>
             </th>
             <!-- Expand -->
-            <th v-if="expandable" class="dt-col-expand">
-              <div class="dt-th-inner"></div>
+            <th v-if="expandable" class="w-8">
+              <div class="flex items-center gap-1 whitespace-nowrap"></div>
             </th>
             <!-- # -->
-            <th class="dt-col-num">
-              <div class="dt-th-inner text-base-content/50">#</div>
+            <th class="w-10 text-xs tabular-nums text-base-content/50">
+              <div class="flex items-center gap-1 whitespace-nowrap text-base-content/50">#</div>
             </th>
             <!-- Data columns -->
             <th
               v-for="col in visibleColumns"
               :key="col.field"
               class="dt-col"
-              :class="{ 'dt-col-sortable': col.sortable }"
+              :class="{ 'cursor-pointer hover:bg-base-300/20': col.sortable }"
               :style="colWidthStyle(col)"
               @click="col.sortable && toggleSort(col.field)"
             >
-              <div class="dt-th-inner" :title="col.label">
-                <span class="dt-th-label truncate">{{ col.label }}</span>
-                <span v-if="col.sortable" class="dt-sort-icon">
+              <div class="flex items-center gap-1 whitespace-nowrap" :title="col.label">
+                <span class="font-medium truncate">{{ col.label }}</span>
+                <span v-if="col.sortable" class="inline-flex">
                   <ChevronUp v-if="sortField === col.field && sortDir === 1" class="w-3.5 h-3.5 text-primary" />
                   <ChevronDown v-else-if="sortField === col.field && sortDir === -1" class="w-3.5 h-3.5 text-primary" />
                   <ChevronsUpDown v-else class="w-3 h-3 text-base-content/50" />
                 </span>
-                <span class="dt-th-type">{{ shortType(col.type) }}</span>
+                <span class="badge badge-ghost badge-xs uppercase ml-1">{{ shortType(col.type) }}</span>
               </div>
             </th>
             <!-- Actions -->
-            <th class="dt-col-actions">
-              <div class="dt-th-inner">Actions</div>
+            <th class="w-20 text-right">
+              <div class="flex items-center gap-1 whitespace-nowrap">Actions</div>
             </th>
           </tr>
 
           <!-- ═══ Filter Row ═══ -->
-          <tr v-if="showFilterRow" class="dt-filter-row">
-            <td v-if="selectable" class="dt-col-check">
+          <tr v-if="showFilterRow" class="bg-base-300/30">
+            <td v-if="selectable" class="w-10 text-center">
               <div class="flex items-center justify-center">
                 <Filter class="w-3 h-3 text-base-content/50" />
               </div>
@@ -65,14 +65,14 @@
             <td
               v-for="col in visibleColumns"
               :key="'f-' + col.field"
-              class="dt-filter-cell"
+              class="px-2 py-1"
             >
               <input
                 v-if="col.filterable"
                 v-model="localFilters[col.field]"
                 @keyup.enter="$emit('apply-filters', localFilters)"
                 :placeholder="col.label"
-                class="dt-filter-input"
+                class="input input-xs w-full"
               />
               <span v-else class="text-base-content/45 text-[10px]">--</span>
             </td>
@@ -87,16 +87,16 @@
         <tbody>
           <!-- Loading skeleton -->
           <template v-if="loading">
-            <tr v-for="n in skeletonRows" :key="'sk-' + n" class="dt-row dt-row-loading">
-              <td v-if="selectable" class="dt-col-check">
-                <div class="skeleton-box w-4 h-4 rounded"></div>
+            <tr v-for="n in skeletonRows" :key="'sk-' + n" class="border-b border-base-300/40 hover:bg-base-300/20 animate-pulse">
+              <td v-if="selectable" class="w-10 text-center">
+                <div class="skeleton w-4 h-4 rounded"></div>
               </td>
-              <td v-if="expandable" class="dt-col-expand"></td>
-              <td><div class="skeleton-box w-6 h-4 rounded"></div></td>
+              <td v-if="expandable" class="w-8"></td>
+              <td><div class="skeleton w-6 h-4 rounded"></div></td>
               <td v-for="col in visibleColumns" :key="'skc-' + col.field + '-' + n">
-                <div class="skeleton-box h-4 rounded" :style="{ width: skeletonWidth(n, col.field) }"></div>
+                <div class="skeleton h-4 rounded" :style="{ width: skeletonWidth(n, col.field) }"></div>
               </td>
-              <td><div class="skeleton-box w-16 h-4 rounded"></div></td>
+              <td><div class="skeleton w-16 h-4 rounded"></div></td>
             </tr>
           </template>
 
@@ -105,29 +105,25 @@
             <tr
               v-for="(row, rowIdx) in data"
               :key="row._id"
-              class="dt-row"
-              :class="{
-                'dt-row-selected': isSelected(row._id),
-                'dt-row-expanded': expandedId === row._id,
-                'dt-row-editing': editingCell?.id === row._id,
-              }"
+              class="border-b border-base-300/40 hover:bg-base-300/20"
+              :class="{ 'bg-primary/10': isSelected(row._id), 'bg-base-300/20': expandedId === row._id, 'bg-base-300/30': editingCell?.id === row._id, }"
             >
               <!-- Checkbox -->
-              <td v-if="selectable" class="dt-col-check">
-                <label class="dt-checkbox-label">
+              <td v-if="selectable" class="w-10 text-center">
+                <label class="flex justify-center">
                   <input
                     type="checkbox"
-                    class="dt-checkbox"
+                    class="checkbox checkbox-sm"
                     :checked="isSelected(row._id)"
                     @change="toggleSelect(row._id)"
                   />
                 </label>
               </td>
               <!-- Expand -->
-              <td v-if="expandable" class="dt-col-expand">
+              <td v-if="expandable" class="w-8">
                 <button
-                  class="dt-expand-btn"
-                  :class="{ 'dt-expand-active': expandedId === row._id }"
+                  class="btn btn-ghost btn-xs btn-square"
+                  :class="{ 'btn-active': expandedId === row._id }"
                   @click="toggleExpand(row._id)"
                 >
                   <ChevronRight class="w-3.5 h-3.5 transition-transform duration-200"
@@ -135,14 +131,14 @@
                 </button>
               </td>
               <!-- Row number -->
-              <td class="dt-col-num text-base-content/50 text-xs tabular-nums">
+              <td class="w-10 text-xs tabular-nums text-base-content/50 text-base-content/50 text-xs tabular-nums">
                 {{ offset + rowIdx + 1 }}
               </td>
               <!-- Data cells -->
               <td
                 v-for="col in visibleColumns"
                 :key="col.field"
-                class="dt-cell"
+                class="px-3 py-2 align-top"
                 :class="cellClass(col, row)"
                 @dblclick="startEdit(row, col)"
                 tabindex="0"
@@ -150,11 +146,11 @@
               >
                 <!-- Editing mode -->
                 <template v-if="editingCell?.id === row._id && editingCell?.field === col.field">
-                  <div class="dt-cell-editor" @click.stop>
+                  <div class="flex flex-col gap-1" @click.stop>
                     <select
                       v-if="col.type === 'enum'"
                       v-model="editingCell.value"
-                      class="dt-edit-input"
+                      class="input input-xs w-full"
                       @blur="saveEdit(row, col)"
                       @keyup.escape="cancelEdit"
                     >
@@ -164,7 +160,7 @@
                     <select
                       v-else-if="col.type === 'bool' || col.type === 'boolean'"
                       v-model="editingCell.value"
-                      class="dt-edit-input"
+                      class="input input-xs w-full"
                       @blur="saveEdit(row, col)"
                       @keyup.escape="cancelEdit"
                     >
@@ -175,7 +171,7 @@
                       v-else-if="isNumberType(col.type)"
                       v-model.number="editingCell.value"
                       type="number"
-                      class="dt-edit-input"
+                      class="input input-xs w-full"
                       @blur="saveEdit(row, col)"
                       @keyup.enter="saveEdit(row, col)"
                       @keyup.escape="cancelEdit"
@@ -185,7 +181,7 @@
                       v-else
                       v-model="editingCell.value"
                       type="text"
-                      class="dt-edit-input"
+                      class="input input-xs w-full"
                       @blur="saveEdit(row, col)"
                       @keyup.enter="saveEdit(row, col)"
                       @keyup.escape="cancelEdit"
@@ -197,11 +193,11 @@
                 <template v-else>
                   <!-- Relation -->
                   <template v-if="col.relation">
-                    <div class="dt-relation-cell">
-                      <span class="dt-relation-label">
+                    <div class="flex flex-col">
+                      <span class="text-sm">
                         {{ getRelationDisplay(col, row[col.field]) || '--' }}
                       </span>
-                      <span class="dt-relation-id">{{ truncate(String(row[col.field] ?? ''), 12) }}</span>
+                      <span class="font-mono text-[10px] text-base-content/50">{{ truncate(String(row[col.field] ?? ''), 12) }}</span>
                     </div>
                   </template>
                   <!-- Enum badge -->
@@ -214,16 +210,16 @@
                       <span
                         v-for="tag in row[col.field].slice(0, 3)"
                         :key="tag"
-                        class="dt-tag"
+                        class="badge badge-sm badge-outline"
                       >{{ tag }}</span>
-                      <span v-if="row[col.field].length > 3" class="dt-tag-dots">
+                      <span v-if="row[col.field].length > 3" class="badge badge-ghost badge-xs">
                         +{{ row[col.field].length - 3 }}
                       </span>
                     </div>
                   </template>
                   <!-- Boolean -->
                   <template v-else-if="col.type === 'bool' || col.type === 'boolean'">
-                    <span class="dt-bool" :class="row[col.field] ? 'dt-bool-on' : 'dt-bool-off'">
+                    <span class="inline-flex rounded-field bg-base-300/60 p-1" :class="row[col.field] ? 'text-success' : 'text-base-content/40'">
                       <component :is="row[col.field] ? Check : X" class="w-3.5 h-3.5" />
                     </span>
                   </template>
@@ -237,36 +233,36 @@
                   </template>
                   <!-- Date/DateTime -->
                   <template v-else-if="col.type === 'date' || col.type === 'datetime' || col.type === 'time'">
-                    <span class="dt-date-cell" :title="String(row[col.field] ?? '')">
+                    <span class="text-xs tabular-nums text-base-content/70" :title="String(row[col.field] ?? '')">
                       {{ formatDate(row[col.field]) }}
                     </span>
                   </template>
                   <!-- URL -->
                   <template v-else-if="col.type === 'url' && row[col.field]">
-                    <a :href="row[col.field]" target="_blank" rel="noopener" class="dt-url-link" @click.stop>
+                    <a :href="row[col.field]" target="_blank" rel="noopener" class="link link-primary text-xs" @click.stop>
                       <ExternalLink class="w-3 h-3 inline mr-1" />
                       {{ truncate(String(row[col.field]), 30) }}
                     </a>
                   </template>
                   <!-- Default string/number -->
                   <template v-else>
-                    <span class="dt-cell-text" :title="String(row[col.field] ?? '')">
+                    <span class="block max-w-xs truncate text-sm" :title="String(row[col.field] ?? '')">
                       {{ formatCell(row[col.field], col) }}
                     </span>
                   </template>
                   <!-- Edit hint on hover -->
-                  <span v-if="col.sortable && !col.readonly && !col.relation" class="dt-edit-hint">
+                  <span v-if="col.sortable && !col.readonly && !col.relation" class="hidden group-hover:inline-flex text-base-content/40">
                     <Pencil class="w-2.5 h-2.5" />
                   </span>
                 </template>
               </td>
               <!-- Actions -->
-              <td class="dt-col-actions">
-                <div class="dt-actions">
-                  <button class="dt-action-btn" title="Edit" @click="$emit('edit', row)">
+              <td class="w-20 text-right">
+                <div class="flex justify-end gap-1">
+                  <button class="btn btn-ghost btn-xs btn-square" title="Edit" @click="$emit('edit', row)">
                     <Pencil class="w-3.5 h-3.5" />
                   </button>
-                  <button class="dt-action-btn dt-action-danger" title="Delete" @click="$emit('delete', row)">
+                  <button class="btn btn-ghost btn-xs btn-square btn btn-error btn-xs btn-square" title="Delete" @click="$emit('delete', row)">
                     <Trash2 class="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -281,28 +277,28 @@
               v-if="expandable && expandedId === row._id"
               v-for="row in data.filter(r => r._id === expandedId)"
               :key="'exp-' + row._id"
-              class="dt-expand-row"
+              class="bg-base-300/20"
             >
               <td :colspan="totalCols" class="p-0">
-                <div class="dt-expand-content animate-fade-in">
+                <div class="p-4">
                   <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
                       <FileJson class="w-4 h-4 text-base-content/55" />
                       <span class="text-xs font-medium text-base-content/70">Document {{ row._id }}</span>
                     </div>
-                    <button class="btn-ghost-sm text-[11px]" @click="copyJson(row)">
+                    <button class="btn btn-ghost btn-sm text-[11px]" @click="copyJson(row)">
                       <ClipboardCopy class="w-3 h-3 mr-1" /> Copy JSON
                     </button>
                   </div>
-                  <pre class="dt-json-preview">{{ formatJson(row) }}</pre>
+                  <pre class="mockup-code text-xs max-h-64 overflow-auto rounded-box">{{ formatJson(row) }}</pre>
                 </div>
               </td>
             </tr>
 
             <!-- Empty state -->
             <tr v-if="!data.length && !loading">
-              <td :colspan="totalCols" class="dt-empty">
-                <div class="dt-empty-inner">
+              <td :colspan="totalCols" class="text-center py-12">
+                <div class="flex flex-col items-center">
                   <component :is="emptyIcon" class="w-10 h-10 text-base-content/50 mb-3" />
                   <div class="text-base-content/70 font-medium mb-1">{{ emptyTitle }}</div>
                   <div class="text-base-content/50 text-xs">{{ emptySubtitle }}</div>
@@ -315,7 +311,7 @@
     </div>
 
     <!-- ═══ Pagination Footer ═══ -->
-    <div v-if="!loading" class="dt-footer">
+    <div v-if="!loading" class="flex flex-wrap items-center justify-between gap-3 border-t border-base-300 p-3">
       <div class="flex items-center gap-3">
         <!-- Selection info -->
         <div v-if="selectable && selectedIds.size" class="flex items-center gap-2">
@@ -334,7 +330,7 @@
         <select
           :value="pageSize"
           @change="$emit('update:pageSize', Number($event.target.value))"
-          class="dt-page-size-select"
+          class="select select-sm w-20"
         >
           <option :value="10">10</option>
           <option :value="25">25</option>
@@ -343,9 +339,9 @@
         </select>
 
         <!-- Page navigation -->
-        <div class="dt-page-nav">
+        <div class="join">
           <button
-            class="dt-page-btn"
+            class="join-item btn btn-sm btn-square"
             :disabled="currentPage <= 1"
             @click="$emit('go-to-page', currentPage - 1)"
           >
@@ -353,11 +349,11 @@
           </button>
 
           <template v-for="p in pageNumbers" :key="p">
-            <span v-if="p === '...'" class="dt-page-dots">...</span>
+            <span v-if="p === '...'" class="px-2 text-base-content/50">...</span>
             <button
               v-else
-              class="dt-page-btn dt-page-num"
-              :class="{ 'dt-page-active': p === currentPage }"
+              class="join-item btn btn-sm btn-square btn-sm"
+              :class="{ 'btn-active btn-primary': p === currentPage }"
               @click="$emit('go-to-page', p)"
             >
               {{ p }}
@@ -365,7 +361,7 @@
           </template>
 
           <button
-            class="dt-page-btn"
+            class="join-item btn btn-sm btn-square"
             :disabled="currentPage >= totalPages"
             @click="$emit('go-to-page', currentPage + 1)"
           >
@@ -380,7 +376,7 @@
             type="number"
             :value="currentPage"
             @keyup.enter="$emit('go-to-page', Math.max(1, Math.min(Number($event.target.value), totalPages)))"
-            class="dt-jump-input"
+            class="input input-xs w-14"
             :min="1"
             :max="totalPages"
           />
@@ -495,7 +491,7 @@ function startEdit(row, col) {
     type: col.type,
   }
   nextTick(() => {
-    const inputs = document.querySelectorAll('.dt-edit-input')
+    const inputs = document.querySelectorAll('.input input-xs w-full')
     if (inputs.length) inputs[inputs.length - 1].focus()
   })
 }
@@ -616,7 +612,7 @@ function badgeClass(col, value) {
 
 function cellClass(col, row) {
   return {
-    'dt-cell-editable': col.sortable && !col.readonly && !col.relation,
+    'cursor-pointer': col.sortable && !col.readonly && !col.relation,
     'dt-cell-bool': col.type === 'bool' || col.type === 'boolean',
     'dt-cell-relation': col.relation,
     'dt-cell-enum': col.badge,

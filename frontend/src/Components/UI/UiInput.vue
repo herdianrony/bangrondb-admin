@@ -13,13 +13,7 @@
         :disabled="disabled"
         :required="required"
         :readonly="readonly"
-        :class="[
-          'input w-full',
-          error ? 'input-error' : '',
-          leftIcon ? 'pl-10' : '',
-          rightIcon ? 'pr-10' : '',
-          $attrs.class || ''
-        ]"
+        :class="[ 'input w-full', error ? 'input-error' : '', leftIcon ? 'pl-10' : '', rightIcon ? 'pr-10' : '', $attrs.class || '' ]"
         @input="$emit('update:modelValue', $event.target.value)"
         v-bind="$attrs"
       />

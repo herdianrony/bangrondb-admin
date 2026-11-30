@@ -10,7 +10,7 @@
         <div class="fixed inset-0 bg-base-100/80 backdrop-blur-sm" @click="close"></div>
 
         <!-- Panel -->
-        <div class="relative w-full max-w-2xl my-8 mx-4 animate-scale-in">
+        <div class="relative w-full max-w-2xl my-8 mx-4">
           <div class="card !p-0 overflow-hidden">
             <!-- ═══ Header ═══ -->
             <div class="px-6 py-5 border-b border-base-300/40 flex items-center justify-between bg-base-200">
@@ -49,7 +49,7 @@
                     <FileJson class="w-3.5 h-3.5" /> JSON
                   </button>
                 </div>
-                <button class="btn-ghost-sm !p-2" @click="close">
+                <button class="btn btn-ghost btn-sm !p-2" @click="close">
                   <X class="w-4 h-4" />
                 </button>
               </div>
@@ -70,7 +70,7 @@
               <!-- JSON Mode or No Schema -->
               <div v-else>
                 <div class="flex items-center justify-between mb-2">
-                  <label class="section-label mb-0">JSON Document</label>
+                  <label class="block text-xs font-medium text-base-content/60 mb-1.5 mb-0">JSON Document</label>
                   <button class="text-[11px] text-base-content/55 hover:text-base-content flex items-center gap-1 transition-colors" @click="formatJson">
                     <AlignLeft class="w-3 h-3" /> Format
                   </button>

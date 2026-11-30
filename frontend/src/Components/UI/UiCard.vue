@@ -1,9 +1,5 @@
 <template>
-  <div :class="[
-    'card bg-base-200 border border-base-300 shadow-sm',
-    hover ? 'hover:shadow-xl transition-shadow duration-200' : '',
-    className
-  ]">
+  <div :class="[ 'card bg-base-200 border border-base-300 shadow-sm', hover ? 'hover:shadow-xl transition-shadow duration-200' : '', className ]">
     <div v-if="padding" class="card-body"><slot /></div>
     <slot v-else />
   </div>

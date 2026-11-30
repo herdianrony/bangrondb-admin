@@ -1,217 +1,188 @@
 <template>
-  <div class="space-y-5 animate-fade-in">
+  <div class="space-y-5">
     <!-- Header -->
-    <div class="flex flex-wrap items-start justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary border border-primary grid place-items-center">
-          <LayoutTemplate class="w-5 h-5 text-primary" />
+    <section class="hero bg-base-200 rounded-box border border-base-300 py-6">
+      <div class="hero-content w-full max-w-none px-6 flex-col lg:flex-row lg:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-content"><LayoutTemplate class="size-5" /></div>
+          <div>
+            <h1 class="text-2xl font-bold">Content Studio</h1>
+            <p class="text-sm text-base-content/60">Halaman, blok, dan publishing dalam satu tempat</p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-2xl font-bold tracking-tight text-base-content">Content Studio</h1>
-          <p class="text-base-content/55 text-sm mt-0.5">Kelola halaman, blok, dan publishing dari satu tempat</p>
+        <div class="flex flex-wrap gap-2">
+          <button v-if="!installed" class="btn btn-primary" @click="installCms" :disabled="busy"><Download class="size-4" /> Install CMS</button>
+          <button class="btn btn-ghost" @click="loadAll" :disabled="busy"><RefreshCw class="size-4" :class="{'animate-spin':busy}" /> Refresh</button>
+          <button v-if="installed" class="btn btn-primary" @click="newPage"><Plus class="size-4" /> Halaman Baru</button>
         </div>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button v-if="!installed" class="btn flex items-center gap-2" @click="installCms" :disabled="busy">
-          <Download :size="15" /> Install CMS
-        </button>
-        <button class="btn btn-ghost flex items-center gap-2" @click="loadAll" :disabled="busy">
-          <RefreshCw :size="14" :class="{ 'animate-spin': busy }" /> Refresh
-        </button>
-        <button class="btn flex items-center gap-2" @click="newPage" :disabled="!installed">
-          <Plus :size="15" /> Halaman Baru
-        </button>
-      </div>
-    </div>
+    </section>
 
-    <div v-if="!installed" class="card border-dashed border-base-300/40 text-center py-14">
-      <LayoutTemplate class="w-10 h-10 mx-auto text-base-content/50 mb-3" />
-      <p class="text-base-content font-medium">CMS belum diinisialisasi</p>
-      <p class="text-base-content/55 text-sm mt-1">Klik <span class="text-primary">Install CMS</span> untuk membuat 9 koleksi konten di database <code class="font-mono">cms</code>.</p>
+    <div v-if="!installed" role="alert" class="alert alert-warning">
+      <LayoutTemplate class="size-5" />
+      <span>CMS belum diinisialisasi. Klik <b>Install CMS</b> untuk membuat 12 koleksi konten.</span>
     </div>
 
     <template v-else>
-      <!-- Page list -->
-      <div class="card">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-semibold text-base-content">Halaman <span class="text-base-content/55 font-normal">({{ pages.length }})</span></h2>
-          <input v-model="search" placeholder="Cari judul / slug…" class="input text-sm w-56" />
-        </div>
-        <div v-if="filteredPages.length === 0" class="text-center py-10 text-base-content/55 text-sm">Belum ada halaman.</div>
-        <div v-else class="space-y-2">
-          <div v-for="p in filteredPages" :key="p._id"
-               class="group flex flex-wrap items-center gap-3 px-3 py-2.5 rounded-lg border border-base-300/40 bg-base-300/20 hover:border-primary transition-colors">
-            <button class="flex-1 min-w-0 text-left" @click="editPage(p)">
-              <div class="flex items-center gap-2">
-                <span class="text-sm font-medium text-base-content truncate">{{ p.title }}</span>
-                <span class="badge" :class="statusClass(p.status)">{{ p.status }}</span>
-              </div>
-              <div class="text-[11px] text-base-content/55 font-mono truncate">/{{ p.slug }} · v{{ p.version }}</div>
-            </button>
-            <span class="text-[11px] text-base-content/55 hidden sm:block">{{ formatDate(p.updated_at) }}</span>
-            <div class="flex gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
-              <button class="p-1.5 rounded hover:bg-base-300/20 text-base-content/70 hover:text-primary" title="Preview" @click="preview(p)"><Eye :size="14" /></button>
-              <button class="p-1.5 rounded hover:bg-base-300/20 text-base-content/70 hover:text-success" title="Publish" v-if="p.status !== 'published'" @click="setStatus(p, 'published')"><Send :size="14" /></button>
-              <button class="p-1.5 rounded hover:bg-base-300/20 text-base-content/70 hover:text-warning" title="Unpublish" v-else @click="setStatus(p, 'draft')"><Undo2 :size="14" /></button>
-              <button class="p-1.5 rounded hover:bg-base-300/20 text-base-content/70 hover:text-error" title="Hapus" @click="removePage(p)"><Trash2 :size="14" /></button>
-            </div>
-          </div>
-        </div>
+      <!-- Tabs -->
+      <div role="tablist" class="tabs tabs-box bg-base-200 border border-base-300 w-fit">
+        <button role="tab" class="tab" :class="{'tab-active':tab==='pages'}" @click="tab='pages'">Halaman</button>
+        <button role="tab" class="tab" :class="{'tab-active':tab==='components'}" @click="tab='components'">Komponen</button>
+        <button role="tab" class="tab" :class="{'tab-active':tab==='templates'}" @click="tab='templates'">Template</button>
       </div>
 
-      <!-- Editor -->
-      <div v-if="form" class="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
-        <!-- Canvas -->
-        <div class="space-y-4">
-          <div class="card">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-semibold text-base-content">{{ form._id ? 'Edit Halaman' : 'Halaman Baru' }}</h2>
-              <div class="flex gap-2">
-                <button class="btn btn-ghost btn-sm" @click="cancelEdit">Batal</button>
-                <button class="btn btn-sm flex items-center gap-1.5" @click="save" :disabled="busy"><Save :size="13" /> Simpan Draft</button>
-              </div>
+      <!-- Pages -->
+      <div v-if="tab==='pages'" class="space-y-5">
+        <section class="card card-border bg-base-200">
+          <div class="card-body">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="card-title text-base">Daftar Halaman <span class="badge badge-ghost">{{ pages.length }}</span></h2>
+              <label class="input input-sm w-56"><Search class="size-3.5 opacity-60" /><input v-model="search" placeholder="Cari judul / slug…" /></label>
             </div>
-            <div class="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label class="section-label">Judul</label>
-                <input v-model="form.title" class="input text-sm" placeholder="Judul halaman" @input="syncSlug" />
-              </div>
-              <div>
-                <label class="section-label">Slug</label>
-                <input v-model="form.slug" class="input text-sm font-mono" placeholder="slug-halaman" />
-              </div>
-              <div>
-                <label class="section-label">Status</label>
-                <select v-model="form.status" class="input text-sm">
-                  <option value="draft">draft</option>
-                  <option value="scheduled">scheduled</option>
-                  <option value="published">published</option>
-                  <option value="archived">archived</option>
-                </select>
-              </div>
-              <div>
-                <label class="section-label">Template</label>
-                <select v-model="form.template" class="input text-sm">
-                  <option v-for="t in templates" :key="t._id" :value="t.name">{{ t.label }}</option>
-                </select>
-              </div>
-              <div>
-                <label class="section-label">Locale</label>
-                <input v-model="form.locale" class="input text-sm" />
-              </div>
-              <div>
-                <label class="section-label">Site</label>
-                <input v-model="form.site" class="input text-sm" />
-              </div>
+            <div class="overflow-x-auto rounded-box border border-base-300">
+              <table class="table table-zebra table-sm">
+                <thead><tr><th>Judul</th><th>Slug</th><th>Status</th><th>Versi</th><th>Update</th><th class="text-right">Aksi</th></tr></thead>
+                <tbody>
+                  <tr v-for="p in filteredPages" :key="p._id" class="hover">
+                    <td><button class="link link-hover font-medium" @click="editPage(p)">{{ p.title }}</button></td>
+                    <td class="font-mono text-xs text-base-content/60">/{{ p.slug }}</td>
+                    <td><span class="badge badge-sm" :class="statusClass(p.status)">{{ p.status }}</span></td>
+                    <td class="text-xs">v{{ p.version }}</td>
+                    <td class="text-xs text-base-content/60">{{ formatDate(p.updated_at) }}</td>
+                    <td>
+                      <div class="join justify-end">
+                        <button class="btn btn-ghost btn-xs join-item" title="Edit" @click="editPage(p)"><Pencil class="size-3.5" /></button>
+                        <button class="btn btn-ghost btn-xs join-item" title="Preview" @click="preview(p)"><Eye class="size-3.5" /></button>
+                        <button v-if="p.status!=='published'" class="btn btn-ghost btn-xs join-item text-success" title="Publish" @click="setStatus(p,'published')"><Send class="size-3.5" /></button>
+                        <button v-else class="btn btn-ghost btn-xs join-item text-warning" title="Unpublish" @click="setStatus(p,'draft')"><Undo2 class="size-3.5" /></button>
+                        <button class="btn btn-ghost btn-xs join-item text-error" title="Hapus" @click="removePage(p)"><Trash2 class="size-3.5" /></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr v-if="!filteredPages.length"><td colspan="6" class="text-center text-base-content/60 py-8">Belum ada halaman.</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <!-- Block canvas -->
-          <div class="card">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-semibold text-base-content">Blok Konten <span class="text-base-content/55 font-normal">({{ form.blocks.length }})</span></h2>
-              <span class="text-[11px] text-base-content/55">Klik blok untuk mengedit properti</span>
-            </div>
-            <div v-if="form.blocks.length === 0" class="rounded-lg border border-dashed border-base-300/40 py-10 text-center text-base-content/55 text-sm">
-              Belum ada blok. Tambahkan dari panel kanan.
-            </div>
-            <div class="space-y-2">
-              <div v-for="(b, i) in form.blocks" :key="b._id || i"
-                   class="rounded-lg border px-3 py-2.5 cursor-pointer transition-colors"
-                   :class="selectedBlock === i ? 'border-primary bg-primary/[0.06]' : 'border-base-300/40 bg-base-300/20 hover:border-base-300/60'"
-                   @click="selectedBlock = i">
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-mono text-base-content/50 w-5">{{ i + 1 }}</span>
-                  <component :is="iconFor(componentById(b.type)?.icon)" :size="14" class="text-primary" />
-                  <span class="text-sm font-medium text-base-content">{{ componentById(b.type)?.label || b.type }}</span>
-                  <span class="badge badge-outline text-[10px]">{{ b.type }}</span>
-                  <div class="ml-auto flex gap-0.5" @click.stop>
-                    <button class="p-1 rounded hover:bg-base-300/20 text-base-content/55 hover:text-base-content" :disabled="i===0" @click="moveBlock(i,-1)" title="Naik"><ArrowUp :size="13" /></button>
-                    <button class="p-1 rounded hover:bg-base-300/20 text-base-content/55 hover:text-base-content" :disabled="i===form.blocks.length-1" @click="moveBlock(i,1)" title="Turun"><ArrowDown :size="13" /></button>
-                    <button class="p-1 rounded hover:bg-base-300/20 text-base-content/55 hover:text-base-content" @click="duplicateBlock(i)" title="Duplikat"><Copy :size="13" /></button>
-                    <button class="p-1 rounded hover:bg-error hover:text-error" @click="removeBlock(i)" title="Hapus"><Trash2 :size="13" /></button>
+        <!-- Editor -->
+        <div v-if="form" class="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
+          <div class="space-y-4">
+            <section class="card card-border bg-base-200">
+              <div class="card-body">
+                <div class="flex items-center justify-between">
+                  <h2 class="card-title text-base">{{ form._id ? 'Edit Halaman' : 'Halaman Baru' }}</h2>
+                  <div class="card-actions"><button class="btn btn-ghost btn-sm" @click="cancelEdit">Batal</button><button class="btn btn-primary btn-sm" @click="save" :disabled="busy"><Save class="size-3.5" /> Simpan</button></div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <fieldset class="fieldset"><legend class="fieldset-legend">Judul</legend><input class="input w-full" v-model="form.title" @input="syncSlug" /></fieldset>
+                  <fieldset class="fieldset"><legend class="fieldset-legend">Slug</legend><input class="input w-full font-mono" v-model="form.slug" /></fieldset>
+                  <fieldset class="fieldset"><legend class="fieldset-legend">Status</legend><select class="select w-full" v-model="form.status"><option v-for="o in ['draft','scheduled','published','archived']" :key="o">{{ o }}</option></select></fieldset>
+                  <fieldset class="fieldset"><legend class="fieldset-legend">Template</legend><select class="select w-full" v-model="form.template"><option v-for="t in templates" :key="t._id" :value="t.name">{{ t.label }}</option></select></fieldset>
+                  <fieldset class="fieldset"><legend class="fieldset-legend">Locale</legend><input class="input w-full" v-model="form.locale" /></fieldset>
+                  <fieldset class="fieldset"><legend class="fieldset-legend">Site</legend><input class="input w-full" v-model="form.site" /></fieldset>
+                </div>
+              </div>
+            </section>
+
+            <section class="card card-border bg-base-200">
+              <div class="card-body">
+                <h2 class="card-title text-base">Blok Konten <span class="badge badge-ghost badge-sm">{{ form.blocks.length }}</span></h2>
+                <div v-if="!form.blocks.length" class="text-center py-10 text-base-content/60">Belum ada blok. Tambahkan dari panel kanan.</div>
+                <div class="space-y-2">
+                  <div v-for="(b,i) in form.blocks" :key="b._id||i" class="collapse collapse-arrow bg-base-100 border border-base-300" :class="selectedBlock===i?'border-primary':''" @click="selectedBlock=i">
+                    <input type="checkbox" :checked="selectedBlock===i" />
+                    <div class="collapse-title text-sm flex items-center gap-2">
+                      <component :is="iconFor(componentById(b.type)?.icon)" class="size-4 text-primary" />
+                      <span>{{ componentById(b.type)?.label || b.type }}</span>
+                      <span class="badge badge-ghost badge-xs ml-auto">{{ b.type }}</span>
+                    </div>
+                    <div class="collapse-content grid sm:grid-cols-2 gap-3" @click.stop>
+                      <fieldset v-for="(def,key) in (componentById(b.type)?.schema || {})" :key="key" class="fieldset">
+                        <legend class="fieldset-legend">{{ def.label || key }}</legend>
+                        <select v-if="def.type==='enum'" class="select w-full" v-model="b.props[key]"><option v-for="o in (def.options||[])" :key="o">{{ o }}</option></select>
+                        <input v-else-if="def.type==='bool'" type="checkbox" class="toggle toggle-primary" v-model="b.props[key]" />
+                        <textarea v-else-if="def.type==='text'" class="textarea w-full" rows="3" v-model="b.props[key]"></textarea>
+                        <input v-else class="input w-full" v-model="b.props[key]" />
+                      </fieldset>
+                      <div class="sm:col-span-2 join justify-end">
+                        <button class="btn btn-ghost btn-xs join-item" :disabled="i===0" @click="moveBlock(i,-1)"><ArrowUp class="size-3" /></button>
+                        <button class="btn btn-ghost btn-xs join-item" :disabled="i===form.blocks.length-1" @click="moveBlock(i,1)"><ArrowDown class="size-3" /></button>
+                        <button class="btn btn-ghost btn-xs join-item" @click="duplicateBlock(i)"><Copy class="size-3" /></button>
+                        <button class="btn btn-ghost btn-xs join-item text-error" @click="removeBlock(i)"><Trash2 class="size-3" /></button>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="mt-1.5 text-[11px] text-base-content/55 truncate pl-7">{{ blockSummary(b) }}</div>
               </div>
-            </div>
+            </section>
           </div>
 
-          <!-- Inspector -->
-          <div v-if="selectedBlockData" class="card">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-semibold text-base-content">Properti: {{ componentById(selectedBlockData.type)?.label || selectedBlockData.type }}</h2>
-              <button class="text-[11px] text-base-content/55 hover:text-base-content" @click="selectedBlock = -1">Tutup</button>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-3">
-              <div v-for="(def, key) in (componentById(selectedBlockData.type)?.schema || {})" :key="key">
-                <label class="section-label">{{ def.label || key }}</label>
-                <select v-if="def.type === 'enum'" v-model="selectedBlockData.props[key]" class="input text-sm">
-                  <option v-for="o in (def.options || [])" :key="o" :value="o">{{ o }}</option>
-                </select>
-                <input v-else-if="def.type === 'bool' || def.type === 'boolean'" type="checkbox" v-model="selectedBlockData.props[key]" class="rounded" />
-                <textarea v-else-if="def.type === 'text'" v-model="selectedBlockData.props[key]" class="input text-sm" :rows="def.rows || 4"></textarea>
-                <input v-else v-model="selectedBlockData.props[key]" class="input text-sm" :type="def.type === 'int' ? 'number' : 'text'" />
+          <aside class="space-y-4">
+            <section class="card card-border bg-base-200">
+              <div class="card-body">
+                <h2 class="card-title text-base">Tambah Blok</h2>
+                <ul class="menu w-full">
+                  <li v-for="c in enabledComponents" :key="c._id"><button @click="addBlock(c)"><component :is="iconFor(c.icon)" class="size-4 text-primary" />{{ c.label }}<span class="badge badge-ghost badge-xs ml-auto">{{ c.category }}</span></button></li>
+                </ul>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sidebar -->
-        <div class="space-y-4">
-          <div class="card">
-            <h2 class="text-sm font-semibold text-base-content mb-2">Tambah Blok</h2>
-            <div class="space-y-1.5">
-              <button v-for="c in enabledComponents" :key="c._id"
-                      class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg border border-base-300/40 bg-base-300/20 hover:border-primary hover:bg-primary/[0.06] text-left transition-colors"
-                      @click="addBlock(c)">
-                <component :is="iconFor(c.icon)" :size="14" class="text-primary" />
-                <span class="text-sm text-base-content">{{ c.label }}</span>
-                <span class="ml-auto text-[10px] text-base-content/50">{{ c.category }}</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="card">
-            <h2 class="text-sm font-semibold text-base-content mb-2">SEO</h2>
-            <div class="space-y-2">
-              <div>
-                <label class="section-label">Meta title</label>
-                <input v-model="form.seo.title" class="input text-sm" />
+            </section>
+            <section class="card card-border bg-base-200">
+              <div class="card-body">
+                <h2 class="card-title text-base">SEO</h2>
+                <fieldset class="fieldset"><legend class="fieldset-legend">Meta title</legend><input class="input w-full" v-model="form.seo.title" /></fieldset>
+                <fieldset class="fieldset"><legend class="fieldset-legend">Deskripsi</legend><textarea class="textarea w-full" rows="3" v-model="form.seo.description"></textarea></fieldset>
               </div>
-              <div>
-                <label class="section-label">Meta description</label>
-                <textarea v-model="form.seo.description" class="input text-sm" rows="3"></textarea>
+            </section>
+            <section v-if="form._id" class="card card-border bg-base-200">
+              <div class="card-body">
+                <h2 class="card-title text-base">Publish</h2>
+                <button v-if="form.status!=='published'" class="btn btn-primary btn-block btn-sm" @click="setStatus(form,'published')"><Send class="size-4" /> Publish</button>
+                <button v-else class="btn btn-ghost btn-block btn-sm" @click="setStatus(form,'draft')">Unpublish</button>
+                <button class="btn btn-ghost btn-block btn-sm" @click="preview(form)"><Eye class="size-4" /> Preview</button>
+                <div class="divider text-xs">Versi</div>
+                <ul class="menu w-full max-h-52 overflow-auto">
+                  <li v-for="v in versions" :key="v._id"><button @click="restore(v)"><span class="font-mono text-xs">v{{ v.version }}</span><span class="text-base-content/60 text-xs ml-auto">{{ formatDate(v.created_at) }}</span></button></li>
+                  <li v-if="!versions.length"><span class="text-base-content/50 text-xs">Belum ada riwayat.</span></li>
+                </ul>
               </div>
-            </div>
-          </div>
-
-          <div class="card" v-if="form._id">
-            <h2 class="text-sm font-semibold text-base-content mb-2">Publish & Version</h2>
-            <div class="space-y-2">
-              <button v-if="form.status !== 'published'" class="btn w-full flex items-center justify-center gap-2" @click="setStatus(form, 'published')">
-                <Send :size="14" /> Publish
-              </button>
-              <button v-else class="btn-ghost w-full" @click="setStatus(form, 'draft')">Unpublish</button>
-              <button class="btn-ghost w-full flex items-center justify-center gap-2" @click="preview(form)"><Eye :size="14" /> Preview</button>
-            </div>
-            <div class="mt-3 pt-3 border-t border-base-300/40">
-              <div class="flex items-center justify-between cursor-pointer" @click="showVersions = !showVersions">
-                <span class="text-xs text-base-content/70">Riwayat versi</span>
-                <ChevronDown :size="13" class="text-base-content/55" :class="{ 'rotate-180': showVersions }" />
-              </div>
-              <div v-if="showVersions" class="mt-2 space-y-1 max-h-52 overflow-y-auto">
-                <div v-for="v in versions" :key="v._id" class="flex items-center justify-between text-[11px] px-2 py-1.5 rounded bg-base-300/20">
-                  <span class="text-base-content/70">v{{ v.version }} · {{ formatDate(v.created_at) }}</span>
-                  <button class="text-primary hover:text-primary" @click="restore(v)">Pulihkan</button>
-                </div>
-                <div v-if="versions.length===0" class="text-[11px] text-base-content/50">Belum ada riwayat.</div>
-              </div>
-            </div>
-          </div>
+            </section>
+          </aside>
         </div>
       </div>
+
+      <!-- Components -->
+      <section v-else-if="tab==='components'" class="card card-border bg-base-200">
+        <div class="card-body">
+          <h2 class="card-title text-base">Component Registry <span class="badge badge-ghost">{{ components.length }}</span></h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div v-for="c in components" :key="c._id" class="card card-border bg-base-100">
+              <div class="card-body">
+                <h3 class="card-title text-sm"><component :is="iconFor(c.icon)" class="size-4 text-primary" />{{ c.label }}</h3>
+                <p class="text-xs text-base-content/60">{{ c.category }} · {{ c.name }}</p>
+                <div class="card-actions"><span class="badge badge-success badge-sm" v-if="c.enabled">aktif</span><span class="badge badge-ghost badge-sm" v-else>nonaktif</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Templates -->
+      <section v-else class="card card-border bg-base-200">
+        <div class="card-body">
+          <h2 class="card-title text-base">Templates <span class="badge badge-ghost">{{ templates.length }}</span></h2>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div v-for="t in templates" :key="t._id" class="card card-border bg-base-100">
+              <div class="card-body"><h3 class="card-title text-sm">{{ t.label }}</h3><p class="text-xs text-base-content/60">{{ t.name }} · {{ t.layout }}</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </template>
+  </div>
+</template>
+
   </div>
 </template>
 
@@ -220,13 +191,14 @@ import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
 import {
   LayoutTemplate, Download, RefreshCw, Plus, Eye, Send, Undo2, Trash2, Save,
-  ArrowUp, ArrowDown, Copy, ChevronDown,
+  ArrowUp, ArrowDown, Copy, ChevronDown, Search, Pencil,
   PanelsTopLeft, TextQuote, Image as ImageIcon, LayoutGrid, Code2, Box
 } from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 import { confirm as confirmDialog } from '@/composables/useConfirm'
 
 const toast = useToast()
+const tab = ref('pages')
 const busy = ref(false)
 const installed = ref(false)
 const pages = ref([])
@@ -252,9 +224,9 @@ function iconFor(name) {
 }
 function statusClass(s) {
   return ({
-    published: 'badge badge-success', draft: 'badge badge-warning',
-    scheduled: 'badge badge-info', archived: 'badge badge-ghost'
-  })[s] || 'badge badge-ghost'
+    published: 'badge-success', draft: 'badge-warning',
+    scheduled: 'badge-info', archived: 'badge-ghost'
+  })[s] || 'badge-ghost'
 }
 function formatDate(v) {
   if (!v) return '—'

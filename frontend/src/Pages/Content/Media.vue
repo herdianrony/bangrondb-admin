@@ -1,55 +1,45 @@
 <template>
-  <div class="space-y-5 animate-fade-in">
-    <div class="flex flex-wrap items-start justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-success to-success border border-success grid place-items-center">
-          <ImageIcon class="w-5 h-5 text-success" />
+  <div class="space-y-5">
+    <section class="hero bg-base-200 rounded-box border border-base-300 py-6">
+      <div class="hero-content w-full max-w-none px-6 flex-col lg:flex-row lg:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-content"><ImageIcon class="size-5" /></div>
+          <div><h1 class="text-2xl font-bold">Media Library</h1><p class="text-sm text-base-content/60">Upload aset, alt text, dan thumbnail otomatis</p></div>
         </div>
-        <div>
-          <h1 class="text-2xl font-bold tracking-tight text-base-content">Media Library</h1>
-          <p class="text-base-content/55 text-sm mt-0.5">Upload aset, kelola alt text, dan dapatkan URL thumbnail</p>
+        <label class="btn btn-primary cursor-pointer"><Upload class="size-4" /> Upload<input type="file" class="hidden" multiple @change="uploadFiles" /></label>
+      </div>
+    </section>
+
+    <div v-if="uploading" role="alert" class="alert alert-info"><span class="loading loading-spinner loading-sm"></span>Mengunggah {{ uploadCount }} file…</div>
+
+    <section class="card card-border bg-base-200">
+      <div class="card-body">
+        <div class="flex flex-wrap gap-3 items-end">
+          <fieldset class="fieldset"><legend class="fieldset-legend">Cari</legend><label class="input input-sm"><Search class="size-3.5 opacity-60" /><input v-model="search" placeholder="Nama / alt…" /></label></fieldset>
+          <fieldset class="fieldset"><legend class="fieldset-legend">Folder</legend><select class="select select-sm w-40" v-model="folder"><option value="">Semua folder</option><option v-for="f in folders" :key="f" :value="f">{{ f }}</option></select></fieldset>
+          <span class="badge badge-ghost ml-auto">{{ filtered.length }} aset</span>
         </div>
-      </div>
-      <label class="btn flex items-center gap-2 cursor-pointer">
-        <Upload :size="15" /> Upload
-        <input type="file" class="hidden" multiple @change="uploadFiles" />
-      </label>
-    </div>
 
-    <div v-if="uploading" class="card text-sm text-primary">Mengunggah {{ uploadCount }} file…</div>
-
-    <div class="card">
-      <div class="flex flex-wrap items-center gap-3 mb-4">
-        <input v-model="search" placeholder="Cari nama / alt…" class="input text-sm w-56" />
-        <select v-model="folder" class="input text-sm w-40">
-          <option value="">Semua folder</option>
-          <option v-for="f in folders" :key="f" :value="f">{{ f }}</option>
-        </select>
-        <span class="ml-auto text-xs text-base-content/55">{{ filtered.length }} aset</span>
-      </div>
-
-      <div v-if="filtered.length === 0" class="text-center py-14 text-base-content/55 text-sm">
-        Belum ada aset. Klik <span class="text-success">Upload</span> untuk menambahkan.
-      </div>
-      <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        <div v-for="m in filtered" :key="m._id"
-             class="group rounded-xl border border-base-300/40 bg-base-300/20 overflow-hidden hover:border-success transition-colors">
-          <div class="aspect-square bg-base-200 grid place-items-center overflow-hidden">
-            <img v-if="isImage(m)" :src="assetUrl(m._id, 240, 240)" :alt="m.alt || m.name" class="w-full h-full object-cover" />
-            <FileText v-else class="w-9 h-9 text-base-content/50" />
-          </div>
-          <div class="p-2.5">
-            <div class="text-[12px] text-base-content truncate" :title="m.name">{{ m.name }}</div>
-            <div class="text-[10px] text-base-content/55 mt-0.5">{{ formatSize(m.size) }} · {{ m.folder }}</div>
-            <input v-model="m.alt" class="input text-[11px] mt-2 !py-1" placeholder="Alt text" @change="saveAlt(m)" />
-            <div class="flex items-center gap-1 mt-2">
-              <button class="text-[10px] text-primary hover:text-primary truncate flex-1 text-left" @click="copyUrl(m)">Salin URL</button>
-              <button class="text-[10px] text-error hover:text-error" @click="remove(m)">Hapus</button>
+        <div v-if="!filtered.length" class="text-center py-14 text-base-content/60">Belum ada aset. Klik Upload untuk menambahkan.</div>
+        <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div v-for="m in filtered" :key="m._id" class="card card-border bg-base-100 shadow-sm">
+            <figure class="aspect-square bg-base-300 overflow-hidden">
+              <img v-if="isImage(m)" :src="assetUrl(m._id,240,240)" :alt="m.alt||m.name" class="w-full h-full object-cover" />
+              <FileText v-else class="size-10 text-base-content/40" />
+            </figure>
+            <div class="card-body p-3 gap-2">
+              <h3 class="card-title text-xs truncate" :title="m.name">{{ m.name }}</h3>
+              <p class="text-[10px] text-base-content/60">{{ formatSize(m.size) }} · {{ m.folder }}</p>
+              <input class="input input-xs w-full" v-model="m.alt" placeholder="Alt text" @change="saveAlt(m)" />
+              <div class="card-actions justify-end">
+                <button class="btn btn-ghost btn-xs" @click="copyUrl(m)">URL</button>
+                <button class="btn btn-ghost btn-xs text-error" @click="remove(m)"><Trash2 class="size-3" /></button>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 </template>
 

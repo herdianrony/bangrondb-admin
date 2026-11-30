@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-5 animate-fade-in">
+  <div class="space-y-5">
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-lg bg-warning border border-warning grid place-items-center">
         <Zap class="w-4 h-4 text-warning" />
@@ -19,7 +19,7 @@
     </div>
     <div class="card">
       <h3 class="font-semibold mb-2 flex items-center gap-2"><Zap :size="18" class="text-warning" /> Indexes</h3>
-      <pre class="code-block overflow-auto">{{ JSON.stringify(metrics, null, 2) }}</pre>
+      <pre class="mockup-code text-xs overflow-auto rounded-box">{{ JSON.stringify(metrics, null, 2) }}</pre>
     </div>
   </div>
 </template>

@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-5 animate-fade-in">
+  <div class="space-y-5">
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-lg bg-accent border border-cyan-500/20 grid place-items-center">
         <Puzzle class="w-4 h-4 text-accent" />
@@ -13,11 +13,11 @@
     <div class="card">
       <div class="flex flex-wrap gap-3 items-end">
         <div>
-          <label class="section-label">Database</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Database</label>
           <input v-model="db" placeholder="app" class="input w-36"/>
         </div>
         <div>
-          <label class="section-label">Collection</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Collection</label>
           <input v-model="col" placeholder="users" class="input w-44"/>
         </div>
         <div class="flex gap-2">
@@ -60,11 +60,11 @@
         <div class="flex justify-between items-center mb-2">
           <h3 class="font-semibold">Enhanced Schema JSON</h3>
           <div class="flex gap-2 text-xs">
-            <button class="btn-ghost-sm flex items-center gap-1" @click="syncFromBuilder">
+            <button class="btn btn-ghost btn-sm flex items-center gap-1" @click="syncFromBuilder">
               <ArrowLeftRight :size="12" />
               Sync from Builder
             </button>
-            <button class="btn-ghost-sm flex items-center gap-1" @click="syncToBuilder">
+            <button class="btn btn-ghost btn-sm flex items-center gap-1" @click="syncToBuilder">
               <ArrowLeftRight :size="12" />
               Sync to Builder
             </button>
@@ -80,7 +80,7 @@
           <Code2 :size="16" class="text-base-content/70" />
           <h3 class="font-semibold">Native validation preview</h3>
         </div>
-        <pre class="code-block h-[420px] overflow-auto">{{ nativePreview }}</pre>
+        <pre class="mockup-code text-xs overflow-auto rounded-box h-[420px] overflow-auto">{{ nativePreview }}</pre>
         <div class="text-[11px] text-base-content/70 mt-2">
           Auto-derived from the enhanced schema.<br/>
           BangronDB core patched: supports relation/date/tags/text/enum types.
@@ -95,15 +95,15 @@
         <textarea v-model="docText" rows="14" class="input font-mono text-sm"></textarea>
         <button class="btn w-full mt-2" @click="validate">Validate via API</button>
         <div class="flex gap-2 mt-2 text-xs flex-wrap">
-          <button class="btn-ghost-sm" @click="loadPreset('task')">Task Example</button>
-          <button class="btn-ghost-sm" @click="loadPreset('user')">User Example</button>
-          <button class="btn-ghost-sm" @click="seedExampleDoc">Auto fill defaults</button>
-          <button class="btn-ghost-sm" @click="clearSchema">Clear</button>
+          <button class="btn btn-ghost btn-sm" @click="loadPreset('task')">Task Example</button>
+          <button class="btn btn-ghost btn-sm" @click="loadPreset('user')">User Example</button>
+          <button class="btn btn-ghost btn-sm" @click="seedExampleDoc">Auto fill defaults</button>
+          <button class="btn btn-ghost btn-sm" @click="clearSchema">Clear</button>
         </div>
       </div>
       <div class="card">
         <h3 class="font-semibold mb-2">Result</h3>
-        <pre class="code-block h-[380px] overflow-auto">{{ result }}</pre>
+        <pre class="mockup-code text-xs overflow-auto rounded-box h-[380px] overflow-auto">{{ result }}</pre>
       </div>
     </div>
 

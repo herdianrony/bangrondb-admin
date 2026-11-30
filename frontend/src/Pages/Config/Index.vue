@@ -23,7 +23,7 @@
       </div>
       <div class="card">
         <h3 class="font-semibold mb-2">Current Configuration</h3>
-        <pre class="code-block max-h-[320px] overflow-auto">{{ JSON.stringify(cfg, null, 2) }}</pre>
+        <pre class="mockup-code text-xs overflow-auto rounded-box max-h-[320px] overflow-auto">{{ JSON.stringify(cfg, null, 2) }}</pre>
       </div>
     </div>
   </div>

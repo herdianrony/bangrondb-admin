@@ -1,18 +1,18 @@
 <template>
   <nav class="bottom-nav">
-    <a href="/" :class="['bottom-nav-item', isActive('/') ? 'active' : '']">
+    <a href="/" :class="['btn btn-ghost btn-sm flex-col', isActive('/') ? 'active' : '']">
       <LayoutDashboard /><span>Home</span>
     </a>
-    <a href="/users" :class="['bottom-nav-item', isActive('/users') ? 'active' : '']">
+    <a href="/users" :class="['btn btn-ghost btn-sm flex-col', isActive('/users') ? 'active' : '']">
       <Users /><span>Users</span>
     </a>
-    <a href="/roles" :class="['bottom-nav-item', isActive('/roles') ? 'active' : '']">
+    <a href="/roles" :class="['btn btn-ghost btn-sm flex-col', isActive('/roles') ? 'active' : '']">
       <Shield /><span>Roles</span>
     </a>
-    <a href="/permissions" :class="['bottom-nav-item', isActive('/permissions') ? 'active' : '']">
+    <a href="/permissions" :class="['btn btn-ghost btn-sm flex-col', isActive('/permissions') ? 'active' : '']">
       <KeyRound /><span>Perm</span>
     </a>
-    <a href="/auth/login" :class="['bottom-nav-item', isActive('/auth/') ? 'active' : '']">
+    <a href="/auth/login" :class="['btn btn-ghost btn-sm flex-col', isActive('/auth/') ? 'active' : '']">
       <LogIn /><span>Login</span>
     </a>
   </nav>

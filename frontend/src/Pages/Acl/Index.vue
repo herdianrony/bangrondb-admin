@@ -43,9 +43,9 @@
     <!-- collection selector + ACL toggle -->
     <div class="card">
       <div class="flex flex-wrap gap-3 items-end">
-        <div><label class="section-label">DB</label>
+        <div><label class="block text-xs font-medium text-base-content/60 mb-1.5">DB</label>
           <input v-model="db" class="input input-sm w-36" placeholder="app"/></div>
-        <div><label class="section-label">Collection</label>
+        <div><label class="block text-xs font-medium text-base-content/60 mb-1.5">Collection</label>
           <input v-model="col" class="input input-sm w-44" placeholder="users"/></div>
         <button class="btn btn-ghost btn-sm" @click="load">
           <RefreshCw :size="14" class="inline mr-1" /> Load ACL
@@ -72,7 +72,7 @@
       <div class="card lg:col-span-2">
         <h3 class="font-semibold mb-3">Roles & Permissions</h3>
         <div class="table-container">
-        <table class="table table-zebra table-sm data-table">
+        <table class="table table-zebra table-sm">
           <thead>
             <tr>
               <th class="text-left">Role</th>
@@ -93,7 +93,7 @@
                   @change="togglePerm(role,p,$event.target.checked)"/>
               </td>
               <td class="text-right">
-                <button class="btn-ghost-sm text-error" @click="removeRole(role)" title="Remove role"><X :size="14" /></button>
+                <button class="btn btn-ghost btn-sm text-error" @click="removeRole(role)" title="Remove role"><X :size="14" /></button>
               </td>
             </tr>
           </tbody>
@@ -123,7 +123,7 @@
             <Key :size="14" class="inline mr-1" /> Test + JWT
           </button>
         </div>
-        <pre class="code-block">{{ testResult }}</pre>
+        <pre class="mockup-code text-xs overflow-auto rounded-box">{{ testResult }}</pre>
         <div class="text-[10px] text-base-content/70">
           Headers used by server:<br/>
           <code>X-Role: admin,editor</code><br/>
@@ -156,7 +156,7 @@
               <option value="allow">allow</option>
               <option value="deny">deny</option>
             </select>
-            <button class="btn-ghost-sm text-error" @click="removeFieldRule(role, field)" title="Remove"><X :size="14" /></button>
+            <button class="btn btn-ghost btn-sm text-error" @click="removeFieldRule(role, field)" title="Remove"><X :size="14" /></button>
           </div>
           <div class="flex gap-2 mt-2">
             <input v-model="fieldRuleInput[role]" @keyup.enter="addFieldRule(role,'deny')"
@@ -171,7 +171,7 @@
       <div class="card">
         <h3 class="font-semibold mb-2">Row-level filter</h3>
         <div v-for="role in Object.keys(acl.roles)" :key="role" class="mb-3">
-          <label class="section-label">{{ role }}</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">{{ role }}</label>
           <textarea :value="JSON.stringify(acl.row_filters?.[role] || {}, null, 2)"
             @change="setRowFilter(role, $event.target.value)"
             rows="2" class="input font-mono text-[11px]"></textarea>
@@ -192,7 +192,7 @@
           <h3 class="font-semibold">API Keys</h3>
         </div>
         <div class="table-container">
-          <table class="table table-zebra table-sm data-table">
+          <table class="table table-zebra table-sm table table-zebra table-sm">
             <thead>
               <tr><th class="text-left">Key</th><th>Roles</th><th></th></tr>
             </thead>
@@ -232,7 +232,7 @@
           </button>
         </div>
         <div class="table-container max-h-64 overflow-auto text-[11px]">
-          <table class="table table-zebra table-sm data-table w-full">
+          <table class="table table-zebra table-sm w-full">
             <thead>
               <tr>
                 <th class="text-left">time</th><th>user</th><th>action</th><th>target</th><th>status</th>
@@ -250,7 +250,7 @@
                   </span>
                 </td>
               </tr>
-              <tr v-if="!audit.length"><td colspan="5" class="empty-state">No audit logs yet — make a request with X-Role / JWT</td></tr>
+              <tr v-if="!audit.length"><td colspan="5" class="hero text-center">No audit logs yet — make a request with X-Role / JWT</td></tr>
             </tbody>
           </table>
         </div>
@@ -259,7 +259,7 @@
 
     <details class="card">
       <summary class="cursor-pointer text-sm text-base-content">View Full ACL JSON</summary>
-      <pre class="code-block mt-2">{{ JSON.stringify(acl, null, 2) }}</pre>
+      <pre class="mockup-code text-xs overflow-auto rounded-box mt-2">{{ JSON.stringify(acl, null, 2) }}</pre>
     </details>
   </div>
 </template>

@@ -1,5 +1,5 @@
 <template>
-  <div class="animate-fade-in">
+  <div class="">
     <!-- Brand -->
     <div class="text-center mb-8">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-primary to-secondary grid place-items-center shadow-xl shadow-primary/20 mb-4">
@@ -9,18 +9,18 @@
       <p class="text-base-content/55 text-[13px] mt-1">Sign in to Bangron Studio</p>
     </div>
 
-    <div class="setup-card">
+    <div class="card bg-base-200 border border-base-300 shadow-xl p-8">
       <form @submit.prevent="login">
         <div class="space-y-4">
           <div>
-            <label class="setup-label">Username or Email</label>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-base-content/60 mb-1.5">Username or Email</label>
             <div class="relative">
               <User class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
               <input v-model="form.username" class="input !pl-10" placeholder="admin" autofocus />
             </div>
           </div>
           <div>
-            <label class="setup-label">Password</label>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-base-content/60 mb-1.5">Password</label>
             <div class="relative">
               <Lock class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
               <input v-model="form.password" :type="showPass ? 'text' : 'password'" class="input !pl-10 !pr-10" placeholder="Enter your password" />
@@ -37,7 +37,7 @@
           <span>{{ error }}</span>
         </div>
 
-        <div class="setup-btn-row mt-6">
+        <div class="flex gap-2.5 mt-7 mt-6">
           <button type="submit" class="btn w-full" :disabled="loading">
             <Loader2 v-if="loading" class="w-4 h-4 animate-spin" />
             <span v-else>Sign In</span>

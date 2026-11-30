@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-5 animate-fade-in">
+  <div class="space-y-5">
     <!-- Breadcrumb & Header -->
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3 min-w-0">
@@ -7,8 +7,8 @@
           <ArrowLeft class="w-4 h-4" />
         </a>
         <div class="min-w-0">
-          <h1 class="page-title truncate">{{ col }}</h1>
-          <p class="page-desc flex items-center gap-2">
+          <h1 class="text-2xl font-bold tracking-tight truncate">{{ col }}</h1>
+          <p class="text-sm text-base-content/60 mt-1 flex items-center gap-2">
             <Database class="w-3 h-3" />
             <a :href="`/databases/${db}`" class="font-mono text-base-content/70 hover:text-primary transition-colors">{{ db }}</a>
             <span class="text-base-content/50">/</span>
@@ -50,17 +50,17 @@
           <span class="hidden sm:inline">Filters</span>
         </button>
         <div class="relative" ref="colMenuRef">
-          <button class="btn-ghost-sm" @click="colMenuOpen = !colMenuOpen">
+          <button class="btn btn-ghost btn-sm" @click="colMenuOpen = !colMenuOpen">
             <Columns3 class="w-3.5 h-3.5" />
             <span class="hidden sm:inline">Columns</span>
           </button>
           <Transition name="dropdown">
-            <div v-if="colMenuOpen" class="col-dropdown">
+            <div v-if="colMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-60 rounded-box bg-base-200 border border-base-300 shadow-xl z-50 p-2">
               <div class="text-[10px] uppercase tracking-wider text-base-content/55 font-semibold px-3 py-2">
                 Toggle Columns ({{ visibleColCount }}/{{ allColumns.length }})
               </div>
               <div class="max-h-60 overflow-y-auto">
-                <label v-for="c in allColumns" :key="c.field" class="col-dropdown-item">
+                <label v-for="c in allColumns" :key="c.field" class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-base-300/30 rounded-field cursor-pointer w-full">
                   <input type="checkbox" v-model="c.visible" class="rounded" />
                   <span class="truncate">{{ c.label }}</span>
                   <span class="text-[10px] text-base-content/50 font-mono ml-auto flex-shrink-0">{{ shortType(c.type) }}</span>
@@ -69,7 +69,7 @@
             </div>
           </Transition>
         </div>
-        <button class="btn-ghost-sm !p-2" @click="loadDocs" title="Refresh">
+        <button class="btn btn-ghost btn-sm !p-2" @click="loadDocs" title="Refresh">
           <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
         </button>
       </div>
@@ -128,7 +128,7 @@
     <Teleport to="body">
       <div v-if="deleteTarget" class="fixed inset-0 z-50 flex items-center justify-center p-4" @keydown.escape="deleteTarget = null">
         <div class="fixed inset-0 bg-base-100/80 backdrop-blur-sm" @click="deleteTarget = null"></div>
-        <div class="relative card w-full max-w-sm animate-scale-in">
+        <div class="relative card w-full max-w-sm">
           <div class="flex items-start gap-3 mb-4">
             <div class="w-10 h-10 rounded-xl bg-error border border-error grid place-items-center flex-shrink-0">
               <AlertTriangle class="w-5 h-5 text-error" />
@@ -139,7 +139,7 @@
             </div>
           </div>
           <div class="flex justify-end gap-2">
-            <button class="btn-ghost-sm" @click="deleteTarget = null">Cancel</button>
+            <button class="btn btn-ghost btn-sm" @click="deleteTarget = null">Cancel</button>
             <button class="btn-sm !bg-error hover:!bg-error" @click="doDelete" :disabled="deleting">
               <Loader2 v-if="deleting" class="w-3.5 h-3.5 animate-spin" />
               <Trash2 v-else class="w-3.5 h-3.5" />Delete

@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-5 animate-fade-in">
+  <div class="space-y-5">
     <!-- ═══ Breadcrumb & Header ═══ -->
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3 min-w-0">
@@ -8,10 +8,10 @@
         </a>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="page-title truncate">{{ collection || 'Documents' }}</h1>
+            <h1 class="text-2xl font-bold tracking-tight truncate">{{ collection || 'Documents' }}</h1>
             <span v-if="loading" class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
           </div>
-          <p class="page-desc flex items-center gap-2">
+          <p class="text-sm text-base-content/60 mt-1 flex items-center gap-2">
             <Database class="w-3 h-3" />
             <span class="font-mono text-base-content/70">{{ db }}</span>
             <span v-if="collection" class="text-base-content/50">/</span>
@@ -31,7 +31,7 @@
     <div v-if="!collection" class="card">
       <div class="flex flex-wrap gap-4 items-end">
         <div class="w-full sm:w-56">
-          <label class="section-label flex items-center gap-1.5">
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5 flex items-center gap-1.5">
             <Database :size="13" class="text-base-content/55" />
             Database
           </label>
@@ -41,7 +41,7 @@
           </select>
         </div>
         <div class="w-full sm:w-64">
-          <label class="section-label flex items-center gap-1.5">
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5 flex items-center gap-1.5">
             <FolderOpen :size="13" class="text-base-content/55" />
             Collection
           </label>
@@ -101,12 +101,12 @@
 
         <!-- Column toggle -->
         <div class="relative" ref="colMenuRef">
-          <button class="btn-ghost-sm flex items-center gap-1.5" @click="colMenuOpen = !colMenuOpen">
+          <button class="btn btn-ghost btn-sm flex items-center gap-1.5" @click="colMenuOpen = !colMenuOpen">
             <Columns3 class="w-3.5 h-3.5" />
             <span class="hidden sm:inline">Columns</span>
           </button>
           <Transition name="dropdown">
-            <div v-if="colMenuOpen" class="col-dropdown">
+            <div v-if="colMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-60 rounded-box bg-base-200 border border-base-300 shadow-xl z-50 p-2">
               <div class="text-[10px] uppercase tracking-wider text-base-content/55 font-semibold px-3 py-2">
                 Toggle Columns ({{ visibleColCount }}/{{ allColumns.length }})
               </div>
@@ -114,7 +114,7 @@
                 <label
                   v-for="col in allColumns"
                   :key="col.field"
-                  class="col-dropdown-item"
+                  class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-base-300/30 rounded-field cursor-pointer w-full"
                 >
                   <input type="checkbox" v-model="col.visible" class="rounded" />
                   <span class="truncate">{{ col.label }}</span>
@@ -131,17 +131,17 @@
 
         <!-- Export -->
         <div class="relative" ref="exportMenuRef">
-          <button class="btn-ghost-sm flex items-center gap-1.5" @click="exportMenuOpen = !exportMenuOpen">
+          <button class="btn btn-ghost btn-sm flex items-center gap-1.5" @click="exportMenuOpen = !exportMenuOpen">
             <Download class="w-3.5 h-3.5" />
             <span class="hidden sm:inline">Export</span>
           </button>
           <Transition name="dropdown">
-            <div v-if="exportMenuOpen" class="col-dropdown !w-44">
-              <button class="col-dropdown-item w-full" @click="exportJson">
+            <div v-if="exportMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-60 rounded-box bg-base-200 border border-base-300 shadow-xl z-50 p-2 !w-44">
+              <button class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-base-300/30 rounded-field cursor-pointer w-full w-full" @click="exportJson">
                 <FileJson class="w-4 h-4 text-info" />
                 <span>Export JSON</span>
               </button>
-              <button class="col-dropdown-item w-full" @click="exportCsv">
+              <button class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-base-300/30 rounded-field cursor-pointer w-full w-full" @click="exportCsv">
                 <FileSpreadsheet class="w-4 h-4 text-success" />
                 <span>Export CSV</span>
               </button>
@@ -150,7 +150,7 @@
         </div>
 
         <!-- Refresh -->
-        <button class="btn-ghost-sm !p-2" @click="loadDocs" title="Refresh data">
+        <button class="btn btn-ghost btn-sm !p-2" @click="loadDocs" title="Refresh data">
           <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
         </button>
       </div>
@@ -217,7 +217,7 @@
     </div>
 
     <!-- ═══ Empty State (no collection selected) ═══ -->
-    <div v-if="!collection" class="empty-state py-24">
+    <div v-if="!collection" class="hero text-center py-24">
       <div class="w-20 h-20 rounded-2xl bg-primary border border-primary grid place-items-center mb-5 mx-auto">
         <Table2 class="w-9 h-9 text-primary" />
       </div>
@@ -246,7 +246,7 @@
     <Teleport to="body">
       <div v-if="deleteTarget" class="fixed inset-0 z-50 flex items-center justify-center p-4" @keydown.escape="deleteTarget = null">
         <div class="fixed inset-0 bg-base-100/80 backdrop-blur-sm" @click="deleteTarget = null"></div>
-        <div class="relative card w-full max-w-sm animate-scale-in">
+        <div class="relative card w-full max-w-sm">
           <div class="flex items-start gap-3 mb-4">
             <div class="w-10 h-10 rounded-xl bg-error border border-error grid place-items-center flex-shrink-0">
               <AlertTriangle class="w-5 h-5 text-error" />
@@ -261,7 +261,7 @@
             </div>
           </div>
           <div class="flex justify-end gap-2">
-            <button class="btn-ghost-sm" @click="deleteTarget = null">Cancel</button>
+            <button class="btn btn-ghost btn-sm" @click="deleteTarget = null">Cancel</button>
             <button class="btn-sm !bg-error hover:!bg-error" @click="doDelete" :disabled="deleting">
               <Loader2 v-if="deleting" class="w-3.5 h-3.5 animate-spin" />
               <Trash2 v-else class="w-3.5 h-3.5" />

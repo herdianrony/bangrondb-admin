@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-5 animate-fade-in">
+  <div class="space-y-5">
     <!-- ── Page Header ── -->
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
@@ -21,7 +21,7 @@
     <div class="card">
       <div class="flex flex-wrap gap-4 items-end">
         <div class="w-full sm:w-52">
-          <label class="section-label flex items-center gap-1.5">
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5 flex items-center gap-1.5">
             <Database :size="13" class="text-base-content/55" />
             Database
           </label>
@@ -37,20 +37,20 @@
     </div>
 
     <!-- ── KPI Row ── -->
-    <div v-if="db && collections.length" class="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in">
-      <div class="kpi-card">
+    <div v-if="db && collections.length" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="stat bg-base-200 shadow-sm">
         <div class="text-xs text-base-content/55 mb-1">Collections</div>
         <div class="text-xl font-bold text-base-content">{{ collections.length }}</div>
       </div>
-      <div class="kpi-card">
+      <div class="stat bg-base-200 shadow-sm">
         <div class="text-xs text-base-content/55 mb-1">Total Documents</div>
         <div class="text-xl font-bold text-base-content">{{ totalDocs }}</div>
       </div>
-      <div class="kpi-card">
+      <div class="stat bg-base-200 shadow-sm">
         <div class="text-xs text-base-content/55 mb-1">Schema Fields</div>
         <div class="text-xl font-bold text-base-content">{{ totalFields }}</div>
       </div>
-      <div class="kpi-card">
+      <div class="stat bg-base-200 shadow-sm">
         <div class="text-xs text-base-content/55 mb-1">Relations</div>
         <div class="text-xl font-bold text-base-content">{{ totalRelations }}</div>
       </div>
@@ -61,11 +61,11 @@
       <div
         v-for="col in collections"
         :key="col.name"
-        class="card-hover animate-scale-in group"
+        class="hover:shadow-xl transition-shadow group"
         :class="{ 'border-error': deleteTarget === col.name }"
       >
         <!-- Delete confirmation -->
-        <div v-if="deleteTarget === col.name" class="animate-fade-in">
+        <div v-if="deleteTarget === col.name" class="">
           <div class="flex items-start gap-3 mb-4">
             <div class="w-9 h-9 rounded-xl bg-error border border-error grid place-items-center flex-shrink-0 mt-0.5">
               <AlertCircle class="w-5 h-5 text-error" />
@@ -76,7 +76,7 @@
             </div>
           </div>
           <div class="flex gap-2 justify-end">
-            <button class="btn-ghost-sm" @click="deleteTarget = null">Cancel</button>
+            <button class="btn btn-ghost btn-sm" @click="deleteTarget = null">Cancel</button>
             <button class="btn-sm !bg-error hover:!bg-error" @click="confirmDelete(col.name)">Delete</button>
           </div>
         </div>
@@ -94,7 +94,7 @@
               </div>
             </div>
             <button
-              class="btn-ghost-sm opacity-0 group-hover:opacity-100 !text-error !border-error/40 hover:!bg-error/20 transition-opacity"
+              class="btn btn-ghost btn-sm opacity-0 group-hover:opacity-100 !text-error !border-error/40 hover:!bg-error/20 transition-opacity"
               @click="deleteTarget = col.name"
               title="Delete collection"
             >
@@ -140,7 +140,7 @@
     </div>
 
     <!-- ── Empty State ── -->
-    <div v-if="!collections.length && db" class="empty-state py-24">
+    <div v-if="!collections.length && db" class="hero text-center py-24">
       <div class="w-16 h-16 rounded-2xl bg-primary border border-primary grid place-items-center mb-5 mx-auto">
         <FolderPlus class="w-8 h-8 text-primary" />
       </div>
@@ -153,7 +153,7 @@
     </div>
 
     <!-- ── No DB selected ── -->
-    <div v-if="!db" class="empty-state py-24">
+    <div v-if="!db" class="hero text-center py-24">
       <div class="w-16 h-16 rounded-2xl bg-slate-500/10 border border-slate-500/20 grid place-items-center mb-5 mx-auto">
         <Database class="w-8 h-8 text-base-content/55" />
       </div>
@@ -167,7 +167,7 @@
       class="fixed inset-0 bg-base-100/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 overflow-y-auto"
       @click.self="closeCreateModal"
     >
-      <div class="card w-full max-w-2xl my-8 animate-scale-in">
+      <div class="card w-full max-w-2xl my-8">
         <div class="flex items-center justify-between mb-5">
           <div>
             <h3 class="font-bold text-lg text-base-content flex items-center gap-2">
@@ -183,7 +183,7 @@
 
         <!-- Collection name -->
         <div class="mb-5">
-          <label class="section-label">Collection Name</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Collection Name</label>
           <div class="relative">
             <FolderOpen class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
             <input
@@ -202,24 +202,19 @@
 
         <!-- Template selector -->
         <div class="mb-5">
-          <label class="section-label">Starter Template</label>
+          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Starter Template</label>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-2">
             <button
               v-for="(tpl, key) in templates"
               :key="key"
               class="text-left p-3.5 rounded-xl border transition-all duration-150"
-              :class="selectedTemplate === key
-                ? 'bg-primary border-primary ring-1 ring-indigo-500/20'
-                : 'bg-base-200 border-base-300/40 hover:border-base-300/40 hover:bg-base-200'"
+              :class="selectedTemplate === key ? 'bg-primary border-primary ring-1 ring-indigo-500/20' : 'bg-base-200 border-base-300/40 hover:border-base-300/40 hover:bg-base-200'"
               @click="selectedTemplate = key"
             >
               <component
                 :is="tpl.icon"
                 class="w-5 h-5 mb-2"
-                :class="{
-                  'text-base-content/55': selectedTemplate !== key,
-                  'text-primary': selectedTemplate === key
-                }"
+                :class="{ 'text-base-content/55': selectedTemplate !== key, 'text-primary': selectedTemplate === key }"
               />
               <div class="text-sm font-semibold text-base-content">{{ tpl.label }}</div>
               <div class="text-[11px] text-base-content/55 mt-0.5 leading-snug">{{ tpl.desc }}</div>

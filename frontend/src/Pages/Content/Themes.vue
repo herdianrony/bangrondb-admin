@@ -1,65 +1,51 @@
 <template>
-  <div class="space-y-5 animate-fade-in">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary to-purple-600/10 border border-secondary grid place-items-center">
-        <Palette class="w-5 h-5 text-secondary" />
+  <div class="space-y-5">
+    <section class="hero bg-base-200 rounded-box border border-base-300 py-6">
+      <div class="hero-content w-full max-w-none px-6 flex-col lg:flex-row lg:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-content"><Palette class="size-5" /></div>
+          <div><h1 class="text-2xl font-bold">Themes</h1><p class="text-sm text-base-content/60">Aktifkan tema dan atur opsi tanpa mengubah kode</p></div>
+        </div>
+        <a href="/t/tentang" target="_blank" class="btn btn-ghost"><ExternalLink class="size-4" /> Lihat Situs</a>
       </div>
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-base-content">Themes</h1>
-        <p class="text-base-content/55 text-sm mt-0.5">Aktifkan tema, ubah opsi, dan lihat hasil render halaman</p>
-      </div>
-      <a href="/t/tentang" target="_blank" class="ml-auto btn btn-ghost btn-sm flex items-center gap-1.5"><ExternalLink :size="13" /> Lihat situs</a>
-    </div>
+    </section>
 
     <div class="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
-      <div class="grid sm:grid-cols-2 gap-3">
-        <div v-for="t in themes" :key="t.slug"
-             class="rounded-xl border p-4 transition-colors"
-             :class="t.active ? 'border-secondary bg-secondary/[0.07]' : 'border-base-300/40 bg-base-300/20 hover:border-base-300/60'">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-sm font-semibold text-base-content">{{ t.label || t.name }}</h2>
-                <span v-if="t.active" class="badge badge-success text-[10px]">aktif</span>
-              </div>
-              <p class="text-[11px] text-base-content/55 mt-1">{{ t.description }}</p>
-              <p class="text-[10px] text-base-content/50 font-mono mt-2">{{ t.slug }} · v{{ t.version }}</p>
+      <section class="grid sm:grid-cols-2 gap-3">
+        <div v-for="t in themes" :key="t.slug" class="card card-border bg-base-200 shadow-sm" :class="t.active?'border-primary':''">
+          <div class="card-body gap-3">
+            <div class="flex items-center justify-between"><h2 class="card-title text-base">{{ t.label || t.name }}</h2><span v-if="t.active" class="badge badge-success badge-sm">aktif</span></div>
+            <p class="text-xs text-base-content/60">{{ t.description }}</p>
+            <div class="rounded-box border border-base-300 bg-base-100 p-4 text-xs">
+              <div class="font-bold mb-1">Preview</div><div class="h-2 w-3/4 rounded bg-primary mb-2"></div><div class="h-2 w-1/2 rounded bg-base-300 mb-2"></div>
+              <div class="flex gap-1"><span class="badge badge-primary badge-xs">Primary</span><span class="badge badge-success badge-xs">Success</span></div>
             </div>
-            <Palette :size="18" class="text-base-content/50" />
-          </div>
-          <div class="flex gap-2 mt-4">
-            <button v-if="!t.active" class="btn-sm" @click="activate(t)">Aktifkan</button>
-            <button v-else class="btn-ghost-sm" @click="select(t)">Opsi</button>
-            <a :href="`/t/tentang`" target="_blank" class="btn-ghost-sm flex items-center gap-1"><ExternalLink :size="12" /> Preview</a>
+            <div class="card-actions justify-end">
+              <button v-if="!t.active" class="btn btn-primary btn-sm" @click="activate(t)">Aktifkan</button>
+              <button class="btn btn-ghost btn-sm" @click="select(t)">Opsi</button>
+              <a href="/t/tentang" target="_blank" class="btn btn-ghost btn-sm"><ExternalLink class="size-3.5" /></a>
+            </div>
+            <div class="text-[10px] font-mono text-base-content/50">{{ t.slug }} · v{{ t.version }}</div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div v-if="current" class="card">
-        <h2 class="text-sm font-semibold text-base-content mb-1">Opsi: {{ current.label }}</h2>
-        <p class="text-[11px] text-base-content/55 mb-3">Disimpan di <code class="font-mono">storage/config/theme.json</code></p>
-        <div class="space-y-3">
-          <div v-for="(def, key) in (current.options || {})" :key="key">
-            <label class="section-label">{{ def.label || key }}</label>
-            <input v-if="def.type === 'color'" type="color" v-model="optionValues[key]" class="input h-10 !p-1" />
-            <input v-else-if="def.type === 'bool' || def.type === 'boolean'" type="checkbox" v-model="optionValues[key]" class="rounded" />
-            <input v-else v-model="optionValues[key]" class="input text-sm" />
-          </div>
-          <div v-if="!Object.keys(current.optionsSchema || current.options_def || {}).length" class="text-xs text-base-content/50">Tema ini tidak mendefinisikan opsi.</div>
-          <button class="btn-sm w-full" @click="saveOptions" :disabled="busy">Simpan Opsi</button>
+      <aside v-if="current" class="card card-border bg-base-200 sticky top-20">
+        <div class="card-body">
+          <h2 class="card-title text-base">Opsi: {{ current.label }}</h2>
+          <p class="text-[11px] text-base-content/60">Tersimpan di storage/config/theme.json</p>
+          <fieldset v-for="(def,key) in (current.options||{})" :key="key" class="fieldset">
+            <legend class="fieldset-legend">{{ def.label || key }}</legend>
+            <input v-if="def.type==='color'" type="color" class="input w-full h-10 p-1" v-model="optionValues[key]" />
+            <input v-else-if="def.type==='bool'" type="checkbox" class="toggle toggle-primary" v-model="optionValues[key]" />
+            <input v-else class="input w-full" v-model="optionValues[key]" />
+          </fieldset>
+          <div class="card-actions"><button class="btn btn-primary btn-block btn-sm" @click="saveOptions">Simpan Opsi</button></div>
+          <div class="divider text-xs">Template hierarchy</div>
+          <code class="text-[10px] text-base-content/60">page-{slug} → page-{id} → page-{template} → page → index</code>
         </div>
-      </div>
-      <div v-else class="card text-center py-12 text-base-content/55 text-sm">Pilih tema untuk mengedit opsi.</div>
-    </div>
-
-    <div class="card">
-      <h2 class="text-sm font-semibold text-base-content mb-2">Template hierarchy</h2>
-      <p class="text-xs text-base-content/55 leading-relaxed">
-        <code class="font-mono">page-{slug}.php</code> → <code class="font-mono">page-{id}.php</code> →
-        <code class="font-mono">page-{template}.php</code> → <code class="font-mono">page.php</code> →
-        <code class="font-mono">index.php</code>. Tema juga bisa meng-override render blok lewat
-        <code class="font-mono">functions.php</code>.
-      </p>
+      </aside>
+      <aside v-else class="card card-border bg-base-200"><div class="card-body text-center text-base-content/60">Pilih tema untuk mengedit opsi.</div></aside>
     </div>
   </div>
 </template>
