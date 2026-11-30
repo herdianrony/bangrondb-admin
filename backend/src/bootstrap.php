@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use App\Inertia\Inertia;
 use App\Services\BangronService;
+use App\Services\ContentService;
 use App\Logging\LoggerFactory;
 use Monolog\Logger;
 
@@ -61,6 +62,14 @@ if (!is_dir($appLogDir)) {
 // ─── Flight Services ──────────────────────────────────────────────────
 
 Flight::register('bangron', BangronService::class, [$dbPath]);
+Flight::map('content', function (): ContentService {
+    $bangron = Flight::bangron();
+    return new ContentService(
+        $bangron->getClient(),
+        $_ENV['CMS_DB'] ?? 'cms',
+        $_ENV['JWT_SECRET'] ?? $_ENV['ENCRYPTION_KEY'] ?? null
+    );
+});
 Flight::register('inertia', Inertia::class);
 
 // Store logger in Flight for global access
@@ -120,3 +129,4 @@ require_once __DIR__ . '/Http/Routes/web.php';
 require_once __DIR__ . '/Http/Routes/auth.php';
 require_once __DIR__ . '/Http/Routes/api.php';
 require_once __DIR__ . '/Http/Routes/admin.php';
+require_once __DIR__ . '/Http/Routes/content.php';
