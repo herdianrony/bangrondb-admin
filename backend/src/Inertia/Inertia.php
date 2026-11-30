@@ -63,7 +63,7 @@ try {
 
         echo <<<HTML
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="bangron">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>

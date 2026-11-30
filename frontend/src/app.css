@@ -5,113 +5,65 @@
 :root {
   color-scheme: dark;
   --sidebar-w: 260px;
-  --bg-base: #0f1117;
-  --bg-surface: #161922;
-  --bg-elevated: #1c1f2e;
-  --border-subtle: rgba(255,255,255,0.07);
-  --accent: #6366f1;
-  --accent-hover: #818cf8;
+  --border-subtle: oklch(var(--bc) / 0.08);
 }
 
-* { scrollbar-width: thin; scrollbar-color: #2a2d3a transparent; }
+* { scrollbar-width: thin; scrollbar-color: oklch(var(--bc) / 0.2) transparent; }
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #2a2d3a; border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #3a3d4a; }
+::-webkit-scrollbar-thumb { background: oklch(var(--bc) / 0.2); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(var(--bc) / 0.35); }
 
 body {
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background: var(--bg-base);
-  color: #e2e8f0;
+  background: oklch(var(--b1));
+  color: oklch(var(--bc));
 }
 
-/* ── Surface & Cards ── */
+/* ── Surface & Cards (DaisyUI tokens) ── */
 .glass {
-  @apply bg-[#161922]/80 backdrop-blur-xl border rounded-2xl;
-  border-color: var(--border-subtle);
+  @apply bg-base-200/70 backdrop-blur-xl border border-base-300/40 rounded-box;
 }
 .card {
-  @apply glass p-5;
+  @apply bg-base-200/60 border border-base-300/40 rounded-box p-5;
 }
 .card-hover {
-  @apply glass p-5 hover:border-white/[0.12] hover:bg-[#1c1f2e]/50 transition-all duration-200;
+  @apply bg-base-200/60 border border-base-300/40 rounded-box p-5
+         hover:border-base-300/80 hover:bg-base-300/30 transition-all duration-200;
 }
 
-/* ── Buttons ── */
+/* ── Buttons: DaisyUI provides .btn, .btn-sm, .btn-ghost ── */
 .btn {
-  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold
-         bg-indigo-600 hover:bg-indigo-500
-         active:scale-[0.97] transition-all duration-150 text-white text-sm;
-  box-shadow: 0 1px 3px rgba(99,102,241,0.2);
+  background-color: oklch(var(--p));
+  border-color: oklch(var(--p));
+  color: oklch(var(--pc));
 }
 .btn:hover {
-  box-shadow: 0 4px 12px rgba(99,102,241,0.3);
-}
-.btn-sm {
-  @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold
-         bg-indigo-600 hover:bg-indigo-500
-         active:scale-[0.97] transition-all duration-150 text-white text-xs;
-}
-.btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl
-         border text-slate-300 hover:bg-white/[0.06] hover:text-white
-         active:scale-[0.97] transition-all duration-150 text-sm;
-  border-color: var(--border-subtle);
+  background-color: oklch(var(--p) / 0.88);
+  border-color: oklch(var(--p) / 0.88);
 }
 .btn-ghost-sm {
-  @apply inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg
-         border text-slate-400 hover:bg-white/[0.06] hover:text-white
-         active:scale-[0.97] transition-all duration-150 text-xs;
-  border-color: var(--border-subtle);
-}
-.btn-danger {
-  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold
-         bg-red-600/90 hover:bg-red-500
-         active:scale-[0.97] transition-all duration-150 text-white text-sm;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-btn
+         border border-base-300/50 text-base-content/60 hover:text-base-content
+         hover:bg-base-300/30 active:scale-[0.97] transition-all duration-150
+         text-xs px-2.5 py-1.5;
 }
 
-/* ── Inputs ── */
-.input {
-  @apply w-full bg-[#0f1117] border rounded-xl px-3.5 py-2.5
-         text-slate-100 placeholder-slate-500 outline-none
-         focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/10
-         transition-all duration-150 text-sm;
-  border-color: rgba(255,255,255,0.08);
-}
-.input-sm {
-  @apply w-full bg-[#0f1117] border rounded-lg px-3 py-1.5
-         text-slate-100 placeholder-slate-500 outline-none
-         focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/10
-         transition-all duration-150 text-xs;
-  border-color: rgba(255,255,255,0.08);
-}
+/* ── Inputs: DaisyUI provides .input and .input-sm ── */
 
-/* ── Badges ── */
-.badge {
-  @apply text-[11px] font-medium px-2.5 py-1 rounded-full
-         bg-white/[0.05] border text-slate-400;
-  border-color: var(--border-subtle);
-}
-.badge-success {
-  @apply text-[11px] font-medium px-2.5 py-1 rounded-full
-         bg-emerald-500/10 border border-emerald-500/20 text-emerald-400;
-}
-.badge-warning {
-  @apply text-[11px] font-medium px-2.5 py-1 rounded-full
-         bg-amber-500/10 border border-amber-500/20 text-amber-400;
-}
+/* ── Badges: DaisyUI provides .badge and semantic variants ── */
 .badge-danger {
-  @apply text-[11px] font-medium px-2.5 py-1 rounded-full
-         bg-red-500/10 border border-red-500/20 text-red-400;
-}
-.badge-info {
-  @apply text-[11px] font-medium px-2.5 py-1 rounded-full
-         bg-blue-500/10 border border-blue-500/20 text-blue-400;
+  @apply badge text-[11px];
+  color: oklch(var(--er));
+  background-color: oklch(var(--er) / 0.12);
+  border-color: oklch(var(--er) / 0.25);
 }
 .badge-violet {
-  @apply text-[11px] font-medium px-2.5 py-1 rounded-full
-         bg-violet-500/10 border border-violet-500/20 text-violet-400;
+  @apply badge text-[11px];
+  color: #c4b5fd;
+  background-color: rgba(139, 92, 246, 0.12);
+  border-color: rgba(139, 92, 246, 0.25);
 }
 
 /* ── KPI Cards ── */
@@ -120,22 +72,20 @@ body {
 }
 .kpi-card::before {
   content: '';
-  @apply absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-indigo-500 to-violet-500 opacity-60;
+  @apply absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary to-secondary opacity-60;
 }
 
 /* ── Data Table ── */
 .table-container { @apply overflow-auto; }
 .data-table { @apply w-full text-sm; }
 .data-table thead {
-  @apply text-left text-slate-500 text-xs uppercase tracking-wider;
+  @apply text-left text-base-content/50 text-xs uppercase tracking-wider;
 }
 .data-table thead th {
-  @apply py-3 px-4 font-semibold border-b;
-  border-color: var(--border-subtle);
+  @apply py-3 px-4 font-semibold border-b border-base-300/40;
 }
 .data-table tbody tr {
-  @apply border-b hover:bg-white/[0.03] transition-colors duration-100;
-  border-color: rgba(255,255,255,0.04);
+  @apply border-b border-base-300/20 hover:bg-base-300/20 transition-colors duration-100;
 }
 .data-table tbody td {
   @apply py-3 px-4 align-top;
@@ -143,46 +93,46 @@ body {
 
 /* ── Page Header ── */
 .page-title {
-  @apply text-2xl font-bold tracking-tight text-white;
+  @apply text-2xl font-bold tracking-tight text-base-content;
 }
 .page-desc {
-  @apply text-slate-500 text-sm mt-1;
+  @apply text-base-content/50 text-sm mt-1;
 }
 
 /* ── Sidebar Navigation ── */
 .nav-group-label {
-  @apply text-[10px] uppercase tracking-[0.1em] text-slate-600 font-semibold px-3;
+  @apply text-[10px] uppercase tracking-[0.1em] text-base-content/40 font-semibold px-3;
 }
 .nav-item {
-  @apply flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] font-medium
-         text-slate-500 hover:text-slate-200 hover:bg-white/[0.05]
+  @apply flex items-center gap-3 px-3 py-2 rounded-btn text-[13px] font-medium
+         text-base-content/50 hover:text-base-content hover:bg-base-300/30
          transition-all duration-150 mx-0;
 }
 .nav-item.active {
-  @apply bg-indigo-500/10 text-white;
-  box-shadow: inset 0 0 0 1px rgba(99,102,241,0.2);
+  @apply bg-primary/15 text-primary;
+  box-shadow: inset 0 0 0 1px oklch(var(--p) / 0.25);
 }
 .nav-item-icon {
   @apply w-[18px] h-[18px] flex-shrink-0;
 }
 .nav-item.active .nav-item-icon {
-  @apply text-indigo-400;
+  @apply text-primary;
 }
 
 /* ── Mobile Bottom Nav ── */
 .bottom-nav {
   @apply fixed bottom-0 left-0 right-0 z-50 lg:hidden
-         bg-[#161922]/95 backdrop-blur-2xl
+         bg-base-200/95 backdrop-blur-2xl
          px-2 py-1 flex justify-around items-center;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid oklch(var(--bc) / 0.08);
 }
 .bottom-nav-item {
-  @apply flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-xl
-         text-slate-600 text-[10px] font-medium
+  @apply flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-btn
+         text-base-content/40 text-[10px] font-medium
          active:scale-95 transition-all duration-100;
 }
 .bottom-nav-item.active {
-  @apply text-indigo-400;
+  @apply text-primary;
 }
 .bottom-nav-item svg {
   @apply w-5 h-5;
@@ -195,19 +145,18 @@ body {
 
 /* ── Code Block ── */
 .code-block {
-  @apply bg-[#0b0d14] border p-3.5 rounded-xl text-xs
-         font-mono overflow-auto leading-relaxed text-slate-300;
-  border-color: var(--border-subtle);
+  @apply bg-base-300/30 border border-base-300/50 p-3.5 rounded-box text-xs
+         font-mono overflow-auto leading-relaxed text-base-content/80;
 }
 
 /* ── Labels ── */
 .section-label {
-  @apply text-xs text-slate-500 font-medium mb-1.5;
+  @apply text-xs text-base-content/50 font-medium mb-1.5;
 }
 
 /* ── Empty State ── */
 .empty-state {
-  @apply flex flex-col items-center justify-center py-16 text-slate-600;
+  @apply flex flex-col items-center justify-center py-16 text-base-content/40;
 }
 
 /* ── Animations ── */
@@ -241,10 +190,10 @@ body {
   @apply px-4 py-3 rounded-xl text-sm font-medium shadow-2xl
          animate-slide-in max-w-sm;
 }
-.toast-success { @apply bg-emerald-950/95 border border-emerald-800/40 text-emerald-300; }
-.toast-error   { @apply bg-red-950/95 border border-red-800/40 text-red-300; }
-.toast-info    { @apply bg-blue-950/95 border border-blue-800/40 text-blue-300; }
-.toast-warning { @apply bg-amber-950/95 border border-amber-800/40 text-amber-300; }
+.toast-success { @apply bg-success/15 border border-success/30 text-success; }
+.toast-error   { @apply bg-error/15 border border-error/30 text-error; }
+.toast-info    { @apply bg-info/15 border border-info/30 text-info; }
+.toast-warning { @apply bg-warning/15 border border-warning/30 text-warning; }
 
 /* ── Modal (AppModal) ── */
 .modal-enter-active,
