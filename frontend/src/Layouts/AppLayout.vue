@@ -1,8 +1,8 @@
 <template>
-  <div class="drawer lg:drawer-open min-h-screen bg-base-100 text-base-content antialiased">
+  <div class="drawer lg:drawer-open min-h-screen bg-base-100 text-base-content antialiased" :class="drawerOpen ? 'is-drawer-open' : 'is-drawer-close'">
     <input id="studio-drawer" v-model="drawerOpen" type="checkbox" class="drawer-toggle" />
 
-    <!-- ── Drawer content: navbar + page ─────────────────────────────── -->
+    <!-- ── Drawer content: navbar + page ─────────────────────── -->
     <div class="drawer-content flex flex-col min-h-screen">
       <nav class="navbar sticky top-0 z-30 h-14 gap-2 bg-base-200/95 backdrop-blur border-b border-base-300/40 px-4">
         <label for="studio-drawer" class="btn btn-square btn-ghost drawer-button lg:hidden" aria-label="Buka sidebar">
@@ -13,10 +13,13 @@
         </label>
 
         <div class="flex-1 min-w-0">
-          <div class="hidden sm:flex items-center gap-1.5 text-sm text-base-content/60">
-            <a href="/" class="hover:text-base-content">Home</a>
-            <span class="text-base-content/40">/</span>
-            <span class="text-base-content truncate">{{ breadcrumb }}</span>
+          <div class="hidden sm:block">
+            <div class="breadcrumbs text-sm">
+              <ul>
+                <li><a href="/" class="text-base-content/60 hover:text-base-content">Home</a></li>
+                <li class="text-base-content truncate">{{ breadcrumb }}</li>
+              </ul>
+            </div>
           </div>
           <div class="sm:hidden font-semibold text-sm truncate">Bangron Studio</div>
         </div>
@@ -24,26 +27,36 @@
         <button class="btn btn-ghost btn-sm hidden md:inline-flex" @click="openCommand=true">
           <Search :size="14" />
           <span class="hidden xl:inline">Search collections, docs…</span>
-          <kbd class="text-xs opacity-60">⌘K</kbd>
+          <kbd class="kbd kbd-sm">⌘K</kbd>
         </button>
 
-        <div v-if="authUser" class="badge badge-success badge-sm hidden lg:inline-flex gap-1">
-          <span class="size-1.5 rounded-full bg-success"></span>{{ userRole }}
+        <!-- Theme swapper (official theme-controller pattern) -->
+        <label class="swap swap-rotate btn btn-square btn-ghost btn-sm" aria-label="Ganti tema">
+          <input type="checkbox" class="theme-controller" value="light" />
+          <Sun :size="16" class="swap-off" />
+          <Moon :size="16" class="swap-on" />
+        </label>
+
+        <div v-if="authUser" class="indicator hidden lg:inline-flex" tabindex="0">
+          <span class="indicator-item indicator-bottom badge badge-success badge-xs font-normal">{{ userRole }}</span>
+          <span class="avatar placeholder">
+            <span class="bg-primary text-primary-content rounded-full w-7 h-7 text-xs">{{ (authUser.username||'U').slice(0,1).toUpperCase() }}</span>
+          </span>
         </div>
 
-        <div class="relative" v-if="authUser">
-          <button @click="userMenu=!userMenu" class="btn btn-ghost btn-sm gap-1">
+        <div class="dropdown dropdown-end" v-if="authUser">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-1">
             <span class="avatar placeholder">
-              <span class="bg-primary text-primary-content rounded-full w-7 h-7 text-xs">{{ (authUser.username||'U').slice(0,1).toUpperCase() }}</span>
+              <span class="bg-secondary text-secondary-content rounded-full w-7 h-7 text-xs">{{ (authUser.username||'U').slice(0,1).toUpperCase() }}</span>
             </span>
             <span class="hidden xl:inline text-xs">{{ authUser.username }}</span>
             <ChevronDown :size="12" />
-          </button>
-          <ul v-if="userMenu" @click.outside="userMenu=false" class="menu dropdown-content absolute right-0 mt-2 z-50 w-60 rounded-box bg-base-200 p-2 shadow-xl">
-            <li class="menu-title"><span>{{ authUser.name || authUser.username }}</span></li>
-            <li><a href="/tokens">🔐 API Keys &amp; Tokens</a></li>
-            <li v-if="['admin','superadmin'].includes(userRole)"><a href="/users">👥 User Management</a></li>
-            <li><button class="text-error" @click="doLogout">Sign out</button></li>
+          </div>
+          <ul tabindex="0" class="dropdown-content menu bg-base-200 border border-base-300/40 rounded-box z-50 w-60 p-2 shadow-xl">
+            <li class="menu-title"><span>{{ authUser.name || authUser.username }} · {{ userRole }}</span></li>
+            <li><a href="/tokens"><Lock :size="14" /> API Keys &amp; Tokens</a></li>
+            <li v-if="['admin','superadmin'].includes(userRole)"><a href="/users"><Users :size="14" /> User Management</a></li>
+            <li><button class="text-error" @click="doLogout"><LogOut :size="14" /> Sign out</button></li>
           </ul>
         </div>
         <a v-else href="/auth/login" class="btn btn-primary btn-sm">Sign in</a>
@@ -58,7 +71,7 @@
       </footer>
     </div>
 
-    <!-- ── Drawer sidebar ────────────────────────────────────────────── -->
+    <!-- ── Drawer sidebar ────────────────────────────────────── -->
     <div class="drawer-side z-40">
       <label for="studio-drawer" class="drawer-overlay" aria-label="Tutup sidebar"></label>
       <aside class="flex min-h-full w-64 flex-col border-r border-base-300/40 bg-base-200 transition-all duration-200 is-drawer-close:w-16 is-drawer-open:w-64">
@@ -95,7 +108,7 @@
             </a>
             <ul v-if="expandedDbs.has(db.name)">
               <li v-for="c in db.collections" :key="c">
-                <a :href="`/databases/${db.name}/collections/${c}`" :class="isColActive(db.name,c)?'active':''" class="text-xs">
+                <a :href="`/databases/${db.name}/collections/${c}`" :class="isColActive(db.name,c)?'menu-active':''" class="text-xs">
                   <FileText :size="13" /> <span class="truncate">{{ c }}</span>
                 </a>
               </li>
@@ -153,21 +166,23 @@
               <div class="truncate text-xs">{{ authUser.username }}</div>
               <div class="text-xs text-base-content/70">{{ userRole }} • session</div>
             </div>
-            <button class="btn btn-ghost btn-xs text-error" @click="doLogout" title="Logout"><LogOut :size="14" /></button>
+            <div class="tooltip tooltip-left" data-tip="Logout">
+              <button class="btn btn-ghost btn-xs text-error" @click="doLogout"><LogOut :size="14" /></button>
+            </div>
           </div>
           <a v-else href="/auth/login" class="btn btn-primary btn-sm w-full is-drawer-close:hidden">Sign in</a>
         </div>
       </aside>
     </div>
 
-    <!-- ── Command palette ⌘K ───────────────────────────────────────── -->
+    <!-- ── Command palette ⌘K ────────────────────────────────── -->
     <div v-if="openCommand" class="modal modal-open" @click.self="openCommand=false">
       <div class="modal-box max-w-lg p-0">
         <div class="flex items-center border-b border-base-300/40 px-4">
           <Search :size="16" class="mr-2 text-base-content/55" />
           <input ref="cmdInput" v-model="cmdQ" placeholder="Go to users, roles, database, collection…"
                  class="flex-1 bg-transparent py-3 text-sm outline-none placeholder-base-content/40" />
-          <kbd class="text-xs text-base-content/55">ESC</kbd>
+          <kbd class="kbd kbd-sm">ESC</kbd>
         </div>
         <div class="max-h-80 overflow-auto py-1 text-sm">
           <button v-for="r in cmdResults" :key="r.href" class="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-base-300/20" @click="go(r.href)">
@@ -197,14 +212,12 @@ import {
   LayoutDashboard, Database, FileText, FolderOpen,
   Users, Shield, KeyRound, Lock, ShieldCheck,
   FileEdit, ClipboardList, Activity, Settings, LayoutTemplate, Image as ImageIcon, Settings2, Wrench, Palette, Blocks, Inbox, ShoppingCart,
-  Box, Menu, X, Plus, ChevronRight, ChevronDown, Search, LogOut, LogIn, PanelLeft,
+  Box, Menu, X, Plus, ChevronRight, ChevronDown, Search, LogOut, LogIn, PanelLeft, Sun, Moon,
 } from '@lucide/vue'
 import ToastContainer from '@/Components/ToastContainer.vue'
 
-const mobileOpen = ref(false)
 const drawerOpen = ref(false)
 const syncDrawer = () => { drawerOpen.value = window.innerWidth >= 1024 }
-const userMenu = ref(false)
 const openCommand = ref(false)
 const cmdQ = ref('')
 const cmdInput = ref(null)
@@ -316,9 +329,7 @@ function openCreateDb(){
 
 const isActive = (href)=> href==='/' ? window.location.pathname==='/' : window.location.pathname.startsWith(href)
 const isColActive = (db,col)=> window.location.pathname===`/databases/${db}/collections/${col}`
-const navCls = (href)=> isActive(href)
-  ? '!bg-primary !text-indigo-200 border border-primary'
-  : ''
+const navCls = (href)=> isActive(href) ? 'menu-active' : ''
 const can = (action)=>{
   const role = userRole.value
   if (role === 'superadmin' || role === 'admin') return true
@@ -369,4 +380,3 @@ const breadcrumb = computed(()=>{
   return p.replace(/^\//,'') || 'Dashboard'
 })
 </script>
-
