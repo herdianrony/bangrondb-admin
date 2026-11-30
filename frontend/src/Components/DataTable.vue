@@ -74,11 +74,11 @@
                 :placeholder="col.label"
                 class="input input-xs w-full"
               />
-              <span v-else class="text-base-content/45 text-[10px]">--</span>
+              <span v-else class="text-base-content/45 text-xs">--</span>
             </td>
             <td class="text-right px-2 py-1.5">
-              <button class="text-[11px] text-primary hover:text-primary font-medium" @click="$emit('apply-filters', localFilters)">Apply</button>
-              <button class="text-[11px] text-base-content/55 hover:text-base-content/70 ml-2" @click="clearFilters">Clear</button>
+              <button class="text-xs text-primary hover:text-primary font-medium" @click="$emit('apply-filters', localFilters)">Apply</button>
+              <button class="text-xs text-base-content/55 hover:text-base-content/70 ml-2" @click="clearFilters">Clear</button>
             </td>
           </tr>
         </thead>
@@ -197,7 +197,7 @@
                       <span class="text-sm">
                         {{ getRelationDisplay(col, row[col.field]) || '--' }}
                       </span>
-                      <span class="font-mono text-[10px] text-base-content/50">{{ truncate(String(row[col.field] ?? ''), 12) }}</span>
+                      <span class="font-mono text-xs text-base-content/50">{{ truncate(String(row[col.field] ?? ''), 12) }}</span>
                     </div>
                   </template>
                   <!-- Enum badge -->
@@ -286,7 +286,7 @@
                       <FileJson class="w-4 h-4 text-base-content/55" />
                       <span class="text-xs font-medium text-base-content/70">Document {{ row._id }}</span>
                     </div>
-                    <button class="btn btn-ghost btn-sm text-[11px]" @click="copyJson(row)">
+                    <button class="btn btn-ghost btn-sm text-xs" @click="copyJson(row)">
                       <ClipboardCopy class="w-3 h-3 mr-1" /> Copy JSON
                     </button>
                   </div>
@@ -607,7 +607,7 @@ function badgeClass(col, value) {
     violet: 'bg-violet-900/80 text-secondary',
     slate: 'bg-base-300/30/80 text-base-content',
   }
-  return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ' + (map[color] || map.slate)
+  return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ' + (map[color] || map.slate)
 }
 
 function cellClass(col, row) {

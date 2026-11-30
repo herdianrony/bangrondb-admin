@@ -1,5 +1,5 @@
 <template>
-  <aside :class="[ 'fixed top-0 left-0 h-screen z-50 overflow-y-auto transition-transform duration-300 ease-out', 'w-[250px]', mobileOpen ? 'translate-x-0' : '-translate-x-full', 'lg:translate-x-0 lg:sticky lg:z-auto', 'bg-base-200/95 backdrop-blur-2xl border-r border-base-300/40' ]">
+  <aside :class="[ 'fixed top-0 left-0 h-screen z-50 overflow-y-auto transition-transform duration-300 ease-out', 'w-64', mobileOpen ? 'translate-x-0' : '-translate-x-full', 'lg:translate-x-0 lg:sticky lg:z-auto', 'bg-base-200/95 backdrop-blur-2xl border-r border-base-300/40' ]">
     <div class="p-4 flex flex-col h-full">
       <!-- Brand -->
       <div class="flex items-center gap-3 px-2 mb-4 mt-1">
@@ -9,7 +9,7 @@
           </div>
           <div class="min-w-0">
             <div class="font-bold text-[14px] text-base-content tracking-tight">Bangron Studio</div>
-            <div class="text-[10px] text-base-content/55 font-medium">Backend Platform</div>
+            <div class="text-xs text-base-content/55 font-medium">Backend Platform</div>
           </div>
         </a>
         <button class="ml-auto lg:hidden p-1.5 rounded-lg hover:bg-base-300/20 text-base-content/55" @click="$emit('close')">
@@ -45,19 +45,19 @@
 
           <!-- Collections under this DB -->
           <div v-if="expandedDbs.has(db.name)" class="ml-5 pl-3 border-l border-base-300/40 space-y-0.5 mt-0.5 mb-1">
-            <div v-if="db.loading" class="px-3 py-2 text-[11px] text-base-content/50">Loading...</div>
+            <div v-if="db.loading" class="px-3 py-2 text-xs text-base-content/50">Loading...</div>
             <a v-for="col in db.collections" :key="col"
                :href="`/databases/${db.name}/collections/${col}`"
-               :class="['!py-1.5 text-[12px]', isColActive(db.name, col) ? 'active' : '']"
+               :class="['!py-1.5 text-sm', isColActive(db.name, col) ? 'active' : '']"
                @click="$emit('close')">
               <FolderOpen class="w-[16px] h-[16px] flex-shrink-0" />
               <span class="truncate">{{ col }}</span>
             </a>
-            <div v-if="!db.loading && db.collections.length === 0" class="px-3 py-1.5 text-[11px] text-base-content/45">No collections</div>
+            <div v-if="!db.loading && db.collections.length === 0" class="px-3 py-1.5 text-xs text-base-content/45">No collections</div>
           </div>
         </div>
 
-        <div v-if="databases.length === 0 && !dbLoading" class="px-3 py-3 text-[11px] text-base-content/45 text-center">No databases</div>
+        <div v-if="databases.length === 0 && !dbLoading" class="px-3 py-3 text-xs text-base-content/45 text-center">No databases</div>
 
         <!-- Access Section -->
         <div class="pt-4 pb-1.5">
@@ -91,20 +91,20 @@
       <!-- Sidebar Footer: user + logout -->
       <div class="pt-3 border-t border-base-300/40 mt-2 space-y-2">
         <div v-if="user" class="flex items-center gap-2.5 px-2 py-1.5">
-          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary grid place-items-center text-base-content text-[12px] font-bold flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary grid place-items-center text-base-content text-sm font-bold flex-shrink-0">
             {{ initials }}
           </div>
           <div class="min-w-0 flex-1">
-            <div class="text-[12px] font-medium text-base-content truncate">{{ user.name || user.username }}</div>
-            <div class="text-[10px] text-base-content/55 truncate capitalize">{{ user.role || 'user' }}</div>
+            <div class="text-sm font-medium text-base-content truncate">{{ user.name || user.username }}</div>
+            <div class="text-xs text-base-content/55 truncate capitalize">{{ user.role || 'user' }}</div>
           </div>
           <button class="p-1.5 rounded-lg hover:bg-base-300/20 text-base-content/55 hover:text-error transition-colors" title="Logout" @click="logout">
             <LogOut class="w-4 h-4" />
           </button>
         </div>
-        <div v-else class="px-3 text-[11px] text-base-content/50">Not signed in</div>
+        <div v-else class="px-3 text-xs text-base-content/50">Not signed in</div>
         <div class="px-3 flex items-center justify-between">
-          <div class="text-[11px] text-base-content/50">v2.1.0-perm</div>
+          <div class="text-xs text-base-content/50">v2.1.0-perm</div>
           <div class="text-[9px] text-base-content/45">RBAC dynamic</div>
         </div>
       </div>

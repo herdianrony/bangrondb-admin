@@ -11,7 +11,7 @@
     </section>
 
     <div class="grid lg:grid-cols-[280px_minmax(0,1fr)] gap-4 items-start">
-      <section class="card card-border bg-base-200">
+      <section class="card card-bordered bg-base-200">
         <div class="card-body">
           <h2 class="card-title text-base">Tipe <span class="badge badge-ghost badge-sm">{{ types.length }}</span></h2>
           <ul class="menu w-full">
@@ -24,7 +24,7 @@
       </section>
 
       <div v-if="current" class="space-y-4">
-        <section class="card card-border bg-base-200">
+        <section class="card card-bordered bg-base-200">
           <div class="card-body">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div><h2 class="card-title text-base">{{ current.label }}</h2><p class="text-xs text-base-content/60">{{ current.description || current.handle }} · {{ dataList.total }} record</p></div>
@@ -40,7 +40,7 @@
           </div>
         </section>
 
-        <section class="card card-border bg-base-200">
+        <section class="card card-bordered bg-base-200">
           <div class="card-body">
             <div class="overflow-x-auto rounded-box border border-base-300">
               <table class="table table-zebra table-sm">
@@ -57,7 +57,7 @@
           </div>
         </section>
       </div>
-      <div v-else class="card card-border bg-base-200"><div class="card-body text-center text-base-content/60">Pilih tipe untuk melihat datanya.</div></div>
+      <div v-else class="card card-bordered bg-base-200"><div class="card-body text-center text-base-content/60">Pilih tipe untuk melihat datanya.</div></div>
     </div>
 
     <div v-if="showNew" class="modal modal-open">

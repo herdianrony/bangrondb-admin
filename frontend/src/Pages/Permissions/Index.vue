@@ -9,13 +9,13 @@
           <button @click="load" class="text-xs px-2 py-1 border rounded">↻</button>
         </div>
         <div v-for="(items, grp) in grouped" :key="grp" class="mb-3">
-          <div class="text-[11px] uppercase text-base-content/55">{{ grp }}</div>
+          <div class="text-xs uppercase text-base-content/55">{{ grp }}</div>
           <div class="grid sm:grid-cols-2 gap-2 mt-1">
             <div v-for="p in items" :key="p.name" class="bg-base-300/40 border border-base-300/50 rounded p-2 text-sm">
               <div class="font-mono text-primary">{{ p.name }}</div>
               <div class="text-xs">{{ p.label }}</div>
-              <div class="text-[11px] text-base-content/55">{{ p.description || '—' }}</div>
-              <button v-if="!p.is_system" @click="remove(p)" class="text-error text-[11px] mt-1">delete</button>
+              <div class="text-xs text-base-content/55">{{ p.description || '—' }}</div>
+              <button v-if="!p.is_system" @click="remove(p)" class="text-error text-xs mt-1">delete</button>
             </div>
           </div>
         </div>
@@ -29,7 +29,7 @@
         </select>
         <textarea v-model="form.description" rows="2" placeholder="Description" class="w-full bg-base-300/40 border border-base-300/50 rounded px-3 py-2 text-sm"></textarea>
         <button @click="save" class="w-full bg-primary text-base-content py-2 rounded">Create</button>
-        <pre v-if="msg" class="text-[11px] bg-black p-2 rounded">{{ msg }}</pre>
+        <pre v-if="msg" class="text-xs bg-black p-2 rounded">{{ msg }}</pre>
       </div>
     </div>
   </div>

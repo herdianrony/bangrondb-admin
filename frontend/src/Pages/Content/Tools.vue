@@ -16,14 +16,14 @@
       <button role="tab" class="tab" :class="{'tab-active':tab==='revisions'}" @click="tab='revisions'">Revisi</button>
     </div>
 
-    <section v-if="tab==='webhooks'" class="card card-border bg-base-200">
+    <section v-if="tab==='webhooks'" class="card card-bordered bg-base-200">
       <div class="card-body">
         <div class="flex justify-between"><h2 class="card-title text-base">Webhook</h2><button class="btn btn-primary btn-sm" @click="saveHook"><Plus class="size-4" /> Tambah</button></div>
         <div class="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-4">
           <ul class="menu w-full">
             <li v-for="h in hooks" :key="h._id">
               <div class="flex items-center gap-3"><span class="size-2 rounded-full" :class="h.active?'bg-success':'bg-base-content/30'"></span>
-                <div class="min-w-0 flex-1"><div class="truncate text-sm">{{ h.name }}</div><div class="font-mono text-[10px] text-base-content/60 truncate">{{ h.url }}</div><div class="text-[10px] text-base-content/50">{{ (h.events||[]).join(', ')||'*' }}</div></div>
+                <div class="min-w-0 flex-1"><div class="truncate text-sm">{{ h.name }}</div><div class="font-mono text-xs text-base-content/60 truncate">{{ h.url }}</div><div class="text-xs text-base-content/50">{{ (h.events||[]).join(', ')||'*' }}</div></div>
                 <button class="btn btn-ghost btn-xs" @click="testHook(h)">Test</button><button class="btn btn-ghost btn-xs text-error" @click="deleteHook(h)"><Trash2 class="size-3" /></button>
               </div>
             </li>
@@ -41,14 +41,14 @@
     </section>
 
     <div v-else-if="tab==='import'" class="grid lg:grid-cols-2 gap-4">
-      <section class="card card-border bg-base-200"><div class="card-body">
+      <section class="card card-bordered bg-base-200"><div class="card-body">
         <h2 class="card-title text-base">Export</h2>
         <fieldset class="fieldset"><legend class="fieldset-legend">Database</legend><select class="select w-full" v-model="dbName"><option v-for="d in dbs" :key="d">{{ d }}</option></select></fieldset>
         <fieldset class="fieldset"><legend class="fieldset-legend">Collection</legend><select class="select w-full" v-model="colName"><option v-for="c in collections" :key="c">{{ c }}</option></select></fieldset>
         <button class="btn btn-primary btn-sm" @click="doExport"><Download class="size-4" /> Download JSON</button>
         <textarea v-if="exportJson" class="textarea w-full font-mono text-xs" rows="10" readonly v-model="exportJson"></textarea>
       </div></section>
-      <section class="card card-border bg-base-200"><div class="card-body">
+      <section class="card card-bordered bg-base-200"><div class="card-body">
         <h2 class="card-title text-base">Import</h2>
         <fieldset class="fieldset"><legend class="fieldset-legend">Database</legend><select class="select w-full" v-model="impDb"><option v-for="d in dbs" :key="d">{{ d }}</option></select></fieldset>
         <fieldset class="fieldset"><legend class="fieldset-legend">Collection</legend><input class="input w-full" v-model="impCol" /></fieldset>
@@ -58,19 +58,19 @@
       </div></section>
     </div>
 
-    <section v-else-if="tab==='trash'" class="card card-border bg-base-200"><div class="card-body">
+    <section v-else-if="tab==='trash'" class="card card-bordered bg-base-200"><div class="card-body">
       <div class="flex flex-wrap gap-3 items-end">
         <fieldset class="fieldset"><legend class="fieldset-legend">Database</legend><select class="select select-sm" v-model="dbName"><option v-for="d in dbs" :key="d">{{ d }}</option></select></fieldset>
         <fieldset class="fieldset"><legend class="fieldset-legend">Collection</legend><select class="select select-sm" v-model="colName"><option v-for="c in collections" :key="c">{{ c }}</option></select></fieldset>
         <button class="btn btn-ghost btn-sm" @click="loadTrash">Muat</button>
       </div>
       <ul class="menu w-full mt-3">
-        <li v-for="d in trash" :key="d._id"><div class="flex items-center gap-3"><span class="truncate flex-1">{{ d.title||d.name||d._id }}</span><span class="text-[10px] text-base-content/50">{{ d.deleted_at||'' }}</span><button class="btn btn-ghost btn-xs text-success" @click="restoreTrash(d)">Pulihkan</button><button class="btn btn-ghost btn-xs text-error" @click="forceDelete(d)">Hapus permanen</button></div></li>
+        <li v-for="d in trash" :key="d._id"><div class="flex items-center gap-3"><span class="truncate flex-1">{{ d.title||d.name||d._id }}</span><span class="text-xs text-base-content/50">{{ d.deleted_at||'' }}</span><button class="btn btn-ghost btn-xs text-success" @click="restoreTrash(d)">Pulihkan</button><button class="btn btn-ghost btn-xs text-error" @click="forceDelete(d)">Hapus permanen</button></div></li>
         <li v-if="!trash.length"><span class="text-base-content/50 text-xs">Tidak ada dokumen terhapus.</span></li>
       </ul>
     </div></section>
 
-    <section v-else class="card card-border bg-base-200"><div class="card-body">
+    <section v-else class="card card-bordered bg-base-200"><div class="card-body">
       <div class="flex flex-wrap gap-3 items-end">
         <fieldset class="fieldset"><legend class="fieldset-legend">Database</legend><select class="select select-sm" v-model="dbName"><option v-for="d in dbs" :key="d">{{ d }}</option></select></fieldset>
         <fieldset class="fieldset"><legend class="fieldset-legend">Collection</legend><select class="select select-sm" v-model="colName"><option v-for="c in collections" :key="c">{{ c }}</option></select></fieldset>

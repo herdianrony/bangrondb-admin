@@ -12,7 +12,7 @@
 
     <div class="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
       <section class="grid sm:grid-cols-2 gap-3">
-        <div v-for="t in themes" :key="t.slug" class="card card-border bg-base-200 shadow-sm" :class="t.active?'border-primary':''">
+        <div v-for="t in themes" :key="t.slug" class="card card-bordered bg-base-200 shadow-sm" :class="t.active?'border-primary':''">
           <div class="card-body gap-3">
             <div class="flex items-center justify-between"><h2 class="card-title text-base">{{ t.label || t.name }}</h2><span v-if="t.active" class="badge badge-success badge-sm">aktif</span></div>
             <p class="text-xs text-base-content/60">{{ t.description }}</p>
@@ -25,15 +25,15 @@
               <button class="btn btn-ghost btn-sm" @click="select(t)">Opsi</button>
               <a href="/t/tentang" target="_blank" class="btn btn-ghost btn-sm"><ExternalLink class="size-3.5" /></a>
             </div>
-            <div class="text-[10px] font-mono text-base-content/50">{{ t.slug }} · v{{ t.version }}</div>
+            <div class="text-xs font-mono text-base-content/50">{{ t.slug }} · v{{ t.version }}</div>
           </div>
         </div>
       </section>
 
-      <aside v-if="current" class="card card-border bg-base-200 sticky top-20">
+      <aside v-if="current" class="card card-bordered bg-base-200 sticky top-20">
         <div class="card-body">
           <h2 class="card-title text-base">Opsi: {{ current.label }}</h2>
-          <p class="text-[11px] text-base-content/60">Tersimpan di storage/config/theme.json</p>
+          <p class="text-xs text-base-content/60">Tersimpan di storage/config/theme.json</p>
           <fieldset v-for="(def,key) in (current.options||{})" :key="key" class="fieldset">
             <legend class="fieldset-legend">{{ def.label || key }}</legend>
             <input v-if="def.type==='color'" type="color" class="input w-full h-10 p-1" v-model="optionValues[key]" />
@@ -42,10 +42,10 @@
           </fieldset>
           <div class="card-actions"><button class="btn btn-primary btn-block btn-sm" @click="saveOptions">Simpan Opsi</button></div>
           <div class="divider text-xs">Template hierarchy</div>
-          <code class="text-[10px] text-base-content/60">page-{slug} → page-{id} → page-{template} → page → index</code>
+          <code class="text-xs text-base-content/60">page-{slug} → page-{id} → page-{template} → page → index</code>
         </div>
       </aside>
-      <aside v-else class="card card-border bg-base-200"><div class="card-body text-center text-base-content/60">Pilih tema untuk mengedit opsi.</div></aside>
+      <aside v-else class="card card-bordered bg-base-200"><div class="card-body text-center text-base-content/60">Pilih tema untuk mengedit opsi.</div></aside>
     </div>
   </div>
 </template>

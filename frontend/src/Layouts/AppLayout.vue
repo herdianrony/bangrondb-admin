@@ -4,7 +4,7 @@
 
     <!-- ── Drawer content: navbar + page ─────────────────────────────── -->
     <div class="drawer-content flex flex-col min-h-screen">
-      <nav class="navbar sticky top-0 z-30 min-h-[56px] gap-2 bg-base-200/95 backdrop-blur border-b border-base-300/40 px-4">
+      <nav class="navbar sticky top-0 z-30 h-14 gap-2 bg-base-200/95 backdrop-blur border-b border-base-300/40 px-4">
         <label for="studio-drawer" class="btn btn-square btn-ghost drawer-button lg:hidden" aria-label="Buka sidebar">
           <Menu :size="18" />
         </label>
@@ -13,7 +13,7 @@
         </label>
 
         <div class="flex-1 min-w-0">
-          <div class="hidden sm:flex items-center gap-1.5 text-[12px] text-base-content/60">
+          <div class="hidden sm:flex items-center gap-1.5 text-sm text-base-content/60">
             <a href="/" class="hover:text-base-content">Home</a>
             <span class="text-base-content/40">/</span>
             <span class="text-base-content truncate">{{ breadcrumb }}</span>
@@ -24,7 +24,7 @@
         <button class="btn btn-ghost btn-sm hidden md:inline-flex" @click="openCommand=true">
           <Search :size="14" />
           <span class="hidden xl:inline">Search collections, docs…</span>
-          <kbd class="text-[10px] opacity-60">⌘K</kbd>
+          <kbd class="text-xs opacity-60">⌘K</kbd>
         </button>
 
         <div v-if="authUser" class="badge badge-success badge-sm hidden lg:inline-flex gap-1">
@@ -34,7 +34,7 @@
         <div class="relative" v-if="authUser">
           <button @click="userMenu=!userMenu" class="btn btn-ghost btn-sm gap-1">
             <span class="avatar placeholder">
-              <span class="bg-primary text-primary-content rounded-full w-7 h-7 text-[11px]">{{ (authUser.username||'U').slice(0,1).toUpperCase() }}</span>
+              <span class="bg-primary text-primary-content rounded-full w-7 h-7 text-xs">{{ (authUser.username||'U').slice(0,1).toUpperCase() }}</span>
             </span>
             <span class="hidden xl:inline text-xs">{{ authUser.username }}</span>
             <ChevronDown :size="12" />
@@ -53,7 +53,7 @@
         <slot />
       </main>
 
-      <footer class="footer footer-center border-t border-base-300/40 py-3 text-[11px] text-base-content/50">
+      <footer class="footer footer-center border-t border-base-300/40 py-3 text-xs text-base-content/50">
         <aside>Bangron Studio v2.3 Clarity • RBAC user→role→resource→action</aside>
       </footer>
     </div>
@@ -62,13 +62,13 @@
     <div class="drawer-side z-40">
       <label for="studio-drawer" class="drawer-overlay" aria-label="Tutup sidebar"></label>
       <aside class="flex min-h-full w-64 flex-col border-r border-base-300/40 bg-base-200 transition-all duration-200 is-drawer-close:w-16 is-drawer-open:w-64">
-        <div class="flex h-[56px] shrink-0 items-center gap-3 border-b border-base-300/40 px-4">
+        <div class="flex h-14 shrink-0 items-center gap-3 border-b border-base-300/40 px-4">
           <div class="grid size-8 shrink-0 place-items-center rounded-box bg-gradient-to-br from-primary to-secondary">
             <Box :size="16" class="text-primary-content" />
           </div>
           <div class="min-w-0 is-drawer-close:hidden">
             <div class="truncate text-sm font-semibold">Bangron Studio</div>
-            <div class="text-[10px] text-base-content/55">v2.3 • RBAC</div>
+            <div class="text-xs text-base-content/55">v2.3 • RBAC</div>
           </div>
         </div>
 
@@ -99,7 +99,7 @@
                   <FileText :size="13" /> <span class="truncate">{{ c }}</span>
                 </a>
               </li>
-              <li v-if="!db.collections?.length"><span class="text-[10px] opacity-50">empty</span></li>
+              <li v-if="!db.collections?.length"><span class="text-xs opacity-50">empty</span></li>
             </ul>
           </li>
 
@@ -145,13 +145,13 @@
         <div class="shrink-0 border-t border-base-300/40 p-3">
           <div v-if="authUser" class="flex items-center gap-2 is-drawer-close:hidden">
             <div class="avatar placeholder">
-              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary text-[11px] font-bold text-primary-content">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary text-xs font-bold text-primary-content">
                 {{ (authUser.username||'U').slice(0,2).toUpperCase() }}
               </div>
             </div>
             <div class="min-w-0 flex-1">
               <div class="truncate text-xs">{{ authUser.username }}</div>
-              <div class="text-[10px] text-base-content/70">{{ userRole }} • session</div>
+              <div class="text-xs text-base-content/70">{{ userRole }} • session</div>
             </div>
             <button class="btn btn-ghost btn-xs text-error" @click="doLogout" title="Logout"><LogOut :size="14" /></button>
           </div>
@@ -167,19 +167,19 @@
           <Search :size="16" class="mr-2 text-base-content/55" />
           <input ref="cmdInput" v-model="cmdQ" placeholder="Go to users, roles, database, collection…"
                  class="flex-1 bg-transparent py-3 text-sm outline-none placeholder-base-content/40" />
-          <kbd class="text-[10px] text-base-content/55">ESC</kbd>
+          <kbd class="text-xs text-base-content/55">ESC</kbd>
         </div>
         <div class="max-h-80 overflow-auto py-1 text-sm">
           <button v-for="r in cmdResults" :key="r.href" class="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-base-300/20" @click="go(r.href)">
             <component :is="r.icon" :size="15" class="text-base-content/70" />
             <div>
               <div>{{ r.label }}</div>
-              <div class="text-[11px] text-base-content/55">{{ r.desc }}</div>
+              <div class="text-xs text-base-content/55">{{ r.desc }}</div>
             </div>
-            <span class="ml-auto text-[10px] text-base-content/50">{{ r.shortcut }}</span>
+            <span class="ml-auto text-xs text-base-content/50">{{ r.shortcut }}</span>
           </button>
         </div>
-        <div class="border-t border-base-300/40 px-4 py-2 text-[10px] text-base-content/55">
+        <div class="border-t border-base-300/40 px-4 py-2 text-xs text-base-content/55">
           Navigate by role • {{ userRole }} • {{ filteredNavCount }} items accessible
         </div>
       </div>

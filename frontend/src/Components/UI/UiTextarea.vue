@@ -1,8 +1,6 @@
 <template>
   <fieldset class="fieldset w-full">
-    <legend v-if="label" class="fieldset-legend text-xs uppercase tracking-wider">
-      {{ label }}<span v-if="required" class="text-error"> *</span>
-    </legend>
+    <legend v-if="label" class="fieldset-legend">{{ label }}<span v-if="required" class="text-error"> *</span></legend>
     <textarea
       class="textarea w-full"
       :class="error ? 'textarea-error' : ''"

@@ -30,7 +30,7 @@
           <label class="block text-xs font-medium text-base-content/60 mb-1.5">Filter (Mongo-style)</label>
         </div>
         <textarea v-model="filter" rows="10" class="input font-mono text-sm"></textarea>
-        <div class="flex flex-wrap gap-2 mt-2 text-[11px]">
+        <div class="flex flex-wrap gap-2 mt-2 text-xs">
           <button v-for="s in samples" :key="s.label" @click="filter=s.code" class="badge hover:bg-base-300/30">{{ s.label }}</button>
         </div>
       </div>

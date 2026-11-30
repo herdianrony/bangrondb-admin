@@ -12,7 +12,7 @@
 
     <div v-if="uploading" role="alert" class="alert alert-info"><span class="loading loading-spinner loading-sm"></span>Mengunggah {{ uploadCount }} file…</div>
 
-    <section class="card card-border bg-base-200">
+    <section class="card card-bordered bg-base-200">
       <div class="card-body">
         <div class="flex flex-wrap gap-3 items-end">
           <fieldset class="fieldset"><legend class="fieldset-legend">Cari</legend><label class="input input-sm"><Search class="size-3.5 opacity-60" /><input v-model="search" placeholder="Nama / alt…" /></label></fieldset>
@@ -22,14 +22,14 @@
 
         <div v-if="!filtered.length" class="text-center py-14 text-base-content/60">Belum ada aset. Klik Upload untuk menambahkan.</div>
         <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          <div v-for="m in filtered" :key="m._id" class="card card-border bg-base-100 shadow-sm">
+          <div v-for="m in filtered" :key="m._id" class="card card-bordered bg-base-100 shadow-sm">
             <figure class="aspect-square bg-base-300 overflow-hidden">
               <img v-if="isImage(m)" :src="assetUrl(m._id,240,240)" :alt="m.alt||m.name" class="w-full h-full object-cover" />
               <FileText v-else class="size-10 text-base-content/40" />
             </figure>
             <div class="card-body p-3 gap-2">
               <h3 class="card-title text-xs truncate" :title="m.name">{{ m.name }}</h3>
-              <p class="text-[10px] text-base-content/60">{{ formatSize(m.size) }} · {{ m.folder }}</p>
+              <p class="text-xs text-base-content/60">{{ formatSize(m.size) }} · {{ m.folder }}</p>
               <input class="input input-xs w-full" v-model="m.alt" placeholder="Alt text" @change="saveAlt(m)" />
               <div class="card-actions justify-end">
                 <button class="btn btn-ghost btn-xs" @click="copyUrl(m)">URL</button>

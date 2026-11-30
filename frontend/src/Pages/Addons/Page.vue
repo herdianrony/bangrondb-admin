@@ -8,7 +8,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-2xl font-bold tracking-tight text-base-content">{{ page.label || page.handle }}</h1>
-            <span class="badge badge-outline text-[10px]">addon · {{ addon.slug }}</span>
+            <span class="badge badge-outline text-xs">addon · {{ addon.slug }}</span>
           </div>
           <p class="text-base-content/55 text-sm mt-0.5">{{ page.description || addon.label }}</p>
         </div>
@@ -25,7 +25,7 @@
 
     <div v-if="stats.length" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div v-for="s in stats" :key="s.label" class="card">
-        <div class="text-[11px] text-base-content/55 uppercase tracking-wider">{{ s.label }}</div>
+        <div class="text-xs text-base-content/55 uppercase tracking-wider">{{ s.label }}</div>
         <div class="text-2xl font-bold text-base-content mt-1">{{ s.value }}</div>
       </div>
     </div>
@@ -41,7 +41,7 @@
       <div v-else class="overflow-x-auto">
         <table class="table table-zebra table-sm w-full">
           <thead>
-            <tr class="text-left text-[11px] uppercase tracking-wider text-base-content/55 border-b border-base-300/40">
+            <tr class="text-left text-xs uppercase tracking-wider text-base-content/55 border-b border-base-300/40">
               <th v-for="f in columns" :key="f.name" class="px-3 py-2 font-medium">{{ f.label || f.name }}</th>
               <th class="px-3 py-2"></th>
             </tr>
@@ -53,7 +53,7 @@
               </td>
               <td class="px-3 py-2.5 text-right">
                 <button v-if="page.rowActions" v-for="a in page.rowActions" :key="a.action"
-                        class="text-[11px] text-primary hover:text-primary ml-2"
+                        class="text-xs text-primary hover:text-primary ml-2"
                         @click="runAction(a, d)">{{ a.label }}</button>
               </td>
             </tr>

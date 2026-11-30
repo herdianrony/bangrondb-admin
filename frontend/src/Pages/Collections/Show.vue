@@ -27,7 +27,7 @@
     <!-- Toolbar -->
     <div class="card !p-3">
       <div class="flex flex-wrap items-center gap-3">
-        <div class="relative flex-1 min-w-[200px] max-w-sm">
+        <div class="relative flex-1 min-w-52 max-w-sm">
           <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
           <input v-model="searchText" @keyup.enter="applySearch" :placeholder="`Search in ${col}...`" class="input !pl-10 !py-2 !rounded-lg text-sm" />
           <button v-if="searchText" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md hover:bg-base-300/20 text-base-content/55 hover:text-base-content" @click="clearSearch">
@@ -56,14 +56,14 @@
           </button>
           <Transition name="dropdown">
             <div v-if="colMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-60 rounded-box bg-base-200 border border-base-300 shadow-xl z-50 p-2">
-              <div class="text-[10px] uppercase tracking-wider text-base-content/55 font-semibold px-3 py-2">
+              <div class="text-xs uppercase tracking-wider text-base-content/55 font-semibold px-3 py-2">
                 Toggle Columns ({{ visibleColCount }}/{{ allColumns.length }})
               </div>
               <div class="max-h-60 overflow-y-auto">
                 <label v-for="c in allColumns" :key="c.field" class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-base-300/30 rounded-field cursor-pointer w-full">
                   <input type="checkbox" v-model="c.visible" class="rounded" />
                   <span class="truncate">{{ c.label }}</span>
-                  <span class="text-[10px] text-base-content/50 font-mono ml-auto flex-shrink-0">{{ shortType(c.type) }}</span>
+                  <span class="text-xs text-base-content/50 font-mono ml-auto flex-shrink-0">{{ shortType(c.type) }}</span>
                 </label>
               </div>
             </div>

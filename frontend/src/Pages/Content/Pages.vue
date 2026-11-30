@@ -33,7 +33,7 @@
 
       <!-- Pages -->
       <div v-if="tab==='pages'" class="space-y-5">
-        <section class="card card-border bg-base-200">
+        <section class="card card-bordered bg-base-200">
           <div class="card-body">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h2 class="card-title text-base">Daftar Halaman <span class="badge badge-ghost">{{ pages.length }}</span></h2>
@@ -69,7 +69,7 @@
         <!-- Editor -->
         <div v-if="form" class="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
           <div class="space-y-4">
-            <section class="card card-border bg-base-200">
+            <section class="card card-bordered bg-base-200">
               <div class="card-body">
                 <div class="flex items-center justify-between">
                   <h2 class="card-title text-base">{{ form._id ? 'Edit Halaman' : 'Halaman Baru' }}</h2>
@@ -86,7 +86,7 @@
               </div>
             </section>
 
-            <section class="card card-border bg-base-200">
+            <section class="card card-bordered bg-base-200">
               <div class="card-body">
                 <h2 class="card-title text-base">Blok Konten <span class="badge badge-ghost badge-sm">{{ form.blocks.length }}</span></h2>
                 <div v-if="!form.blocks.length" class="text-center py-10 text-base-content/60">Belum ada blok. Tambahkan dari panel kanan.</div>
@@ -120,7 +120,7 @@
           </div>
 
           <aside class="space-y-4">
-            <section class="card card-border bg-base-200">
+            <section class="card card-bordered bg-base-200">
               <div class="card-body">
                 <h2 class="card-title text-base">Tambah Blok</h2>
                 <ul class="menu w-full">
@@ -128,14 +128,14 @@
                 </ul>
               </div>
             </section>
-            <section class="card card-border bg-base-200">
+            <section class="card card-bordered bg-base-200">
               <div class="card-body">
                 <h2 class="card-title text-base">SEO</h2>
                 <fieldset class="fieldset"><legend class="fieldset-legend">Meta title</legend><input class="input w-full" v-model="form.seo.title" /></fieldset>
                 <fieldset class="fieldset"><legend class="fieldset-legend">Deskripsi</legend><textarea class="textarea w-full" rows="3" v-model="form.seo.description"></textarea></fieldset>
               </div>
             </section>
-            <section v-if="form._id" class="card card-border bg-base-200">
+            <section v-if="form._id" class="card card-bordered bg-base-200">
               <div class="card-body">
                 <h2 class="card-title text-base">Publish</h2>
                 <button v-if="form.status!=='published'" class="btn btn-primary btn-block btn-sm" @click="setStatus(form,'published')"><Send class="size-4" /> Publish</button>
@@ -153,11 +153,11 @@
       </div>
 
       <!-- Components -->
-      <section v-else-if="tab==='components'" class="card card-border bg-base-200">
+      <section v-else-if="tab==='components'" class="card card-bordered bg-base-200">
         <div class="card-body">
           <h2 class="card-title text-base">Component Registry <span class="badge badge-ghost">{{ components.length }}</span></h2>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <div v-for="c in components" :key="c._id" class="card card-border bg-base-100">
+            <div v-for="c in components" :key="c._id" class="card card-bordered bg-base-100">
               <div class="card-body">
                 <h3 class="card-title text-sm"><component :is="iconFor(c.icon)" class="size-4 text-primary" />{{ c.label }}</h3>
                 <p class="text-xs text-base-content/60">{{ c.category }} · {{ c.name }}</p>
@@ -169,19 +169,17 @@
       </section>
 
       <!-- Templates -->
-      <section v-else class="card card-border bg-base-200">
+      <section v-else class="card card-bordered bg-base-200">
         <div class="card-body">
           <h2 class="card-title text-base">Templates <span class="badge badge-ghost">{{ templates.length }}</span></h2>
           <div class="grid sm:grid-cols-2 gap-3">
-            <div v-for="t in templates" :key="t._id" class="card card-border bg-base-100">
+            <div v-for="t in templates" :key="t._id" class="card card-bordered bg-base-100">
               <div class="card-body"><h3 class="card-title text-sm">{{ t.label }}</h3><p class="text-xs text-base-content/60">{{ t.name }} · {{ t.layout }}</p></div>
             </div>
           </div>
         </div>
       </section>
     </template>
-  </div>
-</template>
 
   </div>
 </template>

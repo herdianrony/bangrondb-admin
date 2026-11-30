@@ -48,7 +48,7 @@
 
     <div class="grid lg:grid-cols-3 gap-4 items-start">
       <!-- Databases -->
-      <section class="card card-border bg-base-200 lg:col-span-2">
+      <section class="card card-bordered bg-base-200 lg:col-span-2">
         <div class="card-body">
           <div class="flex items-center justify-between">
             <h2 class="card-title text-base">Recent Databases</h2>
@@ -62,7 +62,7 @@
             Belum ada database. Buat database pertama kamu.
           </div>
           <div v-else class="grid sm:grid-cols-2 gap-3">
-            <div v-for="db in list" :key="db" class="card card-border bg-base-100 shadow-sm hover:shadow-lg transition-shadow">
+            <div v-for="db in list" :key="db" class="card card-bordered bg-base-100 shadow-sm hover:shadow-lg transition-shadow">
               <div class="card-body gap-3">
                 <div class="flex items-center gap-2">
                   <div class="grid size-8 place-items-center rounded-field bg-primary/15 text-primary"><Database class="size-4" /></div>
@@ -82,7 +82,7 @@
 
       <!-- Activity / Drafts -->
       <aside class="space-y-4">
-        <section v-if="['editor','user','author','admin','superadmin'].includes(role)" class="card card-border bg-base-200">
+        <section v-if="['editor','user','author','admin','superadmin'].includes(role)" class="card card-bordered bg-base-200">
           <div class="card-body">
             <h2 class="card-title text-base"><FileEdit class="size-4 text-warning" /> My Drafts</h2>
             <ul class="menu w-full">
@@ -97,7 +97,7 @@
           </div>
         </section>
 
-        <section v-if="['admin','superadmin'].includes(role)" class="card card-border bg-base-200">
+        <section v-if="['admin','superadmin'].includes(role)" class="card card-bordered bg-base-200">
           <div class="card-body">
             <div class="flex items-center justify-between">
               <h2 class="card-title text-base"><ClipboardList class="size-4 text-success" /> Audit Log</h2>
@@ -105,7 +105,7 @@
             </div>
             <ul class="timeline timeline-vertical timeline-compact">
               <li v-for="(log,i) in auditLogs" :key="i">
-                <div class="timeline-start text-[10px] text-base-content/50">{{ log.time || log.created_at?.slice(11,19) || 'now' }}</div>
+                <div class="timeline-start text-xs text-base-content/50">{{ log.time || log.created_at?.slice(11,19) || 'now' }}</div>
                 <div class="timeline-middle"><span class="size-2 rounded-full bg-success"></span></div>
                 <div class="timeline-end timeline-box text-xs">
                   <code class="text-primary">{{ log.action }}</code> · {{ log.user || log.username || 'system' }}

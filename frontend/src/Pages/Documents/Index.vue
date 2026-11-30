@@ -57,7 +57,7 @@
     <div v-if="collection" class="card !p-3">
       <div class="flex flex-wrap items-center gap-3">
         <!-- Search -->
-        <div class="relative flex-1 min-w-[200px] max-w-sm">
+        <div class="relative flex-1 min-w-52 max-w-sm">
           <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
           <input
             v-model="searchText"
@@ -107,7 +107,7 @@
           </button>
           <Transition name="dropdown">
             <div v-if="colMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-60 rounded-box bg-base-200 border border-base-300 shadow-xl z-50 p-2">
-              <div class="text-[10px] uppercase tracking-wider text-base-content/55 font-semibold px-3 py-2">
+              <div class="text-xs uppercase tracking-wider text-base-content/55 font-semibold px-3 py-2">
                 Toggle Columns ({{ visibleColCount }}/{{ allColumns.length }})
               </div>
               <div class="max-h-60 overflow-y-auto">
@@ -118,12 +118,12 @@
                 >
                   <input type="checkbox" v-model="col.visible" class="rounded" />
                   <span class="truncate">{{ col.label }}</span>
-                  <span class="text-[10px] text-base-content/50 font-mono ml-auto flex-shrink-0">{{ shortType(col.type) }}</span>
+                  <span class="text-xs text-base-content/50 font-mono ml-auto flex-shrink-0">{{ shortType(col.type) }}</span>
                 </label>
               </div>
               <div class="border-t border-base-300/40 px-3 py-2 flex gap-2">
-                <button class="text-[11px] text-primary hover:text-primary" @click="showAllCols">Show all</button>
-                <button class="text-[11px] text-base-content/55 hover:text-base-content/70" @click="hideAllCols">Hide all</button>
+                <button class="text-xs text-primary hover:text-primary" @click="showAllCols">Show all</button>
+                <button class="text-xs text-base-content/55 hover:text-base-content/70" @click="hideAllCols">Hide all</button>
               </div>
             </div>
           </Transition>

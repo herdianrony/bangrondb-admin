@@ -32,7 +32,7 @@
           </div>
         </div>
 
-        <div v-if="error" class="mt-4 p-3 rounded-xl bg-error/[0.06] border border-error text-error text-[12px] flex items-start gap-2">
+        <div v-if="error" class="mt-4 p-3 rounded-xl bg-error/[0.06] border border-error text-error text-sm flex items-start gap-2">
           <AlertCircle class="w-4 h-4 mt-0.5 flex-shrink-0" />
           <span>{{ error }}</span>
         </div>
@@ -51,7 +51,7 @@
       </div>
     </div>
 
-    <div class="text-center mt-6 text-[11px] text-base-content/45">Bangron Studio v2.1 – Session + JWT hybrid</div>
+    <div class="text-center mt-6 text-xs text-base-content/45">Bangron Studio v2.1 – Session + JWT hybrid</div>
   </div>
 </template>
 

@@ -71,7 +71,7 @@
           </div>
         </div>
         <textarea v-model="schemaText" rows="22" class="input font-mono text-xs"></textarea>
-        <div class="text-[11px] text-base-content/70 mt-2">
+        <div class="text-xs text-base-content/70 mt-2">
           Save via <b>Save Schema</b> — BangronDB validates automatically (enhanced types natively supported after patch).
         </div>
       </div>
@@ -81,7 +81,7 @@
           <h3 class="font-semibold">Native validation preview</h3>
         </div>
         <pre class="mockup-code text-xs overflow-auto rounded-box h-[420px] overflow-auto">{{ nativePreview }}</pre>
-        <div class="text-[11px] text-base-content/70 mt-2">
+        <div class="text-xs text-base-content/70 mt-2">
           Auto-derived from the enhanced schema.<br/>
           BangronDB core patched: supports relation/date/tags/text/enum types.
         </div>

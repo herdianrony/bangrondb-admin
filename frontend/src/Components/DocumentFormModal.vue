@@ -22,7 +22,7 @@
                 </div>
                 <div>
                   <h3 class="font-bold text-base-content text-base">{{ isEdit ? 'Edit Document' : 'New Document' }}</h3>
-                  <p class="text-[11px] text-base-content/55 mt-0.5">
+                  <p class="text-xs text-base-content/55 mt-0.5">
                     <span class="font-mono text-base-content/70">{{ db }}.{{ collection }}</span>
                     <span v-if="Object.keys(schema).length" class="ml-2">
                       {{ Object.keys(schema).length }} fields
@@ -71,7 +71,7 @@
               <div v-else>
                 <div class="flex items-center justify-between mb-2">
                   <label class="block text-xs font-medium text-base-content/60 mb-1.5 mb-0">JSON Document</label>
-                  <button class="text-[11px] text-base-content/55 hover:text-base-content flex items-center gap-1 transition-colors" @click="formatJson">
+                  <button class="text-xs text-base-content/55 hover:text-base-content flex items-center gap-1 transition-colors" @click="formatJson">
                     <AlignLeft class="w-3 h-3" /> Format
                   </button>
                 </div>
@@ -82,7 +82,7 @@
                   placeholder='{"key": "value"}'
                   spellcheck="false"
                 ></textarea>
-                <p class="text-[11px] text-base-content/50 mt-1.5">
+                <p class="text-xs text-base-content/50 mt-1.5">
                   <AlertTriangle class="w-3 h-3 inline mr-1 -mt-0.5" />
                   Pastikan JSON valid sebelum menyimpan
                 </p>

@@ -21,7 +21,7 @@
             <User class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
             <input v-model="form.username" class="input !pl-10" placeholder="admin" @keydown.enter="launch" />
           </div>
-          <div class="text-[11px] text-base-content/50 mt-1.5">Used to sign in to Bangron Studio</div>
+          <div class="text-xs text-base-content/50 mt-1.5">Used to sign in to Bangron Studio</div>
         </div>
 
         <div>
@@ -42,11 +42,11 @@
               <EyeOff v-else class="w-4 h-4" />
             </button>
           </div>
-          <div class="text-[11px] text-base-content/50 mt-1.5">Minimum 8 characters with mixed case recommended</div>
+          <div class="text-xs text-base-content/50 mt-1.5">Minimum 8 characters with mixed case recommended</div>
         </div>
       </div>
 
-      <div v-if="error" class="mt-4 p-3 rounded-xl bg-error/[0.06] border border-error text-error text-[12px] flex items-start gap-2">
+      <div v-if="error" class="mt-4 p-3 rounded-xl bg-error/[0.06] border border-error text-error text-sm flex items-start gap-2">
         <AlertCircle class="w-4 h-4 mt-0.5 flex-shrink-0" />
         <span>{{ error }}</span>
       </div>
@@ -70,10 +70,10 @@
         Bangron Studio is configured and ready. Your admin account and database have been created.
       </p>
 
-      <div class="grid grid-cols-2 gap-2 max-w-[300px] mx-auto mb-6">
+      <div class="grid grid-cols-2 gap-2 max-w-72 mx-auto mb-6">
         <div v-for="f in features" :key="f.label" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-primary/[0.04] border border-primary">
           <component :is="f.icon" class="w-4 h-4 text-primary flex-shrink-0" />
-          <span class="text-[12px] text-base-content font-semibold">{{ f.label }}</span>
+          <span class="text-sm text-base-content font-semibold">{{ f.label }}</span>
         </div>
       </div>
 
@@ -84,7 +84,7 @@
     </div>
 
     <!-- Footer -->
-    <div class="text-center mt-6 text-[11px] text-base-content/45">Bangron Studio v2.0.0 — Flight PHP + Inertia.js</div>
+    <div class="text-center mt-6 text-xs text-base-content/45">Bangron Studio v2.0.0 — Flight PHP + Inertia.js</div>
   </div>
 </template>
 

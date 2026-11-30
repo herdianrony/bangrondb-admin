@@ -1,9 +1,9 @@
 <template>
-  <div class="overflow-x-auto rounded-box border border-base-300 bg-base-200">
+  <div class="overflow-x-auto">
     <table class="table table-zebra table-sm">
       <thead>
         <tr>
-          <th v-for="col in columns" :key="col.key" class="whitespace-nowrap">{{ col.label }}</th>
+          <th v-for="col in columns" :key="col.key">{{ col.label }}</th>
           <th v-if="$slots.actions"></th>
         </tr>
       </thead>
@@ -21,8 +21,7 @@
           </td>
         </tr>
         <tr v-else v-for="(row, idx) in items" :key="rowKey(row, idx)">
-          <td v-for="col in columns" :key="col.key" class="align-top"
-              :class="col.mono ? 'font-mono text-xs' : ''">
+          <td v-for="col in columns" :key="col.key" class="align-top" :class="col.mono ? 'font-mono text-xs' : ''">
             <slot :name="`cell-${col.key}`" :row="row" :value="get(row,col.key)">
               {{ get(row, col.key) ?? '—' }}
             </slot>

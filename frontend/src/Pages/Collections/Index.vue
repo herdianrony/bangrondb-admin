@@ -217,8 +217,8 @@
                 :class="{ 'text-base-content/55': selectedTemplate !== key, 'text-primary': selectedTemplate === key }"
               />
               <div class="text-sm font-semibold text-base-content">{{ tpl.label }}</div>
-              <div class="text-[11px] text-base-content/55 mt-0.5 leading-snug">{{ tpl.desc }}</div>
-              <div v-if="Object.keys(tpl.schema).length" class="text-[10px] text-base-content/50 mt-1.5">
+              <div class="text-xs text-base-content/55 mt-0.5 leading-snug">{{ tpl.desc }}</div>
+              <div v-if="Object.keys(tpl.schema).length" class="text-xs text-base-content/50 mt-1.5">
                 {{ Object.keys(tpl.schema).length }} fields
               </div>
             </button>

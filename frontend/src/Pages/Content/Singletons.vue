@@ -20,7 +20,7 @@
                   @click="select(s)">
             <component :is="iconFor(s.icon)" :size="14" class="text-warning" />
             <span class="text-sm text-base-content">{{ s.label || s.name }}</span>
-            <span class="ml-auto text-[10px] text-base-content/50 font-mono">{{ s.handle }}</span>
+            <span class="ml-auto text-xs text-base-content/50 font-mono">{{ s.handle }}</span>
           </button>
         </div>
         <div v-if="items.length === 0" class="text-center py-10 text-base-content/55 text-xs">Belum ada singleton.</div>
@@ -30,7 +30,7 @@
         <div class="flex items-center justify-between mb-4">
           <div>
             <h2 class="text-sm font-semibold text-base-content">{{ current.label || current.name }}</h2>
-            <p class="text-[11px] text-base-content/55">{{ current.description || current.handle }}</p>
+            <p class="text-xs text-base-content/55">{{ current.description || current.handle }}</p>
           </div>
           <div class="flex gap-2">
             <button class="btn btn-ghost btn-sm" @click="copyJson">Salin JSON</button>
@@ -55,7 +55,7 @@
         <div class="mt-4">
           <label class="block text-xs font-medium text-base-content/60 mb-1.5">Raw data (JSON)</label>
           <textarea v-model="rawJson" class="input text-sm font-mono" rows="8" @change="parseRaw"></textarea>
-          <p v-if="rawError" class="text-[11px] text-error mt-1">{{ rawError }}</p>
+          <p v-if="rawError" class="text-xs text-error mt-1">{{ rawError }}</p>
         </div>
       </div>
       <div v-else class="card text-center py-16 text-base-content/55 text-sm">Pilih singleton di sebelah kiri.</div>

@@ -105,7 +105,7 @@
         <!-- fallback -->
         <input v-else v-model="model[field]" class="input" :readonly="rules.readonly"/>
 
-        <div class="text-[10px] text-base-content/55 mt-1 flex justify-between">
+        <div class="text-xs text-base-content/55 mt-1 flex justify-between">
           <span v-if="rules.regex">regex: <code>{{ rules.regex }}</code></span>
           <span v-if="rules.filterable" class="text-accent">filterable</span>
           <span v-if="rules.sortable" class="text-secondary">sortable</span>
@@ -198,7 +198,7 @@ function badgeClass(rules, value){
     violet:'bg-violet-900 text-secondary',
     slate:'bg-base-300/30 text-base-content'
   }
-  return 'text-[10px] px-2 py-1 rounded-full ' + (map[color]||map.slate)
+  return 'text-xs px-2 py-1 rounded-full ' + (map[color]||map.slate)
 }
 
 // tags

@@ -76,7 +76,7 @@
           <thead>
             <tr>
               <th class="text-left">Role</th>
-              <th v-for="p in allPerms" :key="p" class="text-center text-[10px] px-1">{{ p }}</th>
+              <th v-for="p in allPerms" :key="p" class="text-center text-xs px-1">{{ p }}</th>
               <th></th>
             </tr>
           </thead>
@@ -104,7 +104,7 @@
           <button class="btn-ghost btn-sm" @click="addRole">
             <Plus :size="14" class="inline mr-1" /> Role
           </button>
-          <span class="text-[11px] text-base-content/70 ml-auto">* = all · read=find · create=insert · update · delete</span>
+          <span class="text-xs text-base-content/70 ml-auto">* = all · read=find · create=insert · update · delete</span>
         </div>
       </div>
 
@@ -124,7 +124,7 @@
           </button>
         </div>
         <pre class="mockup-code text-xs overflow-auto rounded-box">{{ testResult }}</pre>
-        <div class="text-[10px] text-base-content/70">
+        <div class="text-xs text-base-content/70">
           Headers used by server:<br/>
           <code>X-Role: admin,editor</code><br/>
           <code>X-API-Key: sk_...</code><br/>
@@ -144,7 +144,7 @@
           <div class="flex justify-between items-center mb-2">
             <b class="text-primary">{{ role }}</b>
             <select :value="getFieldMode(role)" @change="setFieldMode(role, $event.target.value)"
-              class="bg-base-300/40 border border-base-300/50 rounded px-2 py-1 text-[11px]">
+              class="bg-base-300/40 border border-base-300/50 rounded px-2 py-1 text-xs">
               <option value="deny">Deny list (default allow)</option>
               <option value="allow">Allow list (default deny)</option>
             </select>
@@ -152,7 +152,7 @@
           <div v-for="(mode, field) in getFieldRules(role)" :key="field" class="flex gap-2 mb-1 items-center">
             <input :value="field" disabled class="input input-sm flex-1 opacity-80"/>
             <select :value="mode" @change="setFieldRule(role, field, $event.target.value)"
-              class="bg-base-300/40 border border-base-300/50 rounded px-2 py-1 text-[11px] w-24">
+              class="bg-base-300/40 border border-base-300/50 rounded px-2 py-1 text-xs w-24">
               <option value="allow">allow</option>
               <option value="deny">deny</option>
             </select>
@@ -161,11 +161,11 @@
           <div class="flex gap-2 mt-2">
             <input v-model="fieldRuleInput[role]" @keyup.enter="addFieldRule(role,'deny')"
               placeholder="field.path" class="input input-sm flex-1"/>
-            <button class="btn-ghost btn-sm text-[11px]" @click="addFieldRule(role,'deny')">deny</button>
-            <button class="btn-ghost btn-sm text-[11px]" @click="addFieldRule(role,'allow')">allow</button>
+            <button class="btn-ghost btn-sm text-xs" @click="addFieldRule(role,'deny')">deny</button>
+            <button class="btn-ghost btn-sm text-xs" @click="addFieldRule(role,'allow')">allow</button>
           </div>
         </div>
-        <p class="text-[10px] text-base-content/55">Allowlist mode: only explicitly allowed fields are returned. Deny always overrides allow.</p>
+        <p class="text-xs text-base-content/55">Allowlist mode: only explicitly allowed fields are returned. Deny always overrides allow.</p>
       </div>
 
       <div class="card">
@@ -174,9 +174,9 @@
           <label class="block text-xs font-medium text-base-content/60 mb-1.5">{{ role }}</label>
           <textarea :value="JSON.stringify(acl.row_filters?.[role] || {}, null, 2)"
             @change="setRowFilter(role, $event.target.value)"
-            rows="2" class="input font-mono text-[11px]"></textarea>
+            rows="2" class="input font-mono text-xs"></textarea>
         </div>
-        <div class="text-[10px] text-base-content/70">
+        <div class="text-xs text-base-content/70">
           Example:<br/>
           editor → <code>{"status":{"$ne":"draft"}}</code><br/>
           user → <code>{"owner_id":"$user.sub"}</code> (supports variables)
@@ -231,7 +231,7 @@
             <RefreshCw :size="14" />
           </button>
         </div>
-        <div class="table-container max-h-64 overflow-auto text-[11px]">
+        <div class="table-container max-h-64 overflow-auto text-xs">
           <table class="table table-zebra table-sm w-full">
             <thead>
               <tr>

@@ -10,7 +10,7 @@
       </div>
     </div>
     <div class="card flex flex-wrap gap-3 items-end">
-      <div class="flex-1 min-w-[200px]">
+      <div class="flex-1 min-w-52">
         <label class="block text-xs font-medium text-base-content/60 mb-1.5">Database Name</label>
         <div class="relative">
           <Database class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />

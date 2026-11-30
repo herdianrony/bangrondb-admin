@@ -66,7 +66,7 @@
               <component :is="typeIcon(f.def.type)" :size="15" />
             </span>
             <!-- Index number -->
-            <span class="text-base-content/50 text-[11px] font-mono tabular-nums w-5 text-right flex-shrink-0">{{ idx + 1 }}</span>
+            <span class="text-base-content/50 text-xs font-mono tabular-nums w-5 text-right flex-shrink-0">{{ idx + 1 }}</span>
             <!-- Field name -->
             <span class="font-mono text-sm text-base-content truncate">{{ f.key }}</span>
             <!-- Type badge -->
@@ -77,10 +77,10 @@
             <!-- Label -->
             <span v-if="f.def.label && !open[f.key]" class="text-xs text-base-content/70 truncate hidden sm:inline">— {{ f.def.label }}</span>
             <!-- Flags inline -->
-            <span v-if="f.def.required" class="text-[10px] font-medium text-error flex-shrink-0">required</span>
-            <span v-if="f.def.unique" class="text-[10px] font-medium text-warning flex-shrink-0">unique</span>
-            <span v-if="f.def.type === 'relation'" class="text-[10px] font-medium text-primary flex-shrink-0">relation</span>
-            <span v-if="f.def.hidden" class="text-[10px] font-medium text-base-content/55 flex-shrink-0">hidden</span>
+            <span v-if="f.def.required" class="text-xs font-medium text-error flex-shrink-0">required</span>
+            <span v-if="f.def.unique" class="text-xs font-medium text-warning flex-shrink-0">unique</span>
+            <span v-if="f.def.type === 'relation'" class="text-xs font-medium text-primary flex-shrink-0">relation</span>
+            <span v-if="f.def.hidden" class="text-xs font-medium text-base-content/55 flex-shrink-0">hidden</span>
           </div>
           <!-- Actions -->
           <div class="flex items-center gap-0.5 text-base-content/55 flex-shrink-0 ml-2">
@@ -202,7 +202,7 @@
                   <input type="checkbox" :checked="!!modelValue[f.key].ui?.badge" @change="toggleBadge(f.key, $event.target.checked)" class="rounded" /> badge UI
                 </label>
                 <div v-if="modelValue[f.key].ui?.badge" class="space-y-1.5">
-                  <div class="text-[11px] text-base-content/55">Warna badge per opsi:</div>
+                  <div class="text-xs text-base-content/55">Warna badge per opsi:</div>
                   <div v-for="opt in enumOpts(f.def)" :key="opt" class="flex items-center gap-2">
                     <span class="w-20 text-xs truncate text-base-content">{{ opt }}</span>
                     <select :value="getBadgeColor(f.key, opt)" @change="setBadgeColor(f.key, opt, $event.target.value)" class="input-sm w-28">
@@ -237,7 +237,7 @@
                     <input v-model="modelValue[f.key].relation.display" placeholder="name" class="input text-sm" />
                   </div>
                 </div>
-                <p class="text-[11px] text-base-content/50">Contoh: db=auth, collection=users, field=_id, display=name</p>
+                <p class="text-xs text-base-content/50">Contoh: db=auth, collection=users, field=_id, display=name</p>
               </div>
               <div v-else class="text-xs text-base-content/50">
                 Ubah tipe ke <span class="text-primary font-mono">relation</span> untuk mengaktifkan konfigurasi join.
@@ -245,7 +245,7 @@
 
               <details class="text-xs group">
                 <summary class="cursor-pointer text-base-content/55 hover:text-base-content transition-colors select-none">Raw field JSON</summary>
-                <pre class="mockup-code text-xs overflow-auto rounded-box mt-2 max-h-40 text-[11px]">{{ JSON.stringify(modelValue[f.key], null, 2) }}</pre>
+                <pre class="mockup-code text-xs overflow-auto rounded-box mt-2 max-h-40 text-xs">{{ JSON.stringify(modelValue[f.key], null, 2) }}</pre>
               </details>
             </div>
           </div>
@@ -556,13 +556,13 @@ function setBadgeColor(key, opt, color) {
 
 function previewBadge(color) {
   const map = {
-    gray: 'bg-slate-700 text-base-content px-2 py-0.5 rounded-full text-[10px]',
-    blue: 'bg-blue-900 text-blue-200 px-2 py-0.5 rounded-full text-[10px]',
-    green: 'bg-emerald-900 text-emerald-200 px-2 py-0.5 rounded-full text-[10px]',
-    amber: 'bg-amber-900 text-amber-200 px-2 py-0.5 rounded-full text-[10px]',
-    red: 'bg-error/10 text-red-200 px-2 py-0.5 rounded-full text-[10px]',
-    violet: 'bg-violet-900 text-secondary px-2 py-0.5 rounded-full text-[10px]',
-    slate: 'bg-base-300/30 text-base-content px-2 py-0.5 rounded-full text-[10px]',
+    gray: 'bg-slate-700 text-base-content px-2 py-0.5 rounded-full text-xs',
+    blue: 'bg-blue-900 text-blue-200 px-2 py-0.5 rounded-full text-xs',
+    green: 'bg-emerald-900 text-emerald-200 px-2 py-0.5 rounded-full text-xs',
+    amber: 'bg-amber-900 text-amber-200 px-2 py-0.5 rounded-full text-xs',
+    red: 'bg-error/10 text-red-200 px-2 py-0.5 rounded-full text-xs',
+    violet: 'bg-violet-900 text-secondary px-2 py-0.5 rounded-full text-xs',
+    slate: 'bg-base-300/30 text-base-content px-2 py-0.5 rounded-full text-xs',
   }
   return map[color] || map.slate
 }
