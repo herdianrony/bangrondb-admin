@@ -229,7 +229,7 @@ import axios from 'axios'
 import {
   LayoutDashboard, Database, FileText, FolderOpen,
   Users, Shield, KeyRound, Lock, ShieldCheck,
-  FileEdit, ClipboardList, Activity, Settings, LayoutTemplate,
+  FileEdit, ClipboardList, Activity, Settings, LayoutTemplate, Image as ImageIcon, Settings2, Wrench,
   Box, Menu, X, Plus, ChevronRight, ChevronDown, Search, LogOut, LogIn
 } from 'lucide-vue-next'
 import ToastContainer from '@/Components/ToastContainer.vue'
@@ -256,6 +256,9 @@ const allNav = [
   { label:'ACL', href:'/acl', icon:ShieldCheck, roles:['admin','superadmin'], perm:'manage_acl' },
   // Editor
   { label:'Content', href:'/cms/pages', icon:LayoutTemplate, roles:['editor','admin','superadmin'], group:'editor', badge:'NEW' },
+  { label:'Media Library', href:'/cms/media', icon:ImageIcon, roles:['editor','admin','superadmin'], group:'editor' },
+  { label:'Singletons', href:'/cms/singletons', icon:Settings2, roles:['editor','admin','superadmin'], group:'editor' },
+  { label:'Content Tools', href:'/cms/tools', icon:Wrench, roles:['admin','superadmin'], group:'admin' },
   { label:'My Drafts', href:'/drafts', icon:FileEdit, roles:['editor','admin','superadmin'], group:'editor' },
   // Admin
   { label:'Audit Log', href:'/audit', icon:ClipboardList, roles:['admin','superadmin'], group:'admin' },
@@ -338,6 +341,9 @@ const cmdResults = computed(()=>{
   const base = [
     {label:'Dashboard', href:'/', icon:LayoutDashboard, desc:'Overview & KPI', shortcut:'⌘1', roles:['guest','user','editor','admin','superadmin']},
     {label:'Content / Pages', href:'/cms/pages', icon:LayoutTemplate, desc:'Visual page builder', shortcut:'', roles:['editor','admin','superadmin']},
+    {label:'Media Library', href:'/cms/media', icon:ImageIcon, desc:'Assets & thumbnails', shortcut:'', roles:['editor','admin','superadmin']},
+    {label:'Singletons', href:'/cms/singletons', icon:Settings2, desc:'Global config documents', shortcut:'', roles:['editor','admin','superadmin']},
+    {label:'Content Tools', href:'/cms/tools', icon:Wrench, desc:'Webhooks, import/export, trash', shortcut:'', roles:['admin','superadmin']},
     {label:'Users', href:'/users', icon:Users, desc:'Manage auth.users', shortcut:'', roles:['admin','superadmin']},
     {label:'Roles', href:'/roles', icon:Shield, desc:'auth.roles', shortcut:'', roles:['admin','superadmin']},
     {label:'Permissions', href:'/permissions', icon:KeyRound, desc:'auth.permissions – dynamic', shortcut:'', roles:['admin','superadmin']},

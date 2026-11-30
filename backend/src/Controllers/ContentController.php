@@ -146,6 +146,11 @@ class ContentController
         $author = $body['author'] ?? null;
         try {
             $page = $this->content()->savePage($body, $author);
+            $this->content()->captureRevision(
+                $this->content()->database(), 'pages', (string) ($page['_id'] ?? ''),
+                $page, isset($body['_id']) ? 'update' : 'create', 'Content Studio'
+            );
+            $this->content()->dispatch('content.page.saved', ['page' => $page['slug'] ?? null]);
             \Flight::json(['ok' => true, 'page' => $page], 201);
         } catch (Throwable $e) {
             $this->fail($e);
@@ -156,7 +161,9 @@ class ContentController
     {
         $this->guard('pages', 'update');
         try {
-            \Flight::json(['ok' => true, 'page' => $this->content()->publish($id)]);
+            $page = $this->content()->publish($id);
+            $this->content()->dispatch('content.page.published', ['page' => $page['slug'] ?? null]);
+            \Flight::json(['ok' => true, 'page' => $page]);
         } catch (Throwable $e) {
             $this->fail($e, 404);
         }
@@ -262,7 +269,165 @@ class ContentController
             'status' => 'new',
             'created_at' => date('c'),
         ]);
+        $this->content()->dispatch('form.submitted', [
+            'form' => $form['handle'], 'submission' => $id,
+        ]);
         \Flight::json(['ok' => true, 'submission_id' => $id], 201);
+    }
+
+    // ── Cockpit-style extras ─────────────────────────────────────────────
+
+    public function singleton(string $handle): void
+    {
+        $doc = $this->content()->singleton($handle);
+        if (!$doc) {
+            \Flight::json(['error' => true, 'message' => 'Singleton tidak ditemukan'], 404);
+            return;
+        }
+        \Flight::json($doc);
+    }
+
+    public function saveSingleton(string $handle): void
+    {
+        $this->guard('singletons', 'update');
+        try {
+            \Flight::json(['ok' => true, 'singleton' => $this->content()->saveSingleton($handle, $this->body())]);
+        } catch (Throwable $e) {
+            $this->fail($e);
+        }
+    }
+
+    public function allRevisions(string $db, string $collection, string $id): void
+    {
+        $this->guard('revisions', 'read');
+        \Flight::json(['data' => $this->content()->revisions($db, $collection, $id)]);
+    }
+
+    public function restoreRevision(): void
+    {
+        $this->guard('revisions', 'update');
+        $id = $this->body()['revision_id'] ?? '';
+        try {
+            \Flight::json(['ok' => true, 'document' => $this->content()->restoreRevision($id)]);
+        } catch (Throwable $e) {
+            $this->fail($e, 404);
+        }
+    }
+
+    public function export(string $collection): void
+    {
+        $this->guard($collection, 'read');
+        try {
+            $db = \Flight::request()->query->db ?? null;
+            $service = $db ? new \App\Services\ContentService(
+                \Flight::bangron()->getClient(), (string) $db
+            ) : $this->content();
+            $data = $service->exportCollection($collection);
+            $name = preg_replace('/[^a-z0-9_-]/i', '-', $collection);
+            \Flight::response()->header('Content-Disposition', 'attachment; filename="' . $name . '.json"');
+            \Flight::json($data);
+        } catch (Throwable $e) {
+            $this->fail($e, 404);
+        }
+    }
+
+    public function import(string $collection): void
+    {
+        $this->guard($collection, 'create');
+        $body = $this->body();
+        $docs = $body['documents'] ?? $body;
+        if (!is_array($docs)) {
+            \Flight::json(['error' => true, 'message' => 'Format import harus array dokumen'], 400);
+            return;
+        }
+        try {
+            $db = $body['db'] ?? null;
+            $service = $db ? new \App\Services\ContentService(
+                \Flight::bangron()->getClient(), (string) $db
+            ) : $this->content();
+            \Flight::json($service->importCollection(
+                $collection,
+                array_values($docs),
+                !empty($body['replace'])
+            ));
+        } catch (Throwable $e) {
+            $this->fail($e);
+        }
+    }
+
+    public function upload(): void
+    {
+        $this->guard('media', 'create');
+        $file = $_FILES['file'] ?? null;
+        if (!is_array($file)) {
+            \Flight::json(['error' => true, 'message' => 'Kirim file dengan field "file"'], 400);
+            return;
+        }
+        try {
+            $media = $this->content()->saveUpload(
+                $file,
+                \Flight::request()->data->folder ?? '/',
+                \Flight::request()->data->alt ?? null
+            );
+            \Flight::json(['ok' => true, 'media' => $media], 201);
+        } catch (Throwable $e) {
+            $this->fail($e);
+        }
+    }
+
+    public function asset(string $id): void
+    {
+        $asset = $this->content()->serveAsset(
+            $id,
+            \Flight::request()->query->w ? (int) \Flight::request()->query->w : null,
+            \Flight::request()->query->h ? (int) \Flight::request()->query->h : null
+        );
+        if (!$asset) {
+            \Flight::json(['error' => true, 'message' => 'Aset tidak ditemukan'], 404);
+            return;
+        }
+        $path = $asset['path'];
+        if (!headers_sent()) {
+            header('Content-Type: ' . $asset['mime']);
+            header('Content-Length: ' . filesize($path));
+            header('Cache-Control: public, max-age=86400');
+        }
+        readfile($path);
+    }
+
+    public function webhookTest(): void
+    {
+        $this->guard('webhooks', 'read');
+        $event = $this->body()['event'] ?? 'test';
+        \Flight::json($this->content()->dispatch($event, [
+            'message' => 'Webhook test dari Bangron Studio',
+            'time' => date('c'),
+        ]));
+    }
+
+    // ── Trash (soft-deleted documents) ───────────────────────────────────
+
+    public function trash(string $db, string $collection): void
+    {
+        $col = \Flight::bangron()->getCollection($db, $collection);
+        $cursor = $col->find()->onlyTrashed()->limit(200);
+        \Flight::json(['data' => $cursor->toArray()]);
+    }
+
+    public function trashRestore(string $db, string $collection, string $id): void
+    {
+        if (!\App\Http\Middleware\AclMiddleware::guard($db, $collection, 'update')) return;
+        $col = \Flight::bangron()->getCollection($db, $collection);
+        $col->restore(['_id' => $id]);
+        \Flight::json(['ok' => true]);
+    }
+
+    public function trashForceDelete(string $db, string $collection, string $id): void
+    {
+        if (!\App\Http\Middleware\AclMiddleware::guard($db, $collection, 'delete')) return;
+        $col = \Flight::bangron()->getCollection($db, $collection);
+        $col->forceDelete(['_id' => $id]);
+        \Flight::json(['ok' => true]);
     }
 
     private function guard(string $collection, string $action): void

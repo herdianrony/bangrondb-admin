@@ -32,6 +32,20 @@ Flight::route('POST   /content/pages/@id/restore',          [ContentController::
 Flight::route('POST   /content/pages/@id/preview-token',    [ContentController::class, 'previewToken']);
 Flight::route('DELETE /content/pages/@id',                  [ContentController::class, 'deletePage']);
 
+// Cockpit-style extras (specific routes BEFORE generic @collection routes)
+Flight::route('GET  /content/singletons/@handle',                    [ContentController::class, 'singleton']);
+Flight::route('POST /content/singletons/@handle',                    [ContentController::class, 'saveSingleton']);
+Flight::route('GET  /content/revisions/@db/@collection/@id',        [ContentController::class, 'allRevisions']);
+Flight::route('POST /content/revisions/restore',                     [ContentController::class, 'restoreRevision']);
+Flight::route('GET  /content/export/@collection',                    [ContentController::class, 'export']);
+Flight::route('POST /content/import/@collection',                    [ContentController::class, 'import']);
+Flight::route('POST /content/assets/upload',                         [ContentController::class, 'upload']);
+Flight::route('GET  /content/assets/@id',                            [ContentController::class, 'asset']);
+Flight::route('POST /content/webhooks/test',                         [ContentController::class, 'webhookTest']);
+Flight::route('GET    /content/trash/@db/@collection',               [ContentController::class, 'trash']);
+Flight::route('POST   /content/trash/@db/@collection/@id/restore',   [ContentController::class, 'trashRestore']);
+Flight::route('POST   /content/trash/@db/@collection/@id/force-delete', [ContentController::class, 'trashForceDelete']);
+
 // Generic collections: components, templates, menus, forms, media, sites, page_versions
 Flight::route('GET    /content/@collection',       [ContentController::class, 'list']);
 Flight::route('POST   /content/@collection',       [ContentController::class, 'store']);

@@ -38,6 +38,15 @@ Flight::route('GET /auth/register', [InertiaController::class, 'authRegister']);
 Flight::route('GET /cms/pages', function () {
     \Flight::inertia()->render('Content/Pages', []);
 });
+Flight::route('GET /cms/media', function () {
+    \Flight::inertia()->render('Content/Media', []);
+});
+Flight::route('GET /cms/singletons', function () {
+    \Flight::inertia()->render('Content/Singletons', []);
+});
+Flight::route('GET /cms/tools', function () {
+    \Flight::inertia()->render('Content/Tools', []);
+});
 
 // Admin Studio pages
 Flight::route('GET /users', function () {

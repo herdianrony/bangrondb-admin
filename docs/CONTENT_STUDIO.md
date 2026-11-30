@@ -108,9 +108,46 @@ Simpan dokumen ke koleksi `components`:
 
 Panel editor otomatis membuat form properti dari `schema`. Renderer frontend tetap menjadi tanggung jawab aplikasi konsumen (delivery API mengembalikan `blocks` mentah).
 
+## Perbandingan dengan Cockpit
+
+Fitur Cockpit yang sekarang sudah ada padanannya di Bangron Studio:
+
+| Cockpit | Bangron Studio | Catatan |
+|---------|----------------|---------|
+| Collections | Database → Collection + Schema Builder | Sudah ada sejak awal |
+| Entries, trash, revisions | Document CRUD + soft delete + `cms.revisions` | Revisi sekarang lintas koleksi |
+| Singletons | `cms.singletons` + `/cms/singletons` | Schema-driven, 1 dokumen per handle |
+| Forms + submissions | `cms.forms`, `cms.form_submissions` | Submit via `POST /content/forms/:handle/submit` |
+| Assets | `cms.media` + `/cms/media` | Upload, alt text, thumbnail via Imagick |
+| Webhooks | `cms.webhooks` + `POST /content/webhooks/test` | HMAC signature `X-Bangron-Signature` |
+| REST API / API keys | REST + JWT + API keys + ACL | Sudah ada |
+| Import/Export | `GET /content/export/:collection`, `POST /content/import/:collection` | JSON |
+| CLI | — | Belum ada |
+| Addons/modules | — | Belum ada |
+| Markdown / layout field types | Schema builder punya `text`/`json` | Renderer blok di app konsumen |
+
+Event webhook yang dipancarkan: `content.page.saved`, `content.page.published`, `form.submitted`.
+
+### Endpoint tambahan
+
+```text
+GET    /content/singletons/:handle
+POST   /content/singletons/:handle
+GET    /content/revisions/:db/:collection/:docId
+POST   /content/revisions/restore            # { revision_id }
+GET    /content/export/:collection?db=cms
+POST   /content/import/:collection           # { db, documents, replace }
+POST   /content/assets/upload                # multipart field "file"
+GET    /content/assets/:id?w=320&h=180
+POST   /content/webhooks/test                # { event }
+GET    /content/trash/:db/:collection
+POST   /content/trash/:db/:collection/:id/restore
+POST   /content/trash/:db/:collection/:id/force-delete
+```
+
 ## Catatan
 
 - Data tersimpan di satu file `.bangron`, ikut backup/restoran seperti database lain.
 - `slug` unik dan divalidasi saat create/update.
 - Setiap perubahan halaman menaikkan `version` dan membuat snapshot. Restore juga membuat versi baru (tidak merusak riwayat).
-- Build frontend belum dijalankan; jalankan `cd frontend && npm run build` saat siap deploy agar aset `/cms/pages` ikut terbundle.
+- Build frontend belum dijalankan; jalankan `cd frontend && npm run build` saat siap deploy agar seluruh halaman `/cms/*` ikut terbundle.

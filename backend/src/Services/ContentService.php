@@ -122,12 +122,41 @@ class ContentService
                 'config'  => ['type' => 'object', 'label' => 'Config', 'hidden' => true],
                 'active'  => ['type' => 'bool', 'label' => 'Active', 'default' => true, 'filterable' => true],
             ],
+            'singletons' => [
+                'name'       => ['type' => 'string', 'label' => 'Name', 'required' => true, 'searchable' => true, 'filterable' => true],
+                'handle'     => ['type' => 'slug', 'label' => 'Handle', 'required' => true, 'unique' => true, 'searchable' => true, 'filterable' => true],
+                'label'      => ['type' => 'string', 'label' => 'Label'],
+                'description'=> ['type' => 'string', 'label' => 'Description'],
+                'icon'       => ['type' => 'string', 'label' => 'Icon (lucide)'],
+                'schema'     => ['type' => 'object', 'label' => 'Fields Schema', 'hidden' => true],
+                'data'       => ['type' => 'object', 'label' => 'Data', 'hidden' => true],
+                'updated_at' => ['type' => 'datetime', 'label' => 'Updated At', 'readonly' => true, 'sortable' => true],
+            ],
+            'revisions' => [
+                'db_name'    => ['type' => 'string', 'label' => 'Database', 'required' => true, 'searchable' => true, 'filterable' => true],
+                'collection' => ['type' => 'string', 'label' => 'Collection', 'required' => true, 'searchable' => true, 'filterable' => true],
+                'doc_id'     => ['type' => 'string', 'label' => 'Document', 'required' => true, 'searchable' => true, 'filterable' => true],
+                'revision'   => ['type' => 'int', 'label' => 'Revision', 'required' => true, 'sortable' => true],
+                'snapshot'   => ['type' => 'object', 'label' => 'Snapshot', 'hidden' => true],
+                'action'     => ['type' => 'enum', 'label' => 'Action', 'options' => ['create', 'update', 'delete'], 'default' => 'update', 'filterable' => true],
+                'note'       => ['type' => 'string', 'label' => 'Note'],
+                'created_at' => ['type' => 'datetime', 'label' => 'Created At', 'readonly' => true, 'sortable' => true],
+            ],
+            'webhooks' => [
+                'name'     => ['type' => 'string', 'label' => 'Name', 'required' => true, 'searchable' => true],
+                'url'      => ['type' => 'string', 'label' => 'URL', 'required' => true, 'searchable' => true],
+                'events'   => ['type' => 'array', 'label' => 'Events', 'hidden' => true],
+                'secret'   => ['type' => 'string', 'label' => 'Signing Secret', 'hidden' => true],
+                'active'   => ['type' => 'bool', 'label' => 'Active', 'default' => true, 'filterable' => true],
+                'created_at' => ['type' => 'datetime', 'label' => 'Created At', 'readonly' => true],
+            ],
         ];
     }
 
     public const COLLECTIONS = [
         'pages', 'page_versions', 'components', 'templates', 'menus',
         'forms', 'form_submissions', 'media', 'sites',
+        'singletons', 'revisions', 'webhooks',
     ];
 
     // ─────────────────────────────────────────────────────────────────────
@@ -268,6 +297,22 @@ class ContentService
                 'updated_at' => date('c'),
             ]);
             $seeded['menus'] = 1;
+        }
+
+        if ($this->col('singletons')->count() === 0) {
+            $this->col('singletons')->insert([
+                'name' => 'Site Settings', 'handle' => 'settings',
+                'label' => 'Site Settings', 'description' => 'Global site configuration',
+                'icon' => 'Settings',
+                'schema' => [
+                    'site_name' => ['type' => 'string', 'label' => 'Site Name', 'required' => true],
+                    'tagline' => ['type' => 'string', 'label' => 'Tagline'],
+                    'footer' => ['type' => 'text', 'label' => 'Footer text'],
+                ],
+                'data' => ['site_name' => 'Bangron Studio', 'tagline' => 'Content powered by BangronDB', 'footer' => ''],
+                'updated_at' => date('c'),
+            ]);
+            $seeded['singletons'] = 1;
         }
 
         if ($this->col('pages')->count() === 0) {
@@ -595,6 +640,266 @@ class ContentService
             'version' => (int) ($page['version'] ?? 1),
             'updated_at' => $page['updated_at'] ?? null,
         ];
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Singletons (Cockpit-style single-record config documents)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function singleton(string $handle): ?array
+    {
+        $doc = $this->col('singletons')->findOne(['handle' => $handle]);
+        return $doc ?: null;
+    }
+
+    public function saveSingleton(string $handle, array $data): array
+    {
+        $doc = $this->singleton($handle);
+        if (!$doc) {
+            $id = $this->col('singletons')->insert([
+                'name' => ucfirst(str_replace('-', ' ', $handle)),
+                'handle' => $this->slugify($handle),
+                'label' => ucfirst(str_replace('-', ' ', $handle)),
+                'schema' => [],
+                'data' => $data,
+                'updated_at' => date('c'),
+            ]);
+            return $this->singleton($handle) ?? ['_id' => $id, 'handle' => $handle, 'data' => $data];
+        }
+        $doc['data'] = $data;
+        $doc['updated_at'] = date('c');
+        $this->col('singletons')->save($doc);
+        return $doc;
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Generic revisions (any collection, not only pages)
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function captureRevision(
+        string $db,
+        string $collection,
+        string $docId,
+        array $snapshot,
+        string $action = 'update',
+        ?string $note = null
+    ): void {
+        $filter = ['db_name' => $db, 'collection' => $collection, 'doc_id' => $docId];
+        $last = 0;
+        foreach ($this->col('revisions')->find($filter)->toArray() as $r) {
+            $last = max($last, (int) ($r['revision'] ?? 0));
+        }
+        $this->col('revisions')->insert($filter + [
+            'revision' => $last + 1,
+            'snapshot' => $snapshot,
+            'action' => in_array($action, ['create', 'update', 'delete'], true) ? $action : 'update',
+            'note' => $note,
+            'created_at' => date('c'),
+        ]);
+    }
+
+    public function revisions(string $db, string $collection, string $docId): array
+    {
+        $rows = $this->col('revisions')->find([
+            'db_name' => $db, 'collection' => $collection, 'doc_id' => $docId,
+        ])->toArray();
+        usort($rows, fn($a, $b) => ((int) ($b['revision'] ?? 0)) <=> ((int) ($a['revision'] ?? 0)));
+        return $rows;
+    }
+
+    public function restoreRevision(string $revisionId): array
+    {
+        $r = $this->col('revisions')->findOne(['_id' => $revisionId]);
+        if (!$r) {
+            throw new \InvalidArgumentException('Revisi tidak ditemukan');
+        }
+        $client = $this->client;
+        $db = $r['db_name'];
+        $collection = $r['collection'];
+        if (!$client->dbExists($db) || !$client->collectionExists($db, $collection)) {
+            throw new \InvalidArgumentException('Koleksi tujuan tidak ditemukan');
+        }
+        $col = $client->selectCollection($db, $collection);
+        $snapshot = $r['snapshot'];
+        unset($snapshot['_id']);
+        $existing = $col->findOne(['_id' => $r['doc_id']]);
+        if ($existing) {
+            $snapshot = array_merge($existing, $snapshot, ['_id' => $r['doc_id']]);
+            $col->save($snapshot);
+        } else {
+            $snapshot['_id'] = $r['doc_id'];
+            $col->insert($snapshot);
+        }
+        return $snapshot;
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Import / export
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function exportCollection(string $collection, int $limit = 10000): array
+    {
+        $col = $this->col($collection);
+        return [
+            'collection' => $collection,
+            'database' => $this->db,
+            'exported_at' => date('c'),
+            'documents' => $col->find()->limit($limit)->toArray(),
+        ];
+    }
+
+    public function importCollection(string $collection, array $documents, bool $replace = false): array
+    {
+        $col = $this->col($collection);
+        if ($replace) {
+            foreach ($col->find()->toArray() as $doc) {
+                $col->remove(['_id' => $doc['_id']]);
+            }
+        }
+        $inserted = 0;
+        foreach ($documents as $doc) {
+            if (!is_array($doc)) continue;
+            unset($doc['_id']);
+            try {
+                $col->insert($doc);
+                $inserted++;
+            } catch (Throwable $e) {
+            }
+        }
+        return ['ok' => true, 'collection' => $collection, 'inserted' => $inserted, 'total' => count($documents)];
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Assets / media
+    // ─────────────────────────────────────────────────────────────────────
+
+    public function uploadPath(): string
+    {
+        $base = defined('BANGRON_DB_PATH') ? dirname(BANGRON_DB_PATH) : getcwd();
+        $path = $base . '/uploads';
+        if (!is_dir($path)) {
+            @mkdir($path, 0777, true);
+        }
+        return $path;
+    }
+
+    /** $file is one entry from $_FILES['file']. */
+    public function saveUpload(array $file, string $folder = '/', ?string $alt = null): array
+    {
+        if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+            throw new \InvalidArgumentException('Upload gagal (error code ' . ($file['error'] ?? '?') . ')');
+        }
+        $tmp = $file['tmp_name'];
+        $original = basename($file['name'] ?? 'file');
+        $finfo = new \finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->file($tmp) ?: 'application/octet-stream';
+        $ext = strtolower(pathinfo($original, PATHINFO_EXTENSION));
+        $name = preg_replace('/[^a-zA-Z0-9_-]/', '-', pathinfo($original, PATHINFO_FILENAME)) ?: 'file';
+        $stored = $name . '-' . substr(bin2hex(random_bytes(6)), 0, 12) . ($ext ? '.' . $ext : '');
+        $target = $this->uploadPath() . '/' . $stored;
+        if (!move_uploaded_file($tmp, $target)) {
+            throw new \RuntimeException('Gagal menyimpan file upload');
+        }
+        @chmod($target, 0644);
+
+        $width = $height = null;
+        if (str_starts_with($mime, 'image/') && class_exists(\Imagick::class)) {
+            try {
+                $im = new \Imagick($target);
+                $width = $im->getImageWidth();
+                $height = $im->getImageHeight();
+                $im->clear();
+            } catch (Throwable $e) {
+            }
+        }
+
+        $id = $this->col('media')->insert([
+            'name' => $original,
+            'path' => $stored,
+            'mime' => $mime,
+            'size' => (int) ($file['size'] ?? filesize($target)),
+            'width' => $width,
+            'height' => $height,
+            'alt' => $alt ?? $original,
+            'folder' => $folder ?: '/',
+            'variants' => [],
+            'created_at' => date('c'),
+        ]);
+        return $this->col('media')->findOne(['_id' => $id]) ?? ['_id' => $id, 'path' => $stored];
+    }
+
+    /** Resolve a media document and optionally generate a cached thumbnail. */
+    public function serveAsset(string $id, ?int $w = null, ?int $h = null): ?array
+    {
+        $media = $this->col('media')->findOne(['_id' => $id]);
+        if (!$media) {
+            return null;
+        }
+        $path = $this->uploadPath() . '/' . $media['path'];
+        if (!file_exists($path)) {
+            return null;
+        }
+        $variant = null;
+        if (($w || $h) && str_starts_with($media['mime'] ?? '', 'image/') && class_exists(\Imagick::class)) {
+            $variant = $this->uploadPath() . '/thumb-' . ($w ?: 'auto') . 'x' . ($h ?: 'auto') . '-' . $media['path'];
+            if (!file_exists($variant)) {
+                try {
+                    $im = new \Imagick($path);
+                    $im->thumbnailImage($w ?: 0, $h ?: 0, true);
+                    $im->writeImage($variant);
+                    $im->clear();
+                } catch (Throwable $e) {
+                    $variant = null;
+                }
+            }
+        }
+        return [
+            'media' => $media,
+            'path' => $variant ?: $path,
+            'mime' => $media['mime'] ?? 'application/octet-stream',
+        ];
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Webhooks
+    // ─────────────────────────────────────────────────────────────────────
+
+    /** Fire-and-forget delivery to every active hook subscribed to $event. */
+    public function dispatch(string $event, array $payload): array
+    {
+        $results = [];
+        foreach ($this->col('webhooks')->find(['active' => true])->toArray() as $hook) {
+            $events = $hook['events'] ?? [];
+            if (!in_array('*', $events, true) && !in_array($event, $events, true)) {
+                continue;
+            }
+            $body = json_encode([
+                'event' => $event,
+                'payload' => $payload,
+                'fired_at' => date('c'),
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            $headers = [
+                'Content-Type: application/json',
+                'X-Bangron-Event: ' . $event,
+                'X-Bangron-Delivery: ' . bin2hex(random_bytes(16)),
+            ];
+            if (!empty($hook['secret'])) {
+                $headers[] = 'X-Bangron-Signature: ' . hash_hmac('sha256', $body, $hook['secret']);
+            }
+            $ch = curl_init($hook['url']);
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => $body,
+                CURLOPT_HTTPHEADER => $headers,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 5,
+                CURLOPT_CONNECTTIMEOUT => 2,
+            ]);
+            curl_exec($ch);
+            $results[] = ['hook' => $hook['_id'] ?? null, 'status' => (int) curl_getinfo($ch, CURLINFO_HTTP_CODE), 'error' => curl_error($ch) ?: null];
+            curl_close($ch);
+        }
+        return ['event' => $event, 'delivered' => count($results), 'results' => $results];
     }
 
     public function slugify(string $value): string
