@@ -12,6 +12,8 @@ backend/storage/data/*
 backend/storage/logs/*
 !backend/storage/data/.gitkeep
 !backend/storage/logs/.gitkeep
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
 
 # Build output
 frontend/dist/
