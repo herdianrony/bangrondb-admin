@@ -34,10 +34,17 @@ class SetupController
             try {
                 $u = $client->selectCollection('auth', 'users');
                 $userCount = $u->count();
-                $adminExists = $u->findOne(['$or'=>[
-                    ['role'=>['$in'=>['superadmin','admin']]],
-                    ['roles' => ['$in' => ['superadmin', 'admin']]]
-                ]]) !== null;
+                // 'role'/'roles' are encrypted at rest, so server-side $in on
+                // those fields never matches. Evaluate the decrypted rows.
+                foreach ($u->find()->toArray() as $user) {
+                    $role = $user['role'] ?? null;
+                    $roles = (array) ($user['roles'] ?? []);
+                    if (in_array($role, ['superadmin', 'admin'], true)
+                        || array_intersect($roles, ['superadmin', 'admin'])) {
+                        $adminExists = true;
+                        break;
+                    }
+                }
             } catch (Throwable $e) {}
         }
 

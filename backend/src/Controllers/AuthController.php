@@ -114,7 +114,10 @@ class AuthController
         }
 
         $users = $client->selectCollection($authDb, $authCol);
-        $user  = $users->findOne(['$or' => [['username' => $username], ['email' => $username]]]);
+        // $or over encrypted searchable fields is not translated to blind
+        // indexes by BangronDB; run two separate indexed equality lookups.
+        $user  = $users->findOne(['username' => $username])
+              ?? $users->findOne(['email' => $username]);
 
         if (!$user || empty($user['password_hash']) || !password_verify($password, $user['password_hash'])) {
             Audit::log(

@@ -78,7 +78,7 @@
           <div v-if="myDrafts.length===0" class="text-slate-500 text-xs text-center py-4">No drafts 🎉</div>
         </div>
         <div class="text-[11px] text-slate-500 mt-3">
-          Row-level filter: <code>owner_id = {{ '{{user.sub}}' }}</code>
+          Row-level filter: <code>owner_id = &#123;&#123;user.sub&#125;&#125;</code>
         </div>
       </div>
 
@@ -212,16 +212,10 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import axios from 'axios'
-<<<<<<< HEAD
 import { 
   Box, Database, Plus, RefreshCw, ExternalLink, Pencil, Trash2, X, Zap, FolderOpen, FileText,
   Users, Shield, KeyRound, Lock, FileEdit, ClipboardList, Activity, Server, AlertTriangle, Clock
 } from 'lucide-vue-next'
-=======
-import { Box, Database, Plus, RefreshCw, ExternalLink, Pencil, Trash2, Zap, FolderOpen, FileText } from 'lucide-vue-next'
-import { usePage } from '@inertiajs/vue3'
-import { useDatabaseActions, DB_CHANGED_EVENT } from '@/composables/useDatabaseActions'
->>>>>>> 2649ce77a485fe976186d38e231134378ddc6160
 
 const page = usePage()
 const stats = computed(() => page.props.stats || {})
@@ -242,7 +236,6 @@ const kpis = computed(() => [
   { label: 'Health', value: stats.value.health?.status || 'OK', icon: Zap },
 ])
 
-<<<<<<< HEAD
 // ===== Role-based widgets =====
 const myDrafts = ref([])
 const auditLogs = ref([])
@@ -341,13 +334,6 @@ const can = (perm) => {
 }
 
 onMounted(async ()=>{ await load(); await loadRoleWidgets() })
-=======
-onMounted(() => {
-  load()
-  window.addEventListener(DB_CHANGED_EVENT, load)
-})
-onBeforeUnmount(() => window.removeEventListener(DB_CHANGED_EVENT, load))
->>>>>>> 2649ce77a485fe976186d38e231134378ddc6160
 
 async function load() {
   loading.value = true

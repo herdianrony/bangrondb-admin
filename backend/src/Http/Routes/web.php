@@ -35,13 +35,6 @@ Flight::route('GET  /auth/me', [WebAuthController::class, 'me']);
 Flight::route('GET /auth/register', [InertiaController::class, 'authRegister']);
 
 // Admin Studio pages
-<<<<<<< HEAD
-Flight::route('GET /users', function(){ \Flight::inertia()->render('Users/Index', []); });
-Flight::route('GET /roles', function(){ \Flight::inertia()->render('Roles/Index', []); });
-Flight::route('GET /permissions', function(){ \Flight::inertia()->render('Permissions/Index', []); });
-Flight::route('GET /tokens', function(){ \Flight::inertia()->render('Tokens/Index', []); });
-Flight::route('GET /acl', function(){ \Flight::inertia()->render('Acl/Index', []); });
-=======
 Flight::route('GET /users', function () {
     \Flight::inertia()->render('Users/Index', []);
 });
@@ -57,7 +50,6 @@ Flight::route('GET /tokens', function () {
 Flight::route('GET /acl', function () {
     \Flight::inertia()->render('Acl/Index', []);
 });
->>>>>>> 2649ce77a485fe976186d38e231134378ddc6160
 
 // Database detail — shows collections inside a database
 Flight::route('GET /databases/@db', [InertiaController::class, 'database']);

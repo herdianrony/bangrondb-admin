@@ -10,7 +10,7 @@
           <h1 class="text-[20px] sm:text-[22px] font-[700] tracking-tight text-white flex items-center gap-2 flex-wrap">
             {{ title }}
             <slot name="badge" />
-          </h2>
+          </h1>
           <p v-if="description" class="text-slate-400 text-[13px] mt-1 max-w-2xl">
             {{ description }}
           </p>

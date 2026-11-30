@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace App\Security;
 
-use Firebase\JWT\JWT;
+use Firebase\JWT\JWT as FirebaseJwt;
 use Firebase\JWT\Key;
 use Firebase\JWT\ExpiredException;
 use Firebase\JWT\SignatureInvalidException;
@@ -36,7 +36,7 @@ class Jwt
         $payload['nbf']  = $now;
         $payload['type'] = $payload['type'] ?? $type;
 
-        return JWT::encode($payload, $secret, self::algorithm());
+        return FirebaseJwt::encode($payload, $secret, self::algorithm());
     }
 
     /**
@@ -81,7 +81,7 @@ class Jwt
     {
         try {
             $key = new Key($secret, self::algorithm());
-            $decoded = JWT::decode($jwt, $key);
+            $decoded = FirebaseJwt::decode($jwt, $key);
 
             if ($verifyExp === false) {
                 // Firebase JWT always verifies exp/nbf by default.
@@ -110,13 +110,13 @@ class Jwt
     {
         try {
             // Use a very large leeway to effectively skip time checks
-            JWT::$leeway = 999999999;
+            FirebaseJwt::$leeway = 999999999;
             $key = new Key($secret, self::algorithm());
-            $decoded = JWT::decode($jwt, $key);
-            JWT::$leeway = 0;
+            $decoded = FirebaseJwt::decode($jwt, $key);
+            FirebaseJwt::$leeway = 0;
             return (array) $decoded;
         } catch (\Throwable $e) {
-            JWT::$leeway = 0;
+            FirebaseJwt::$leeway = 0;
             return null;
         }
     }

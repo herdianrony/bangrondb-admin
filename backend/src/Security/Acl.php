@@ -69,7 +69,7 @@ class Acl
     {
         $jwtPayload = [];
         // 0. SESSION (Web Admin Studio) – highest priority for browser
-        if (class_exists(\\App\\Security\\SessionAuth::class)) {
+        if (class_exists(\App\Security\SessionAuth::class)) {
             $sess = \App\Security\SessionAuth::user();
             if ($sess) {
                 $jwtPayload = [
@@ -164,8 +164,8 @@ class Acl
         $roleDefs = $acl['roles'] ?? [];
         foreach ($roles as $r) {
             $perms = $roleDefs[$r] ?? [];
-            if (class_exists(\\App\\Security\\PermissionRegistry::class)) {
-                if (\\App\\Security\\PermissionRegistry::isAllowed($action, $perms)) return true;
+            if (class_exists(\App\Security\PermissionRegistry::class)) {
+                if (\App\Security\PermissionRegistry::isAllowed($action, $perms)) return true;
             } else {
                 if (in_array('*', $perms, true)) return true;
                 if (in_array($action, $perms, true)) return true;

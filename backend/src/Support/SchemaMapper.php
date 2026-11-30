@@ -70,13 +70,25 @@ class SchemaMapper
         return array_values(array_unique($idx));
     }
 
+    /**
+     * Fields that need a blind index so equality filters still work when
+     * the collection is encrypted. A JSON index alone is useless here:
+     * the stored value is ciphertext, so `WHERE json_extract(...) = ?`
+     * never matches. Include filterable/unique flags as well, not just
+     * the explicit `searchable` flag.
+     */
     public static function extractSearchable(array $ssot): array
     {
         $s = [];
         foreach ($ssot as $f => $def) {
-            if (!empty($def['searchable'])) $s[] = $f;
+            if (!is_array($def)) continue;
+            if (!empty($def['searchable'])
+                || !empty($def['filterable'])
+                || !empty($def['unique'])) {
+                $s[] = $f;
+            }
         }
-        return $s;
+        return array_values(array_unique($s));
     }
 
     public static function extractRelations(array $ssot): array

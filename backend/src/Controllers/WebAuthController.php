@@ -44,7 +44,9 @@ class WebAuthController
 
         $client = Flight::bangron()->getClient();
         $users = $client->selectCollection('auth','users');
-        $user = $users->findOne(['$or'=>[['username'=>$username],['email'=>$username]]]);
+        // Blind-index lookups must be separate; $or bypasses them.
+        $user = $users->findOne(['username'=>$username])
+             ?? $users->findOne(['email'=>$username]);
 
         if (!$user || empty($user['password_hash']) || !password_verify($password, $user['password_hash'])) {
             LoggerFactory::auth()->warning('Web login failed', ['username'=>$username]);

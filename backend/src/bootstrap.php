@@ -73,8 +73,15 @@ Flight::map('logger', function () use ($logger): Logger {
 Flight::map('json', function ($data, int $code = 200): void {
     Flight::response()->status($code);
     Flight::response()->header('Content-Type', 'application/json');
-    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    Flight::stop();
+    // Flight v3 sends via Response object; plain echo is discarded by
+    // Response::send() when v2_output_buffering is enabled.
+    Flight::response()->write(json_encode(
+        $data,
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+    ));
+    // Do NOT call Flight::stop() here. Flight v3 buffers route output and
+    // sends the response after the handler returns; stopping early sends
+    // the body into the buffer where it gets captured and discarded.
 });
 
 // ─── Error Handler (with Monolog) ─────────────────────────────────────
