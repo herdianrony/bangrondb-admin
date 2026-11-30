@@ -28,11 +28,13 @@ class WebAuthController
         $username = trim($body['username'] ?? $body['email'] ?? '');
         $password = $body['password'] ?? '';
         $csrf = $body['_token'] ?? Flight::request()->getHeader('X-CSRF-Token');
+        $isAjax = (strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest')
+            || str_contains(strtolower($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
 
         // CSRF check (skip in dev if needed)
         if (!empty($_ENV['CSRF_PROTECTION']) && $_ENV['CSRF_PROTECTION'] === 'true') {
             if (!SessionAuth::verifyCsrf($csrf)) {
-                if (Flight::request()->isAjax()) {
+                if ($isAjax) {
                     Flight::json(['error'=>true,'message'=>'CSRF token mismatch'],419);
                     return;
                 }
@@ -50,7 +52,7 @@ class WebAuthController
 
         if (!$user || empty($user['password_hash']) || !password_verify($password, $user['password_hash'])) {
             LoggerFactory::auth()->warning('Web login failed', ['username'=>$username]);
-            if (Flight::request()->isAjax()) {
+            if ($isAjax) {
                 Flight::json(['error'=>true,'message'=>'Kredensial tidak valid'],401);
                 return;
             }
@@ -82,8 +84,11 @@ class WebAuthController
 
         LoggerFactory::auth()->info('Web user logged in', ['username'=>$user['username']]);
 
+        // Detect AJAX directly from server vars: Flight's helper did not see
+        // X-Requested-With reliably under the built-in server, which made a
+        // successful session login return an empty HTML body.
         // Inertia response
-        if (Flight::request()->isAjax() || str_contains(Flight::request()->getHeader('Accept') ?? '', 'json')) {
+        if ($isAjax) {
             Flight::json([
                 'ok'=>true,
                 'redirect'=>'/',

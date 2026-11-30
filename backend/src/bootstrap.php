@@ -135,7 +135,10 @@ Flight::map('notFound', function () use ($logger): void {
     Flight::json(['error' => true, 'message' => 'Halaman tidak ditemukan'], 404);
 });
 
-// ─── Route Files ──────────────────────────────────────────────────────
+// ─── Route Files ──────────────────────────────────────────────────────────
+
+// Gate the whole studio: only allow-listed public endpoints pass.
+\App\Http\Middleware\AuthGuard::handle();
 
 require_once __DIR__ . '/Http/Routes/web.php';
 require_once __DIR__ . '/Http/Routes/auth.php';
