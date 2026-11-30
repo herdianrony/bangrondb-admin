@@ -1,0 +1,12 @@
+{
+  "name": "minimal",
+  "label": "Bangron Minimal",
+  "version": "1.0.0",
+  "description": "Tema ringan dengan override blok dan template khusus untuk slug 'tentang'.",
+  "author": "Bangron Studio",
+  "screenshot": "",
+  "options": {
+    "accent": { "type": "color", "label": "Warna aksen", "default": "#22d3ee" },
+    "show_meta": { "type": "bool", "label": "Tampilkan meta", "default": true }
+  }
+}

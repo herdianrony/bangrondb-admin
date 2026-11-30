@@ -1,0 +1,16 @@
+:root{--accent:#6366f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e7e9f0;background:#0b0d13;line-height:1.6}
+.site-header{display:flex;align-items:center;gap:16px;padding:18px 28px;border-bottom:1px solid #ffffff12;background:#0f121a}
+.brand{color:var(--accent);font-weight:800;text-decoration:none;font-size:18px}
+.tagline{color:#8b90a3;font-size:13px}
+.site-main{max-width:860px;margin:0 auto;padding:48px 24px}
+.page-title{font-size:38px;margin:0 0 28px;letter-spacing:-.02em}
+.block{padding:24px;border:1px solid #ffffff12;border-radius:14px;background:#12151f;margin-bottom:16px}
+.block h1{margin:0 0 8px;font-size:30px}
+.block h2{margin:0 0 12px}
+.block p{color:#b9bdcd;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.grid article{padding:16px;border-radius:10px;background:#ffffff08}
+figure{margin:0}img{max-width:100%;border-radius:10px}figcaption{color:#8b90a3;font-size:12px;margin-top:8px}
+.site-footer{text-align:center;padding:28px;border-top:1px solid #ffffff12;color:#8b90a3;font-size:12px}

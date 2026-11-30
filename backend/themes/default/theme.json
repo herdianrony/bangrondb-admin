@@ -1,0 +1,12 @@
+{
+  "name": "default",
+  "label": "Bangron Default",
+  "version": "1.0.0",
+  "description": "Tema standar dengan header, konten blok, dan footer.",
+  "author": "Bangron Studio",
+  "screenshot": "",
+  "options": {
+    "accent": { "type": "color", "label": "Warna aksen", "default": "#6366f1" },
+    "tagline": { "type": "string", "label": "Tagline", "default": "Content powered by BangronDB" }
+  }
+}

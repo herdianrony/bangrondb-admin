@@ -17,6 +17,7 @@ backend/storage/uploads/*
 
 # Addon runtime state
 backend/addons/*/installed.json
+backend/storage/config/*
 
 # Build output
 frontend/dist/
