@@ -1,12 +1,12 @@
 <template>
   <div class="space-y-5 animate-fade-in">
     <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/20 grid place-items-center">
-        <Zap class="w-4 h-4 text-amber-400" />
+      <div class="w-9 h-9 rounded-lg bg-warning border border-warning grid place-items-center">
+        <Zap class="w-4 h-4 text-warning" />
       </div>
       <div>
-        <h1 class="text-2xl font-bold tracking-tight text-white">Indexes</h1>
-        <p class="text-slate-500 text-sm mt-0.5">Create indexes to optimize query performance</p>
+        <h1 class="text-2xl font-bold tracking-tight text-base-content">Indexes</h1>
+        <p class="text-base-content/55 text-sm mt-0.5">Create indexes to optimize query performance</p>
       </div>
     </div>
     <div class="card flex gap-3 flex-wrap items-end">
@@ -18,7 +18,7 @@
       <button class="btn-ghost flex items-center gap-2" @click="load"><RefreshCw :size="16" /> Refresh</button>
     </div>
     <div class="card">
-      <h3 class="font-semibold mb-2 flex items-center gap-2"><Zap :size="18" class="text-amber-400" /> Indexes</h3>
+      <h3 class="font-semibold mb-2 flex items-center gap-2"><Zap :size="18" class="text-warning" /> Indexes</h3>
       <pre class="code-block overflow-auto">{{ JSON.stringify(metrics, null, 2) }}</pre>
     </div>
   </div>

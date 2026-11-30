@@ -1,12 +1,12 @@
 <template>
   <div class="space-y-5 animate-fade-in">
     <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 grid place-items-center">
-        <Puzzle class="w-4 h-4 text-cyan-400" />
+      <div class="w-9 h-9 rounded-lg bg-accent border border-cyan-500/20 grid place-items-center">
+        <Puzzle class="w-4 h-4 text-accent" />
       </div>
       <div>
-        <h1 class="text-2xl font-bold tracking-tight text-white">Schema Builder</h1>
-        <p class="text-slate-500 text-sm mt-0.5">Design collection schemas with visual builder</p>
+        <h1 class="text-2xl font-bold tracking-tight text-base-content">Schema Builder</h1>
+        <p class="text-base-content/55 text-sm mt-0.5">Design collection schemas with visual builder</p>
       </div>
     </div>
     <!-- top bar -->
@@ -43,9 +43,9 @@
           </button>
         </div>
       </div>
-      <div class="text-xs text-slate-500 mt-2">
+      <div class="text-xs text-base-content/55 mt-2">
         Design your collection schema. Changes are saved directly to BangronDB.
-        <span class="text-emerald-300">Schema includes UI metadata for automatic form generation.</span>
+        <span class="text-success">Schema includes UI metadata for automatic form generation.</span>
       </div>
     </div>
 
@@ -71,17 +71,17 @@
           </div>
         </div>
         <textarea v-model="schemaText" rows="22" class="input font-mono text-xs"></textarea>
-        <div class="text-[11px] text-slate-400 mt-2">
+        <div class="text-[11px] text-base-content/70 mt-2">
           Save via <b>Save Schema</b> — BangronDB validates automatically (enhanced types natively supported after patch).
         </div>
       </div>
       <div class="card">
         <div class="flex items-center gap-2 mb-2">
-          <Code2 :size="16" class="text-slate-400" />
+          <Code2 :size="16" class="text-base-content/70" />
           <h3 class="font-semibold">Native validation preview</h3>
         </div>
         <pre class="code-block h-[420px] overflow-auto">{{ nativePreview }}</pre>
-        <div class="text-[11px] text-slate-400 mt-2">
+        <div class="text-[11px] text-base-content/70 mt-2">
           Auto-derived from the enhanced schema.<br/>
           BangronDB core patched: supports relation/date/tags/text/enum types.
         </div>
@@ -108,12 +108,12 @@
     </div>
 
     <!-- summary footer -->
-    <div class="card text-xs text-slate-400 flex items-center gap-4">
-      <span><b class="text-slate-200">{{ Object.keys(schema).length }}</b> fields</span>
-      <span class="text-emerald-300">{{ requiredCount }} required</span>
-      <span class="text-amber-300">{{ uniqueCount }} unique</span>
-      <span class="text-cyan-300">{{ relationCount }} relations</span>
-      <span class="text-indigo-300">{{ indexedCount }} indexed</span>
+    <div class="card text-xs text-base-content/70 flex items-center gap-4">
+      <span><b class="text-base-content">{{ Object.keys(schema).length }}</b> fields</span>
+      <span class="text-success">{{ requiredCount }} required</span>
+      <span class="text-warning">{{ uniqueCount }} unique</span>
+      <span class="text-accent">{{ relationCount }} relations</span>
+      <span class="text-primary">{{ indexedCount }} indexed</span>
     </div>
   </div>
 </template>

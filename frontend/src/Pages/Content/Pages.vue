@@ -3,12 +3,12 @@
     <!-- Header -->
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/15 to-violet-600/10 border border-indigo-500/20 grid place-items-center">
-          <LayoutTemplate class="w-5 h-5 text-indigo-300" />
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary border border-primary grid place-items-center">
+          <LayoutTemplate class="w-5 h-5 text-primary" />
         </div>
         <div>
-          <h1 class="text-2xl font-bold tracking-tight text-white">Content Studio</h1>
-          <p class="text-slate-500 text-sm mt-0.5">Kelola halaman, blok, dan publishing dari satu tempat</p>
+          <h1 class="text-2xl font-bold tracking-tight text-base-content">Content Studio</h1>
+          <p class="text-base-content/55 text-sm mt-0.5">Kelola halaman, blok, dan publishing dari satu tempat</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-2">
@@ -24,36 +24,36 @@
       </div>
     </div>
 
-    <div v-if="!installed" class="card border-dashed border-white/10 text-center py-14">
-      <LayoutTemplate class="w-10 h-10 mx-auto text-slate-600 mb-3" />
-      <p class="text-slate-300 font-medium">CMS belum diinisialisasi</p>
-      <p class="text-slate-500 text-sm mt-1">Klik <span class="text-indigo-300">Install CMS</span> untuk membuat 9 koleksi konten di database <code class="font-mono">cms</code>.</p>
+    <div v-if="!installed" class="card border-dashed border-base-300/40 text-center py-14">
+      <LayoutTemplate class="w-10 h-10 mx-auto text-base-content/50 mb-3" />
+      <p class="text-base-content font-medium">CMS belum diinisialisasi</p>
+      <p class="text-base-content/55 text-sm mt-1">Klik <span class="text-primary">Install CMS</span> untuk membuat 9 koleksi konten di database <code class="font-mono">cms</code>.</p>
     </div>
 
     <template v-else>
       <!-- Page list -->
       <div class="card">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-semibold text-slate-200">Halaman <span class="text-slate-500 font-normal">({{ pages.length }})</span></h2>
+          <h2 class="text-sm font-semibold text-base-content">Halaman <span class="text-base-content/55 font-normal">({{ pages.length }})</span></h2>
           <input v-model="search" placeholder="Cari judul / slug…" class="input text-sm w-56" />
         </div>
-        <div v-if="filteredPages.length === 0" class="text-center py-10 text-slate-500 text-sm">Belum ada halaman.</div>
+        <div v-if="filteredPages.length === 0" class="text-center py-10 text-base-content/55 text-sm">Belum ada halaman.</div>
         <div v-else class="space-y-2">
           <div v-for="p in filteredPages" :key="p._id"
-               class="group flex flex-wrap items-center gap-3 px-3 py-2.5 rounded-lg border border-white/[0.06] bg-white/[0.02] hover:border-indigo-500/30 transition-colors">
+               class="group flex flex-wrap items-center gap-3 px-3 py-2.5 rounded-lg border border-base-300/40 bg-base-300/20 hover:border-primary transition-colors">
             <button class="flex-1 min-w-0 text-left" @click="editPage(p)">
               <div class="flex items-center gap-2">
-                <span class="text-sm font-medium text-slate-100 truncate">{{ p.title }}</span>
+                <span class="text-sm font-medium text-base-content truncate">{{ p.title }}</span>
                 <span class="badge" :class="statusClass(p.status)">{{ p.status }}</span>
               </div>
-              <div class="text-[11px] text-slate-500 font-mono truncate">/{{ p.slug }} · v{{ p.version }}</div>
+              <div class="text-[11px] text-base-content/55 font-mono truncate">/{{ p.slug }} · v{{ p.version }}</div>
             </button>
-            <span class="text-[11px] text-slate-500 hidden sm:block">{{ formatDate(p.updated_at) }}</span>
+            <span class="text-[11px] text-base-content/55 hidden sm:block">{{ formatDate(p.updated_at) }}</span>
             <div class="flex gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
-              <button class="p-1.5 rounded hover:bg-white/[0.06] text-slate-400 hover:text-indigo-300" title="Preview" @click="preview(p)"><Eye :size="14" /></button>
-              <button class="p-1.5 rounded hover:bg-white/[0.06] text-slate-400 hover:text-emerald-300" title="Publish" v-if="p.status !== 'published'" @click="setStatus(p, 'published')"><Send :size="14" /></button>
-              <button class="p-1.5 rounded hover:bg-white/[0.06] text-slate-400 hover:text-amber-300" title="Unpublish" v-else @click="setStatus(p, 'draft')"><Undo2 :size="14" /></button>
-              <button class="p-1.5 rounded hover:bg-white/[0.06] text-slate-400 hover:text-red-400" title="Hapus" @click="removePage(p)"><Trash2 :size="14" /></button>
+              <button class="p-1.5 rounded hover:bg-base-300/20 text-base-content/70 hover:text-primary" title="Preview" @click="preview(p)"><Eye :size="14" /></button>
+              <button class="p-1.5 rounded hover:bg-base-300/20 text-base-content/70 hover:text-success" title="Publish" v-if="p.status !== 'published'" @click="setStatus(p, 'published')"><Send :size="14" /></button>
+              <button class="p-1.5 rounded hover:bg-base-300/20 text-base-content/70 hover:text-warning" title="Unpublish" v-else @click="setStatus(p, 'draft')"><Undo2 :size="14" /></button>
+              <button class="p-1.5 rounded hover:bg-base-300/20 text-base-content/70 hover:text-error" title="Hapus" @click="removePage(p)"><Trash2 :size="14" /></button>
             </div>
           </div>
         </div>
@@ -65,7 +65,7 @@
         <div class="space-y-4">
           <div class="card">
             <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-semibold text-slate-200">{{ form._id ? 'Edit Halaman' : 'Halaman Baru' }}</h2>
+              <h2 class="text-sm font-semibold text-base-content">{{ form._id ? 'Edit Halaman' : 'Halaman Baru' }}</h2>
               <div class="flex gap-2">
                 <button class="btn-ghost-sm" @click="cancelEdit">Batal</button>
                 <button class="btn-sm flex items-center gap-1.5" @click="save" :disabled="busy"><Save :size="13" /> Simpan Draft</button>
@@ -109,30 +109,30 @@
           <!-- Block canvas -->
           <div class="card">
             <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-semibold text-slate-200">Blok Konten <span class="text-slate-500 font-normal">({{ form.blocks.length }})</span></h2>
-              <span class="text-[11px] text-slate-500">Klik blok untuk mengedit properti</span>
+              <h2 class="text-sm font-semibold text-base-content">Blok Konten <span class="text-base-content/55 font-normal">({{ form.blocks.length }})</span></h2>
+              <span class="text-[11px] text-base-content/55">Klik blok untuk mengedit properti</span>
             </div>
-            <div v-if="form.blocks.length === 0" class="rounded-lg border border-dashed border-white/10 py-10 text-center text-slate-500 text-sm">
+            <div v-if="form.blocks.length === 0" class="rounded-lg border border-dashed border-base-300/40 py-10 text-center text-base-content/55 text-sm">
               Belum ada blok. Tambahkan dari panel kanan.
             </div>
             <div class="space-y-2">
               <div v-for="(b, i) in form.blocks" :key="b._id || i"
                    class="rounded-lg border px-3 py-2.5 cursor-pointer transition-colors"
-                   :class="selectedBlock === i ? 'border-indigo-500/50 bg-indigo-500/[0.06]' : 'border-white/[0.06] bg-white/[0.02] hover:border-white/15'"
+                   :class="selectedBlock === i ? 'border-primary bg-primary/[0.06]' : 'border-base-300/40 bg-base-300/20 hover:border-base-300/60'"
                    @click="selectedBlock = i">
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-mono text-slate-600 w-5">{{ i + 1 }}</span>
-                  <component :is="iconFor(componentById(b.type)?.icon)" :size="14" class="text-indigo-300" />
-                  <span class="text-sm font-medium text-slate-100">{{ componentById(b.type)?.label || b.type }}</span>
+                  <span class="text-[10px] font-mono text-base-content/50 w-5">{{ i + 1 }}</span>
+                  <component :is="iconFor(componentById(b.type)?.icon)" :size="14" class="text-primary" />
+                  <span class="text-sm font-medium text-base-content">{{ componentById(b.type)?.label || b.type }}</span>
                   <span class="badge badge-outline text-[10px]">{{ b.type }}</span>
                   <div class="ml-auto flex gap-0.5" @click.stop>
-                    <button class="p-1 rounded hover:bg-white/[0.06] text-slate-500 hover:text-slate-200" :disabled="i===0" @click="moveBlock(i,-1)" title="Naik"><ArrowUp :size="13" /></button>
-                    <button class="p-1 rounded hover:bg-white/[0.06] text-slate-500 hover:text-slate-200" :disabled="i===form.blocks.length-1" @click="moveBlock(i,1)" title="Turun"><ArrowDown :size="13" /></button>
-                    <button class="p-1 rounded hover:bg-white/[0.06] text-slate-500 hover:text-slate-200" @click="duplicateBlock(i)" title="Duplikat"><Copy :size="13" /></button>
-                    <button class="p-1 rounded hover:bg-red-500/10 hover:text-red-400" @click="removeBlock(i)" title="Hapus"><Trash2 :size="13" /></button>
+                    <button class="p-1 rounded hover:bg-base-300/20 text-base-content/55 hover:text-base-content" :disabled="i===0" @click="moveBlock(i,-1)" title="Naik"><ArrowUp :size="13" /></button>
+                    <button class="p-1 rounded hover:bg-base-300/20 text-base-content/55 hover:text-base-content" :disabled="i===form.blocks.length-1" @click="moveBlock(i,1)" title="Turun"><ArrowDown :size="13" /></button>
+                    <button class="p-1 rounded hover:bg-base-300/20 text-base-content/55 hover:text-base-content" @click="duplicateBlock(i)" title="Duplikat"><Copy :size="13" /></button>
+                    <button class="p-1 rounded hover:bg-error hover:text-error" @click="removeBlock(i)" title="Hapus"><Trash2 :size="13" /></button>
                   </div>
                 </div>
-                <div class="mt-1.5 text-[11px] text-slate-500 truncate pl-7">{{ blockSummary(b) }}</div>
+                <div class="mt-1.5 text-[11px] text-base-content/55 truncate pl-7">{{ blockSummary(b) }}</div>
               </div>
             </div>
           </div>
@@ -140,8 +140,8 @@
           <!-- Inspector -->
           <div v-if="selectedBlockData" class="card">
             <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-semibold text-slate-200">Properti: {{ componentById(selectedBlockData.type)?.label || selectedBlockData.type }}</h2>
-              <button class="text-[11px] text-slate-500 hover:text-slate-300" @click="selectedBlock = -1">Tutup</button>
+              <h2 class="text-sm font-semibold text-base-content">Properti: {{ componentById(selectedBlockData.type)?.label || selectedBlockData.type }}</h2>
+              <button class="text-[11px] text-base-content/55 hover:text-base-content" @click="selectedBlock = -1">Tutup</button>
             </div>
             <div class="grid sm:grid-cols-2 gap-3">
               <div v-for="(def, key) in (componentById(selectedBlockData.type)?.schema || {})" :key="key">
@@ -160,20 +160,20 @@
         <!-- Sidebar -->
         <div class="space-y-4">
           <div class="card">
-            <h2 class="text-sm font-semibold text-slate-200 mb-2">Tambah Blok</h2>
+            <h2 class="text-sm font-semibold text-base-content mb-2">Tambah Blok</h2>
             <div class="space-y-1.5">
               <button v-for="c in enabledComponents" :key="c._id"
-                      class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg border border-white/[0.06] bg-white/[0.02] hover:border-indigo-500/40 hover:bg-indigo-500/[0.06] text-left transition-colors"
+                      class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg border border-base-300/40 bg-base-300/20 hover:border-primary hover:bg-primary/[0.06] text-left transition-colors"
                       @click="addBlock(c)">
-                <component :is="iconFor(c.icon)" :size="14" class="text-indigo-300" />
-                <span class="text-sm text-slate-200">{{ c.label }}</span>
-                <span class="ml-auto text-[10px] text-slate-600">{{ c.category }}</span>
+                <component :is="iconFor(c.icon)" :size="14" class="text-primary" />
+                <span class="text-sm text-base-content">{{ c.label }}</span>
+                <span class="ml-auto text-[10px] text-base-content/50">{{ c.category }}</span>
               </button>
             </div>
           </div>
 
           <div class="card">
-            <h2 class="text-sm font-semibold text-slate-200 mb-2">SEO</h2>
+            <h2 class="text-sm font-semibold text-base-content mb-2">SEO</h2>
             <div class="space-y-2">
               <div>
                 <label class="section-label">Meta title</label>
@@ -187,7 +187,7 @@
           </div>
 
           <div class="card" v-if="form._id">
-            <h2 class="text-sm font-semibold text-slate-200 mb-2">Publish & Version</h2>
+            <h2 class="text-sm font-semibold text-base-content mb-2">Publish & Version</h2>
             <div class="space-y-2">
               <button v-if="form.status !== 'published'" class="btn w-full flex items-center justify-center gap-2" @click="setStatus(form, 'published')">
                 <Send :size="14" /> Publish
@@ -195,17 +195,17 @@
               <button v-else class="btn-ghost w-full" @click="setStatus(form, 'draft')">Unpublish</button>
               <button class="btn-ghost w-full flex items-center justify-center gap-2" @click="preview(form)"><Eye :size="14" /> Preview</button>
             </div>
-            <div class="mt-3 pt-3 border-t border-white/[0.06]">
+            <div class="mt-3 pt-3 border-t border-base-300/40">
               <div class="flex items-center justify-between cursor-pointer" @click="showVersions = !showVersions">
-                <span class="text-xs text-slate-400">Riwayat versi</span>
-                <ChevronDown :size="13" class="text-slate-500" :class="{ 'rotate-180': showVersions }" />
+                <span class="text-xs text-base-content/70">Riwayat versi</span>
+                <ChevronDown :size="13" class="text-base-content/55" :class="{ 'rotate-180': showVersions }" />
               </div>
               <div v-if="showVersions" class="mt-2 space-y-1 max-h-52 overflow-y-auto">
-                <div v-for="v in versions" :key="v._id" class="flex items-center justify-between text-[11px] px-2 py-1.5 rounded bg-white/[0.02]">
-                  <span class="text-slate-400">v{{ v.version }} · {{ formatDate(v.created_at) }}</span>
-                  <button class="text-indigo-300 hover:text-indigo-200" @click="restore(v)">Pulihkan</button>
+                <div v-for="v in versions" :key="v._id" class="flex items-center justify-between text-[11px] px-2 py-1.5 rounded bg-base-300/20">
+                  <span class="text-base-content/70">v{{ v.version }} · {{ formatDate(v.created_at) }}</span>
+                  <button class="text-primary hover:text-primary" @click="restore(v)">Pulihkan</button>
                 </div>
-                <div v-if="versions.length===0" class="text-[11px] text-slate-600">Belum ada riwayat.</div>
+                <div v-if="versions.length===0" class="text-[11px] text-base-content/50">Belum ada riwayat.</div>
               </div>
             </div>
           </div>

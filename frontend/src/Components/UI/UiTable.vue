@@ -1,7 +1,7 @@
 <template>
-  <div class="overflow-auto rounded-2xl border border-white/[0.07] bg-[#141820]">
+  <div class="overflow-auto rounded-2xl border border-base-300/40 bg-base-200">
     <table class="w-full text-[13px]">
-      <thead class="bg-white/[0.02] text-[11px] uppercase tracking-wider text-slate-400">
+      <thead class="bg-base-300/20 text-[11px] uppercase tracking-wider text-base-content/70">
         <tr>
           <th v-for="col in columns" :key="col.key"
               class="text-left px-4 py-2.5 font-[600] whitespace-nowrap">
@@ -13,21 +13,21 @@
       <tbody class="divide-y divide-white/[0.04]">
         <tr v-if="loading" v-for="i in 3" :key="'s'+i" class="animate-pulse">
           <td :colspan="columns.length + ($slots.actions?1:0)" class="px-4 py-4">
-            <div class="h-3 bg-slate-800 rounded w-3/4"></div>
+            <div class="h-3 bg-base-300/30 rounded w-3/4"></div>
           </td>
         </tr>
         <tr v-else-if="!items || items.length===0">
           <td :colspan="columns.length + ($slots.actions?1:0)" class="px-4 py-10">
             <slot name="empty">
-              <div class="text-center text-slate-500 text-sm">No data</div>
+              <div class="text-center text-base-content/55 text-sm">No data</div>
             </slot>
           </td>
         </tr>
         <tr v-else v-for="(row, idx) in items" :key="rowKey(row, idx)"
-            class="hover:bg-white/[0.02] transition-colors">
+            class="hover:bg-base-300/20 transition-colors">
           <td v-for="col in columns" :key="col.key"
               class="px-4 py-2.5 align-top"
-              :class="col.mono ? 'font-mono text-[12px] text-indigo-200' : 'text-slate-200'">
+              :class="col.mono ? 'font-mono text-[12px] text-indigo-200' : 'text-base-content'">
             <slot :name="`cell-${col.key}`" :row="row" :value="get(row,col.key)">
               {{ get(row, col.key) ?? '—' }}
             </slot>

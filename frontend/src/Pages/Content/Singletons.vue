@@ -1,36 +1,36 @@
 <template>
   <div class="space-y-5 animate-fade-in">
     <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/15 to-orange-600/10 border border-amber-500/20 grid place-items-center">
-        <Settings2 class="w-5 h-5 text-amber-300" />
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/15 to-orange-600/10 border border-warning grid place-items-center">
+        <Settings2 class="w-5 h-5 text-warning" />
       </div>
       <div>
-        <h1 class="text-2xl font-bold tracking-tight text-white">Singletons</h1>
-        <p class="text-slate-500 text-sm mt-0.5">Dokumen tunggal untuk pengaturan global — seperti Cockpit Singletons</p>
+        <h1 class="text-2xl font-bold tracking-tight text-base-content">Singletons</h1>
+        <p class="text-base-content/55 text-sm mt-0.5">Dokumen tunggal untuk pengaturan global — seperti Cockpit Singletons</p>
       </div>
     </div>
 
     <div class="grid lg:grid-cols-[280px_minmax(0,1fr)] gap-4 items-start">
       <div class="card">
-        <h2 class="text-sm font-semibold text-slate-200 mb-3">Daftar Singleton</h2>
+        <h2 class="text-sm font-semibold text-base-content mb-3">Daftar Singleton</h2>
         <div class="space-y-1.5">
           <button v-for="s in items" :key="s._id"
                   class="w-full flex items-center gap-2 px-3 py-2.5 rounded-lg border text-left transition-colors"
-                  :class="current?._id === s._id ? 'border-amber-500/40 bg-amber-500/[0.07]' : 'border-white/[0.06] bg-white/[0.02] hover:border-white/15'"
+                  :class="current?._id === s._id ? 'border-warning bg-warning/[0.07]' : 'border-base-300/40 bg-base-300/20 hover:border-base-300/60'"
                   @click="select(s)">
-            <component :is="iconFor(s.icon)" :size="14" class="text-amber-300" />
-            <span class="text-sm text-slate-200">{{ s.label || s.name }}</span>
-            <span class="ml-auto text-[10px] text-slate-600 font-mono">{{ s.handle }}</span>
+            <component :is="iconFor(s.icon)" :size="14" class="text-warning" />
+            <span class="text-sm text-base-content">{{ s.label || s.name }}</span>
+            <span class="ml-auto text-[10px] text-base-content/50 font-mono">{{ s.handle }}</span>
           </button>
         </div>
-        <div v-if="items.length === 0" class="text-center py-10 text-slate-500 text-xs">Belum ada singleton.</div>
+        <div v-if="items.length === 0" class="text-center py-10 text-base-content/55 text-xs">Belum ada singleton.</div>
       </div>
 
       <div v-if="current" class="card">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-sm font-semibold text-slate-200">{{ current.label || current.name }}</h2>
-            <p class="text-[11px] text-slate-500">{{ current.description || current.handle }}</p>
+            <h2 class="text-sm font-semibold text-base-content">{{ current.label || current.name }}</h2>
+            <p class="text-[11px] text-base-content/55">{{ current.description || current.handle }}</p>
           </div>
           <div class="flex gap-2">
             <button class="btn-ghost-sm" @click="copyJson">Salin JSON</button>
@@ -50,15 +50,15 @@
             <input v-else v-model="data[key]" class="input text-sm" :type="def.type === 'int' ? 'number' : 'text'" />
           </div>
         </div>
-        <div v-else class="text-slate-500 text-sm">Singleton ini belum punya schema. Data mentah:</div>
+        <div v-else class="text-base-content/55 text-sm">Singleton ini belum punya schema. Data mentah:</div>
 
         <div class="mt-4">
           <label class="section-label">Raw data (JSON)</label>
           <textarea v-model="rawJson" class="input text-sm font-mono" rows="8" @change="parseRaw"></textarea>
-          <p v-if="rawError" class="text-[11px] text-red-400 mt-1">{{ rawError }}</p>
+          <p v-if="rawError" class="text-[11px] text-error mt-1">{{ rawError }}</p>
         </div>
       </div>
-      <div v-else class="card text-center py-16 text-slate-500 text-sm">Pilih singleton di sebelah kiri.</div>
+      <div v-else class="card text-center py-16 text-base-content/55 text-sm">Pilih singleton di sebelah kiri.</div>
     </div>
   </div>
 </template>

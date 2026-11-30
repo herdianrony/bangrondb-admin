@@ -3,42 +3,42 @@
     <!-- ═══ Toolbar: Add Field Bar ═══ -->
     <div class="flex flex-wrap items-center gap-2">
       <!-- Inline add bar -->
-      <div class="flex items-center flex-1 min-w-0 bg-[#0f1117] border border-white/[0.07] rounded-xl overflow-hidden focus-within:border-indigo-500/50 focus-within:ring-2 focus-within:ring-indigo-500/10 transition-all duration-150">
+      <div class="flex items-center flex-1 min-w-0 bg-base-200 border border-base-300/40 rounded-xl overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-indigo-500/10 transition-all duration-150">
         <input
           v-model="newFieldName"
           @keyup.enter="addField"
           placeholder="field_name"
-          class="flex-1 min-w-0 bg-transparent px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none font-mono"
+          class="flex-1 min-w-0 bg-transparent px-3.5 py-2.5 text-sm text-base-content placeholder-base-content/40 outline-none font-mono"
         />
-        <div class="w-px h-6 bg-white/[0.07]"></div>
+        <div class="w-px h-6 bg-base-300/20"></div>
         <select
           v-model="newFieldType"
-          class="bg-transparent text-xs text-slate-300 outline-none pl-3 pr-8 py-2.5 appearance-none cursor-pointer"
+          class="bg-transparent text-xs text-base-content outline-none pl-3 pr-8 py-2.5 appearance-none cursor-pointer"
         >
-          <optgroup label="Text" class="text-slate-500">
+          <optgroup label="Text" class="text-base-content/55">
             <option v-for="t in typeGroups.text" :key="t" :value="t">{{ t }}</option>
           </optgroup>
-          <optgroup label="Numbers" class="text-slate-500">
+          <optgroup label="Numbers" class="text-base-content/55">
             <option v-for="t in typeGroups.numbers" :key="t" :value="t">{{ t }}</option>
           </optgroup>
-          <optgroup label="Boolean" class="text-slate-500">
+          <optgroup label="Boolean" class="text-base-content/55">
             <option v-for="t in typeGroups.boolean" :key="t" :value="t">{{ t }}</option>
           </optgroup>
-          <optgroup label="Structured" class="text-slate-500">
+          <optgroup label="Structured" class="text-base-content/55">
             <option v-for="t in typeGroups.structured" :key="t" :value="t">{{ t }}</option>
           </optgroup>
-          <optgroup label="Selection" class="text-slate-500">
+          <optgroup label="Selection" class="text-base-content/55">
             <option v-for="t in typeGroups.selection" :key="t" :value="t">{{ t }}</option>
           </optgroup>
-          <optgroup label="Date / Time" class="text-slate-500">
+          <optgroup label="Date / Time" class="text-base-content/55">
             <option v-for="t in typeGroups.datetime" :key="t" :value="t">{{ t }}</option>
           </optgroup>
-          <optgroup label="Reference" class="text-slate-500">
+          <optgroup label="Reference" class="text-base-content/55">
             <option v-for="t in typeGroups.reference" :key="t" :value="t">{{ t }}</option>
           </optgroup>
         </select>
-        <div class="w-px h-6 bg-white/[0.07]"></div>
-        <button class="flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-indigo-300 hover:text-white hover:bg-indigo-600/20 transition-all duration-150 whitespace-nowrap" @click="addField">
+        <div class="w-px h-6 bg-base-300/20"></div>
+        <button class="flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-primary hover:text-base-content hover:bg-primary transition-all duration-150 whitespace-nowrap" @click="addField">
           <Plus :size="15" /> Tambah Field
         </button>
       </div>
@@ -52,7 +52,7 @@
       <div
         v-for="(f, idx) in fieldList"
         :key="f.key"
-        class="bg-[#0f1117] border border-white/[0.07] rounded-xl overflow-hidden animate-fade-in"
+        class="bg-base-200 border border-base-300/40 rounded-xl overflow-hidden animate-fade-in"
         :class="[
           open[f.key] ? 'border-l-2' : 'border-l-2',
           typeGroupColor(f.def.type)
@@ -60,7 +60,7 @@
       >
         <!-- ── Collapsed / Header Row ── -->
         <div
-          class="flex items-center justify-between px-3.5 py-2.5 cursor-pointer hover:bg-white/[0.02] transition-colors duration-100"
+          class="flex items-center justify-between px-3.5 py-2.5 cursor-pointer hover:bg-base-300/20 transition-colors duration-100"
           @click="toggleOpen(f.key)"
         >
           <div class="flex items-center gap-2.5 min-w-0 flex-1">
@@ -69,44 +69,44 @@
               <component :is="typeIcon(f.def.type)" :size="15" />
             </span>
             <!-- Index number -->
-            <span class="text-slate-600 text-[11px] font-mono tabular-nums w-5 text-right flex-shrink-0">{{ idx + 1 }}</span>
+            <span class="text-base-content/50 text-[11px] font-mono tabular-nums w-5 text-right flex-shrink-0">{{ idx + 1 }}</span>
             <!-- Field name -->
-            <span class="font-mono text-sm text-slate-100 truncate">{{ f.key }}</span>
+            <span class="font-mono text-sm text-base-content truncate">{{ f.key }}</span>
             <!-- Type badge -->
             <span
               class="badge flex-shrink-0"
               :class="typeBadgeClass(f.def.type)"
             >{{ f.def.type || 'string' }}</span>
             <!-- Label -->
-            <span v-if="f.def.label && !open[f.key]" class="text-xs text-slate-400 truncate hidden sm:inline">— {{ f.def.label }}</span>
+            <span v-if="f.def.label && !open[f.key]" class="text-xs text-base-content/70 truncate hidden sm:inline">— {{ f.def.label }}</span>
             <!-- Flags inline -->
-            <span v-if="f.def.required" class="text-[10px] font-medium text-red-400 flex-shrink-0">required</span>
-            <span v-if="f.def.unique" class="text-[10px] font-medium text-amber-400 flex-shrink-0">unique</span>
-            <span v-if="f.def.type === 'relation'" class="text-[10px] font-medium text-indigo-400 flex-shrink-0">relation</span>
-            <span v-if="f.def.hidden" class="text-[10px] font-medium text-slate-500 flex-shrink-0">hidden</span>
+            <span v-if="f.def.required" class="text-[10px] font-medium text-error flex-shrink-0">required</span>
+            <span v-if="f.def.unique" class="text-[10px] font-medium text-warning flex-shrink-0">unique</span>
+            <span v-if="f.def.type === 'relation'" class="text-[10px] font-medium text-primary flex-shrink-0">relation</span>
+            <span v-if="f.def.hidden" class="text-[10px] font-medium text-base-content/55 flex-shrink-0">hidden</span>
           </div>
           <!-- Actions -->
-          <div class="flex items-center gap-0.5 text-slate-500 flex-shrink-0 ml-2">
-            <button @click.stop="toggleVisibility(f.key)" class="p-1 rounded-md hover:bg-white/[0.06] hover:text-slate-300 transition-colors duration-100" :title="f.def.hidden ? 'Tampilkan field' : 'Sembunyikan field'">
-              <EyeOff v-if="f.def.hidden" :size="14" class="text-slate-600" />
+          <div class="flex items-center gap-0.5 text-base-content/55 flex-shrink-0 ml-2">
+            <button @click.stop="toggleVisibility(f.key)" class="p-1 rounded-md hover:bg-base-300/20 hover:text-base-content transition-colors duration-100" :title="f.def.hidden ? 'Tampilkan field' : 'Sembunyikan field'">
+              <EyeOff v-if="f.def.hidden" :size="14" class="text-base-content/50" />
               <Eye v-else :size="14" />
             </button>
-            <button @click.stop="moveUp(idx)" class="p-1 rounded-md hover:bg-white/[0.06] hover:text-slate-300 transition-colors duration-100" :disabled="idx === 0" :class="{ 'opacity-30 pointer-events-none': idx === 0 }">
+            <button @click.stop="moveUp(idx)" class="p-1 rounded-md hover:bg-base-300/20 hover:text-base-content transition-colors duration-100" :disabled="idx === 0" :class="{ 'opacity-30 pointer-events-none': idx === 0 }">
               <ArrowUp :size="14" />
             </button>
-            <button @click.stop="moveDown(idx)" class="p-1 rounded-md hover:bg-white/[0.06] hover:text-slate-300 transition-colors duration-100" :disabled="idx === fieldList.length - 1" :class="{ 'opacity-30 pointer-events-none': idx === fieldList.length - 1 }">
+            <button @click.stop="moveDown(idx)" class="p-1 rounded-md hover:bg-base-300/20 hover:text-base-content transition-colors duration-100" :disabled="idx === fieldList.length - 1" :class="{ 'opacity-30 pointer-events-none': idx === fieldList.length - 1 }">
               <ArrowDown :size="14" />
             </button>
-            <button @click.stop="duplicateField(f)" class="p-1 rounded-md hover:bg-white/[0.06] hover:text-slate-300 transition-colors duration-100" title="Duplikat">
+            <button @click.stop="duplicateField(f)" class="p-1 rounded-md hover:bg-base-300/20 hover:text-base-content transition-colors duration-100" title="Duplikat">
               <Copy :size="14" />
             </button>
-            <button @click.stop="copyFieldJson(f)" class="p-1 rounded-md hover:bg-white/[0.06] hover:text-slate-300 transition-colors duration-100" title="Salin JSON field">
+            <button @click.stop="copyFieldJson(f)" class="p-1 rounded-md hover:bg-base-300/20 hover:text-base-content transition-colors duration-100" title="Salin JSON field">
               <ClipboardCopy :size="14" />
             </button>
-            <button @click.stop="removeField(f.key)" class="p-1 rounded-md hover:bg-red-500/10 hover:text-red-400 transition-colors duration-100" title="Hapus field">
+            <button @click.stop="removeField(f.key)" class="p-1 rounded-md hover:bg-error hover:text-error transition-colors duration-100" title="Hapus field">
               <Trash2 :size="14" />
             </button>
-            <span class="text-slate-600 ml-0.5">
+            <span class="text-base-content/50 ml-0.5">
               <ChevronDown v-if="open[f.key]" :size="14" />
               <ChevronRight v-else :size="14" />
             </span>
@@ -114,7 +114,7 @@
         </div>
 
         <!-- ── Expanded Body ── -->
-        <div v-show="open[f.key]" class="px-4 pb-4 border-t border-white/[0.04] pt-3">
+        <div v-show="open[f.key]" class="px-4 pb-4 border-t border-base-300/40 pt-3">
           <div class="grid md:grid-cols-3 gap-4 text-sm">
             <!-- Left: Core -->
             <div class="space-y-3 md:col-span-1">
@@ -126,25 +126,25 @@
                 <div>
                   <label class="section-label">Tipe</label>
                   <select v-model="modelValue[f.key].type" class="input text-sm appearance-none cursor-pointer">
-                    <optgroup label="Text" class="text-slate-500">
+                    <optgroup label="Text" class="text-base-content/55">
                       <option v-for="t in typeGroups.text" :key="t" :value="t">{{ t }}</option>
                     </optgroup>
-                    <optgroup label="Numbers" class="text-slate-500">
+                    <optgroup label="Numbers" class="text-base-content/55">
                       <option v-for="t in typeGroups.numbers" :key="t" :value="t">{{ t }}</option>
                     </optgroup>
-                    <optgroup label="Boolean" class="text-slate-500">
+                    <optgroup label="Boolean" class="text-base-content/55">
                       <option v-for="t in typeGroups.boolean" :key="t" :value="t">{{ t }}</option>
                     </optgroup>
-                    <optgroup label="Structured" class="text-slate-500">
+                    <optgroup label="Structured" class="text-base-content/55">
                       <option v-for="t in typeGroups.structured" :key="t" :value="t">{{ t }}</option>
                     </optgroup>
-                    <optgroup label="Selection" class="text-slate-500">
+                    <optgroup label="Selection" class="text-base-content/55">
                       <option v-for="t in typeGroups.selection" :key="t" :value="t">{{ t }}</option>
                     </optgroup>
-                    <optgroup label="Date / Time" class="text-slate-500">
+                    <optgroup label="Date / Time" class="text-base-content/55">
                       <option v-for="t in typeGroups.datetime" :key="t" :value="t">{{ t }}</option>
                     </optgroup>
-                    <optgroup label="Reference" class="text-slate-500">
+                    <optgroup label="Reference" class="text-base-content/55">
                       <option v-for="t in typeGroups.reference" :key="t" :value="t">{{ t }}</option>
                     </optgroup>
                   </select>
@@ -154,7 +154,7 @@
                   <input v-model="modelValue[f.key].label" class="input text-sm" :placeholder="toLabel(f.key)" />
                 </div>
               </div>
-              <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-300 pt-1">
+              <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-base-content pt-1">
                 <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="modelValue[f.key].required" class="rounded" /> required</label>
                 <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="modelValue[f.key].unique" class="rounded" /> unique</label>
                 <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="modelValue[f.key].readonly" class="rounded" /> readonly</label>
@@ -176,7 +176,7 @@
 
             <!-- Middle: UI & Table -->
             <div class="space-y-3">
-              <div class="text-xs text-slate-500 font-semibold uppercase tracking-wider">UI / Tabel</div>
+              <div class="text-xs text-base-content/55 font-semibold uppercase tracking-wider">UI / Tabel</div>
               <div class="grid grid-cols-2 gap-2">
                 <input v-model="modelValue[f.key].placeholder" @input="ensureUi(f.key)" placeholder="placeholder" class="input text-sm" />
                 <input v-model="modelValue[f.key].icon" @input="ensureUi(f.key)" placeholder="icon name" class="input text-sm" />
@@ -185,7 +185,7 @@
                 <label class="section-label">rows</label>
                 <input type="number" v-model.number="modelValue[f.key].rows" min="1" max="20" class="input text-sm w-24" />
               </div>
-              <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-300">
+              <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-base-content">
                 <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="modelValue[f.key].filterable" class="rounded" /> filterable</label>
                 <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="modelValue[f.key].sortable" class="rounded" /> sortable</label>
                 <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" v-model="modelValue[f.key].index" class="rounded" /> index</label>
@@ -205,9 +205,9 @@
                   <input type="checkbox" :checked="!!modelValue[f.key].ui?.badge" @change="toggleBadge(f.key, $event.target.checked)" class="rounded" /> badge UI
                 </label>
                 <div v-if="modelValue[f.key].ui?.badge" class="space-y-1.5">
-                  <div class="text-[11px] text-slate-500">Warna badge per opsi:</div>
+                  <div class="text-[11px] text-base-content/55">Warna badge per opsi:</div>
                   <div v-for="opt in enumOpts(f.def)" :key="opt" class="flex items-center gap-2">
-                    <span class="w-20 text-xs truncate text-slate-300">{{ opt }}</span>
+                    <span class="w-20 text-xs truncate text-base-content">{{ opt }}</span>
                     <select :value="getBadgeColor(f.key, opt)" @change="setBadgeColor(f.key, opt, $event.target.value)" class="input-sm w-28">
                       <option v-for="c in badgeColors" :key="c" :value="c">{{ c }}</option>
                     </select>
@@ -219,7 +219,7 @@
 
             <!-- Right: Relation / Advanced -->
             <div class="space-y-3">
-              <div class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Relasi / Lanjutan</div>
+              <div class="text-xs text-base-content/55 font-semibold uppercase tracking-wider">Relasi / Lanjutan</div>
 
               <div v-if="f.def.type === 'relation'" class="space-y-2">
                 <div class="grid grid-cols-2 gap-2">
@@ -240,14 +240,14 @@
                     <input v-model="modelValue[f.key].relation.display" placeholder="name" class="input text-sm" />
                   </div>
                 </div>
-                <p class="text-[11px] text-slate-600">Contoh: db=auth, collection=users, field=_id, display=name</p>
+                <p class="text-[11px] text-base-content/50">Contoh: db=auth, collection=users, field=_id, display=name</p>
               </div>
-              <div v-else class="text-xs text-slate-600">
-                Ubah tipe ke <span class="text-indigo-400 font-mono">relation</span> untuk mengaktifkan konfigurasi join.
+              <div v-else class="text-xs text-base-content/50">
+                Ubah tipe ke <span class="text-primary font-mono">relation</span> untuk mengaktifkan konfigurasi join.
               </div>
 
               <details class="text-xs group">
-                <summary class="cursor-pointer text-slate-500 hover:text-slate-300 transition-colors select-none">Raw field JSON</summary>
+                <summary class="cursor-pointer text-base-content/55 hover:text-base-content transition-colors select-none">Raw field JSON</summary>
                 <pre class="code-block mt-2 max-h-40 text-[11px]">{{ JSON.stringify(modelValue[f.key], null, 2) }}</pre>
               </details>
             </div>
@@ -257,19 +257,19 @@
 
       <!-- ═══ Empty State ═══ -->
       <div v-if="!fieldList.length" class="empty-state py-20">
-        <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-5">
-          <Layers :size="28" class="text-indigo-400" />
+        <div class="w-16 h-16 rounded-2xl bg-primary border border-primary flex items-center justify-center mx-auto mb-5">
+          <Layers :size="28" class="text-primary" />
         </div>
-        <h3 class="text-base font-semibold text-slate-300 mb-1">Belum ada field</h3>
-        <p class="text-sm text-slate-600 max-w-md mx-auto mb-6">
+        <h3 class="text-base font-semibold text-base-content mb-1">Belum ada field</h3>
+        <p class="text-sm text-base-content/50 max-w-md mx-auto mb-6">
           Mulai bangun schema dengan menambahkan field. Pilih tipe dari berbagai kategori berikut:
         </p>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-lg mx-auto mb-6 text-xs">
           <div v-for="(group, label) in typeGroupList" :key="label"
-            class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#161922] border border-white/[0.05]">
+            class="flex items-center gap-2 px-3 py-2 rounded-lg bg-base-200 border border-base-300/40">
             <span :class="group.color"><component :is="group.icon" :size="14" /></span>
-            <span class="text-slate-400">{{ label }}</span>
-            <span class="text-slate-600 ml-auto">{{ group.count }}</span>
+            <span class="text-base-content/70">{{ label }}</span>
+            <span class="text-base-content/50 ml-auto">{{ group.count }}</span>
           </div>
         </div>
         <button class="btn" @click="$refs.nameInput && $refs.nameInput.focus()">
@@ -279,13 +279,13 @@
     </div>
 
     <!-- ═══ Footer Summary ═══ -->
-    <div v-if="fieldList.length" class="flex flex-wrap justify-between items-center gap-3 text-xs text-slate-500 pt-2 border-t border-white/[0.04]">
+    <div v-if="fieldList.length" class="flex flex-wrap justify-between items-center gap-3 text-xs text-base-content/55 pt-2 border-t border-base-300/40">
       <div class="flex items-center gap-3 flex-wrap">
-        <span class="text-slate-400 font-medium">{{ fieldList.length }} field</span>
-        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-red-400/60"></span>{{ requiredCount }} required</span>
+        <span class="text-base-content/70 font-medium">{{ fieldList.length }} field</span>
+        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-error/10"></span>{{ requiredCount }} required</span>
         <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-400/60"></span>{{ uniqueCount }} unique</span>
         <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400/60"></span>{{ relationCount }} relasi</span>
-        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400/60"></span>{{ indexedCount }} terindeks</span>
+        <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success/60"></span>{{ indexedCount }} terindeks</span>
       </div>
       <div class="flex gap-2">
         <button class="btn-ghost-sm" @click="sortAlpha">Urutkan A-Z</button>
@@ -358,23 +358,23 @@ const groupBorderColor = {
 }
 
 const groupTextColor = {
-  text: 'text-blue-400',
-  numbers: 'text-emerald-400',
-  boolean: 'text-amber-400',
-  structured: 'text-violet-400',
-  selection: 'text-cyan-400',
+  text: 'text-info',
+  numbers: 'text-success',
+  boolean: 'text-warning',
+  structured: 'text-secondary',
+  selection: 'text-accent',
   datetime: 'text-rose-400',
-  reference: 'text-indigo-400',
+  reference: 'text-primary',
 }
 
 const groupBadgeClass = {
-  text: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
-  numbers: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
-  boolean: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
-  structured: 'bg-violet-500/10 border-violet-500/20 text-violet-400',
-  selection: 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400',
+  text: 'bg-blue-500/10 border-blue-500/20 text-info',
+  numbers: 'bg-success border-success text-success',
+  boolean: 'bg-warning border-warning text-warning',
+  structured: 'bg-secondary border-secondary text-secondary',
+  selection: 'bg-accent border-cyan-500/20 text-accent',
   datetime: 'bg-rose-500/10 border-rose-500/20 text-rose-400',
-  reference: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400',
+  reference: 'bg-primary border-primary text-primary',
 }
 
 function typeGroupColor(type) {
@@ -384,7 +384,7 @@ function typeGroupColor(type) {
 
 function typeGroupTextColor(type) {
   const g = typeToGroup[type] || 'text'
-  return groupTextColor[g] || 'text-slate-400'
+  return groupTextColor[g] || 'text-base-content/70'
 }
 
 function typeBadgeClass(type) {
@@ -398,13 +398,13 @@ function typeIcon(type) {
 
 // ── Empty state type group list ──
 const typeGroupList = {
-  'Text': { icon: Type, color: 'text-blue-400', count: typeGroups.text.length },
-  'Numbers': { icon: Hash, color: 'text-emerald-400', count: typeGroups.numbers.length },
-  'Boolean': { icon: ToggleLeft, color: 'text-amber-400', count: typeGroups.boolean.length },
-  'Structured': { icon: Braces, color: 'text-violet-400', count: typeGroups.structured.length },
-  'Selection': { icon: List, color: 'text-cyan-400', count: typeGroups.selection.length },
+  'Text': { icon: Type, color: 'text-info', count: typeGroups.text.length },
+  'Numbers': { icon: Hash, color: 'text-success', count: typeGroups.numbers.length },
+  'Boolean': { icon: ToggleLeft, color: 'text-warning', count: typeGroups.boolean.length },
+  'Structured': { icon: Braces, color: 'text-secondary', count: typeGroups.structured.length },
+  'Selection': { icon: List, color: 'text-accent', count: typeGroups.selection.length },
   'Date/Time': { icon: Calendar, color: 'text-rose-400', count: typeGroups.datetime.length },
-  'Reference': { icon: Link, color: 'text-indigo-400', count: typeGroups.reference.length },
+  'Reference': { icon: Link, color: 'text-primary', count: typeGroups.reference.length },
 }
 
 // ── State ──
@@ -559,13 +559,13 @@ function setBadgeColor(key, opt, color) {
 
 function previewBadge(color) {
   const map = {
-    gray: 'bg-slate-700 text-slate-200 px-2 py-0.5 rounded-full text-[10px]',
+    gray: 'bg-slate-700 text-base-content px-2 py-0.5 rounded-full text-[10px]',
     blue: 'bg-blue-900 text-blue-200 px-2 py-0.5 rounded-full text-[10px]',
     green: 'bg-emerald-900 text-emerald-200 px-2 py-0.5 rounded-full text-[10px]',
     amber: 'bg-amber-900 text-amber-200 px-2 py-0.5 rounded-full text-[10px]',
-    red: 'bg-red-900 text-red-200 px-2 py-0.5 rounded-full text-[10px]',
-    violet: 'bg-violet-900 text-violet-200 px-2 py-0.5 rounded-full text-[10px]',
-    slate: 'bg-slate-800 text-slate-200 px-2 py-0.5 rounded-full text-[10px]',
+    red: 'bg-error/10 text-red-200 px-2 py-0.5 rounded-full text-[10px]',
+    violet: 'bg-violet-900 text-secondary px-2 py-0.5 rounded-full text-[10px]',
+    slate: 'bg-base-300/30 text-base-content px-2 py-0.5 rounded-full text-[10px]',
   }
   return map[color] || map.slate
 }

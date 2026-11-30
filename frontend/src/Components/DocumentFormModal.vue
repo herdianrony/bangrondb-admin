@@ -7,23 +7,23 @@
         @keydown.escape="close"
       >
         <!-- Backdrop -->
-        <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="close"></div>
+        <div class="fixed inset-0 bg-base-100/80 backdrop-blur-sm" @click="close"></div>
 
         <!-- Panel -->
         <div class="relative w-full max-w-2xl my-8 mx-4 animate-scale-in">
           <div class="card !p-0 overflow-hidden">
             <!-- ═══ Header ═══ -->
-            <div class="px-6 py-5 border-b border-white/[0.07] flex items-center justify-between bg-[#161922]">
+            <div class="px-6 py-5 border-b border-base-300/40 flex items-center justify-between bg-base-200">
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl grid place-items-center"
-                     :class="isEdit ? 'bg-amber-500/10 border border-amber-500/20' : 'bg-emerald-500/10 border border-emerald-500/20'">
+                     :class="isEdit ? 'bg-warning border border-warning' : 'bg-success border border-success'">
                   <component :is="isEdit ? Pencil : Plus" class="w-4 h-4"
-                    :class="isEdit ? 'text-amber-400' : 'text-emerald-400'" />
+                    :class="isEdit ? 'text-warning' : 'text-success'" />
                 </div>
                 <div>
-                  <h3 class="font-bold text-white text-base">{{ isEdit ? 'Edit Document' : 'New Document' }}</h3>
-                  <p class="text-[11px] text-slate-500 mt-0.5">
-                    <span class="font-mono text-slate-400">{{ db }}.{{ collection }}</span>
+                  <h3 class="font-bold text-base-content text-base">{{ isEdit ? 'Edit Document' : 'New Document' }}</h3>
+                  <p class="text-[11px] text-base-content/55 mt-0.5">
+                    <span class="font-mono text-base-content/70">{{ db }}.{{ collection }}</span>
                     <span v-if="Object.keys(schema).length" class="ml-2">
                       {{ Object.keys(schema).length }} fields
                     </span>
@@ -33,17 +33,17 @@
               </div>
               <div class="flex items-center gap-2">
                 <!-- View toggle -->
-                <div class="flex items-center bg-[#0f1117] border border-white/[0.07] rounded-lg p-0.5">
+                <div class="flex items-center bg-base-200 border border-base-300/40 rounded-lg p-0.5">
                   <button
                     class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all"
-                    :class="!useRaw ? 'bg-indigo-500/15 text-indigo-300' : 'text-slate-500 hover:text-slate-300'"
+                    :class="!useRaw ? 'bg-primary text-primary' : 'text-base-content/55 hover:text-base-content'"
                     @click="useRaw = false"
                   >
                     <LayoutGrid class="w-3.5 h-3.5" /> Form
                   </button>
                   <button
                     class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all"
-                    :class="useRaw ? 'bg-indigo-500/15 text-indigo-300' : 'text-slate-500 hover:text-slate-300'"
+                    :class="useRaw ? 'bg-primary text-primary' : 'text-base-content/55 hover:text-base-content'"
                     @click="useRaw = true"
                   >
                     <FileJson class="w-3.5 h-3.5" /> JSON
@@ -71,7 +71,7 @@
               <div v-else>
                 <div class="flex items-center justify-between mb-2">
                   <label class="section-label mb-0">JSON Document</label>
-                  <button class="text-[11px] text-slate-500 hover:text-slate-300 flex items-center gap-1 transition-colors" @click="formatJson">
+                  <button class="text-[11px] text-base-content/55 hover:text-base-content flex items-center gap-1 transition-colors" @click="formatJson">
                     <AlignLeft class="w-3 h-3" /> Format
                   </button>
                 </div>
@@ -82,7 +82,7 @@
                   placeholder='{"key": "value"}'
                   spellcheck="false"
                 ></textarea>
-                <p class="text-[11px] text-slate-600 mt-1.5">
+                <p class="text-[11px] text-base-content/50 mt-1.5">
                   <AlertTriangle class="w-3 h-3 inline mr-1 -mt-0.5" />
                   Pastikan JSON valid sebelum menyimpan
                 </p>
@@ -90,15 +90,15 @@
 
               <!-- Error -->
               <Transition name="fade">
-                <div v-if="error" class="flex items-start gap-2.5 bg-red-950/30 border border-red-900/50 rounded-xl p-3.5">
-                  <AlertCircle class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
-                  <p class="text-red-300 text-sm leading-relaxed">{{ error }}</p>
+                <div v-if="error" class="flex items-start gap-2.5 bg-error/10 border border-red-900/50 rounded-xl p-3.5">
+                  <AlertCircle class="w-4 h-4 text-error flex-shrink-0 mt-0.5" />
+                  <p class="text-error text-sm leading-relaxed">{{ error }}</p>
                 </div>
               </Transition>
             </div>
 
             <!-- ═══ Footer ═══ -->
-            <div class="px-6 py-4 border-t border-white/[0.07] flex items-center justify-between bg-[#161922]/50">
+            <div class="px-6 py-4 border-t border-base-300/40 flex items-center justify-between bg-base-200/50">
               <div class="flex items-center gap-3">
                 <button class="btn-ghost-sm" @click="validateServer()">
                   <ShieldCheck class="w-3.5 h-3.5" />
@@ -106,7 +106,7 @@
                 </button>
                 <Transition name="fade">
                   <span v-if="validationMsg" class="text-xs font-medium"
-                    :class="validationOk ? 'text-emerald-400' : 'text-amber-400'">
+                    :class="validationOk ? 'text-success' : 'text-warning'">
                     {{ validationMsg }}
                   </span>
                 </Transition>

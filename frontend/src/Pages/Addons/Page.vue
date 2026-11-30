@@ -2,15 +2,15 @@
   <div class="space-y-5 animate-fade-in">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-500/15 to-pink-600/10 border border-fuchsia-500/20 grid place-items-center">
-          <component :is="iconFor(addon?.icon)" :size="20" class="text-fuchsia-300" />
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary to-secondary border border-secondary grid place-items-center">
+          <component :is="iconFor(addon?.icon)" :size="20" class="text-secondary" />
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-2xl font-bold tracking-tight text-white">{{ page.label || page.handle }}</h1>
+            <h1 class="text-2xl font-bold tracking-tight text-base-content">{{ page.label || page.handle }}</h1>
             <span class="badge badge-outline text-[10px]">addon · {{ addon.slug }}</span>
           </div>
-          <p class="text-slate-500 text-sm mt-0.5">{{ page.description || addon.label }}</p>
+          <p class="text-base-content/55 text-sm mt-0.5">{{ page.description || addon.label }}</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-2">
@@ -21,39 +21,39 @@
       </div>
     </div>
 
-    <div v-if="error" class="card border-red-500/30 text-sm text-red-300">{{ error }}</div>
+    <div v-if="error" class="card border-error text-sm text-error">{{ error }}</div>
 
     <div v-if="stats.length" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div v-for="s in stats" :key="s.label" class="card">
-        <div class="text-[11px] text-slate-500 uppercase tracking-wider">{{ s.label }}</div>
-        <div class="text-2xl font-bold text-white mt-1">{{ s.value }}</div>
+        <div class="text-[11px] text-base-content/55 uppercase tracking-wider">{{ s.label }}</div>
+        <div class="text-2xl font-bold text-base-content mt-1">{{ s.value }}</div>
       </div>
     </div>
 
-    <div v-if="notice" class="card text-sm text-slate-300">{{ notice }}</div>
+    <div v-if="notice" class="card text-sm text-base-content">{{ notice }}</div>
 
     <div v-if="page.collection" class="card">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-sm font-semibold text-slate-200">Data <span class="text-slate-500 font-normal">({{ total }})</span></h2>
+        <h2 class="text-sm font-semibold text-base-content">Data <span class="text-base-content/55 font-normal">({{ total }})</span></h2>
         <input v-model="search" placeholder="Cari…" class="input text-sm w-52" />
       </div>
-      <div v-if="filtered.length===0" class="text-center py-12 text-slate-500 text-sm">Belum ada data.</div>
+      <div v-if="filtered.length===0" class="text-center py-12 text-base-content/55 text-sm">Belum ada data.</div>
       <div v-else class="overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
-            <tr class="text-left text-[11px] uppercase tracking-wider text-slate-500 border-b border-white/[0.07]">
+            <tr class="text-left text-[11px] uppercase tracking-wider text-base-content/55 border-b border-base-300/40">
               <th v-for="f in columns" :key="f.name" class="px-3 py-2 font-medium">{{ f.label || f.name }}</th>
               <th class="px-3 py-2"></th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(d, i) in filtered" :key="d._id || i" class="border-b border-white/[0.04] hover:bg-white/[0.02]">
-              <td v-for="f in columns" :key="f.name" class="px-3 py-2.5 text-slate-300 max-w-xs truncate">
+            <tr v-for="(d, i) in filtered" :key="d._id || i" class="border-b border-base-300/40 hover:bg-base-300/20">
+              <td v-for="f in columns" :key="f.name" class="px-3 py-2.5 text-base-content max-w-xs truncate">
                 {{ display(d[f.name], f.type) }}
               </td>
               <td class="px-3 py-2.5 text-right">
                 <button v-if="page.rowActions" v-for="a in page.rowActions" :key="a.action"
-                        class="text-[11px] text-indigo-300 hover:text-indigo-200 ml-2"
+                        class="text-[11px] text-primary hover:text-primary ml-2"
                         @click="runAction(a, d)">{{ a.label }}</button>
               </td>
             </tr>

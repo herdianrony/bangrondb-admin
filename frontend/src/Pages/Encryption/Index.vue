@@ -2,10 +2,10 @@
   <div class="space-y-5">
     <div class="card">
       <div class="flex items-center gap-2">
-        <KeyRound :size="22" class="text-amber-400" />
+        <KeyRound :size="22" class="text-warning" />
         <h2 class="font-bold text-lg">Encryption</h2>
       </div>
-      <p class="text-slate-400 text-sm mt-1">Configure AES-256-GCM encryption with searchable blind index.</p>
+      <p class="text-base-content/70 text-sm mt-1">Configure AES-256-GCM encryption with searchable blind index.</p>
     </div>
     <div class="grid lg:grid-cols-2 gap-4">
       <div class="card space-y-3">
@@ -35,7 +35,7 @@
           <Shield :size="16" />
           Apply & Save
         </button>
-        <p class="text-xs text-slate-400">Kunci enkripsi TIDAK disimpan di database. Simpan di .env atau secret manager.</p>
+        <p class="text-xs text-base-content/70">Kunci enkripsi TIDAK disimpan di database. Simpan di .env atau secret manager.</p>
         <div v-if="msg" class="badge-success flex items-center gap-2">
           <CheckCircle :size="14" />
           {{ msg }}
@@ -43,7 +43,7 @@
       </div>
       <div class="card">
         <h3 class="font-semibold mb-2">Technical Notes</h3>
-        <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+        <ul class="text-sm text-base-content space-y-2 list-disc pl-5">
           <li>AES-256-GCM, PBKDF2 SHA-256 key derivation</li>
           <li>Random IV per encryption, Base64 payload</li>
           <li>Searchable = blind index in additional column</li>

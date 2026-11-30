@@ -17,12 +17,12 @@ const badgeClass = computed(()=>{
     md: 'text-[10px] px-2 py-0.5'
   }
   const colors = {
-    slate: 'bg-slate-800 text-slate-300 border-slate-700',
-    indigo: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20',
-    emerald: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
-    amber: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
-    red: 'bg-red-500/10 text-red-300 border-red-500/20',
-    violet: 'bg-violet-500/10 text-violet-300 border-violet-500/20',
+    slate: 'bg-base-300/30 text-base-content border-base-300/50',
+    indigo: 'bg-primary text-primary border-primary',
+    emerald: 'bg-success text-success border-success',
+    amber: 'bg-warning text-warning border-warning',
+    red: 'bg-error text-error border-error',
+    violet: 'bg-secondary text-secondary border-secondary',
   }
   return [base, sizes[props.size], colors[props.color] || colors.slate].join(' ')
 })

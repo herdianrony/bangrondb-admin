@@ -26,7 +26,7 @@
             </th>
             <!-- # -->
             <th class="dt-col-num">
-              <div class="dt-th-inner text-slate-600">#</div>
+              <div class="dt-th-inner text-base-content/50">#</div>
             </th>
             <!-- Data columns -->
             <th
@@ -40,9 +40,9 @@
               <div class="dt-th-inner" :title="col.label">
                 <span class="dt-th-label truncate">{{ col.label }}</span>
                 <span v-if="col.sortable" class="dt-sort-icon">
-                  <ChevronUp v-if="sortField === col.field && sortDir === 1" class="w-3.5 h-3.5 text-indigo-400" />
-                  <ChevronDown v-else-if="sortField === col.field && sortDir === -1" class="w-3.5 h-3.5 text-indigo-400" />
-                  <ChevronsUpDown v-else class="w-3 h-3 text-slate-600" />
+                  <ChevronUp v-if="sortField === col.field && sortDir === 1" class="w-3.5 h-3.5 text-primary" />
+                  <ChevronDown v-else-if="sortField === col.field && sortDir === -1" class="w-3.5 h-3.5 text-primary" />
+                  <ChevronsUpDown v-else class="w-3 h-3 text-base-content/50" />
                 </span>
                 <span class="dt-th-type">{{ shortType(col.type) }}</span>
               </div>
@@ -57,7 +57,7 @@
           <tr v-if="showFilterRow" class="dt-filter-row">
             <td v-if="selectable" class="dt-col-check">
               <div class="flex items-center justify-center">
-                <Filter class="w-3 h-3 text-slate-600" />
+                <Filter class="w-3 h-3 text-base-content/50" />
               </div>
             </td>
             <td v-if="expandable"></td>
@@ -74,11 +74,11 @@
                 :placeholder="col.label"
                 class="dt-filter-input"
               />
-              <span v-else class="text-slate-700 text-[10px]">--</span>
+              <span v-else class="text-base-content/45 text-[10px]">--</span>
             </td>
             <td class="text-right px-2 py-1.5">
-              <button class="text-[11px] text-indigo-400 hover:text-indigo-300 font-medium" @click="$emit('apply-filters', localFilters)">Apply</button>
-              <button class="text-[11px] text-slate-500 hover:text-slate-400 ml-2" @click="clearFilters">Clear</button>
+              <button class="text-[11px] text-primary hover:text-primary font-medium" @click="$emit('apply-filters', localFilters)">Apply</button>
+              <button class="text-[11px] text-base-content/55 hover:text-base-content/70 ml-2" @click="clearFilters">Clear</button>
             </td>
           </tr>
         </thead>
@@ -135,7 +135,7 @@
                 </button>
               </td>
               <!-- Row number -->
-              <td class="dt-col-num text-slate-600 text-xs tabular-nums">
+              <td class="dt-col-num text-base-content/50 text-xs tabular-nums">
                 {{ offset + rowIdx + 1 }}
               </td>
               <!-- Data cells -->
@@ -229,11 +229,11 @@
                   </template>
                   <!-- Array count -->
                   <template v-else-if="Array.isArray(row[col.field])">
-                    <span class="text-slate-400 text-xs font-mono">[{{ row[col.field].length }}]</span>
+                    <span class="text-base-content/70 text-xs font-mono">[{{ row[col.field].length }}]</span>
                   </template>
                   <!-- Object indicator -->
                   <template v-else-if="isObjectValue(row[col.field])">
-                    <span class="text-slate-500 text-xs font-mono">{...}</span>
+                    <span class="text-base-content/55 text-xs font-mono">{...}</span>
                   </template>
                   <!-- Date/DateTime -->
                   <template v-else-if="col.type === 'date' || col.type === 'datetime' || col.type === 'time'">
@@ -287,8 +287,8 @@
                 <div class="dt-expand-content animate-fade-in">
                   <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
-                      <FileJson class="w-4 h-4 text-slate-500" />
-                      <span class="text-xs font-medium text-slate-400">Document {{ row._id }}</span>
+                      <FileJson class="w-4 h-4 text-base-content/55" />
+                      <span class="text-xs font-medium text-base-content/70">Document {{ row._id }}</span>
                     </div>
                     <button class="btn-ghost-sm text-[11px]" @click="copyJson(row)">
                       <ClipboardCopy class="w-3 h-3 mr-1" /> Copy JSON
@@ -303,9 +303,9 @@
             <tr v-if="!data.length && !loading">
               <td :colspan="totalCols" class="dt-empty">
                 <div class="dt-empty-inner">
-                  <component :is="emptyIcon" class="w-10 h-10 text-slate-600 mb-3" />
-                  <div class="text-slate-400 font-medium mb-1">{{ emptyTitle }}</div>
-                  <div class="text-slate-600 text-xs">{{ emptySubtitle }}</div>
+                  <component :is="emptyIcon" class="w-10 h-10 text-base-content/50 mb-3" />
+                  <div class="text-base-content/70 font-medium mb-1">{{ emptyTitle }}</div>
+                  <div class="text-base-content/50 text-xs">{{ emptySubtitle }}</div>
                 </div>
               </td>
             </tr>
@@ -319,12 +319,12 @@
       <div class="flex items-center gap-3">
         <!-- Selection info -->
         <div v-if="selectable && selectedIds.size" class="flex items-center gap-2">
-          <span class="text-xs text-indigo-300 font-medium">{{ selectedIds.size }} selected</span>
+          <span class="text-xs text-primary font-medium">{{ selectedIds.size }} selected</span>
           <slot name="bulk-actions" :ids="[...selectedIds]" :clear="clearSelection" />
         </div>
-        <div v-else class="text-xs text-slate-500">
+        <div v-else class="text-xs text-base-content/55">
           <template v-if="total > 0">
-            <span class="text-slate-400 font-medium">{{ total }}</span> records
+            <span class="text-base-content/70 font-medium">{{ total }}</span> records
           </template>
         </div>
       </div>
@@ -374,7 +374,7 @@
         </div>
 
         <!-- Jump to page -->
-        <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-500">
+        <div class="hidden sm:flex items-center gap-1.5 text-xs text-base-content/55">
           <span>Go to</span>
           <input
             type="number"
@@ -603,13 +603,13 @@ function getRelationDisplay(col, id) {
 function badgeClass(col, value) {
   const color = col.colorMap?.[value] || 'slate'
   const map = {
-    gray: 'bg-slate-700/80 text-slate-200',
+    gray: 'bg-slate-700/80 text-base-content',
     blue: 'bg-blue-900/80 text-blue-200',
     green: 'bg-emerald-900/80 text-emerald-200',
     amber: 'bg-amber-900/80 text-amber-200',
-    red: 'bg-red-900/80 text-red-200',
-    violet: 'bg-violet-900/80 text-violet-200',
-    slate: 'bg-slate-800/80 text-slate-200',
+    red: 'bg-error/10 text-red-200',
+    violet: 'bg-violet-900/80 text-secondary',
+    slate: 'bg-base-300/30/80 text-base-content',
   }
   return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ' + (map[color] || map.slate)
 }

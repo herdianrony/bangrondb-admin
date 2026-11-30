@@ -77,20 +77,20 @@ try {
 {$cssTag}
 <style>
 /* Minimal loading skeleton — scoped to .is-loading on #app, removed by Vue on mount */
-:root{color-scheme:dark;--bg:#0f1117;--panel:#161922;--accent:#6366f1}
+:root{color-scheme:dark;--bg:oklch(var(--color-base-100));--panel:oklch(var(--color-base-200));--accent:oklch(var(--color-primary))}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:#e2e8f0}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:oklch(var(--color-base-content))}
 #app.is-loading{display:flex;height:100vh;overflow:hidden}
-.sidebar-skeleton{width:260px;background:var(--panel);border-right:1px solid rgba(255,255,255,.07);flex-shrink:0;padding:20px;display:flex;flex-direction:column;gap:12px}
+.sidebar-skeleton{width:260px;background:var(--panel);border-right:1px solid color-mix(in oklch, oklch(var(--color-base-content)) 8%, transparent);flex-shrink:0;padding:20px;display:flex;flex-direction:column;gap:12px}
 .sidebar-skeleton .brand-s{width:140px;height:20px;background:rgba(255,255,255,.06);border-radius:8px}
 .sidebar-skeleton .mode-s{width:100%;height:36px;background:rgba(255,255,255,.03);border-radius:12px;border:1px solid rgba(255,255,255,.07)}
 .sidebar-skeleton .nav-s{flex:1;display:flex;flex-direction:column;gap:4px}
 .sidebar-skeleton .nav-item-s{height:36px;background:rgba(255,255,255,.03);border-radius:10px}
-.sidebar-skeleton .nav-item-s.active{background:rgba(99,102,241,.1)}
+.sidebar-skeleton .nav-item-s.active{background:color-mix(in oklch, oklch(var(--color-primary)) 12%, transparent)}
 .sidebar-skeleton .footer-s{width:80px;height:14px;background:rgba(255,255,255,.04);border-radius:6px}
 .main-skeleton{flex:1;padding:32px;display:flex;flex-direction:column;gap:16px;overflow:auto}
 .main-skeleton .header-s{display:flex;align-items:center;gap:12px}
-.main-skeleton .header-icon{width:36px;height:36px;border-radius:12px;background:rgba(99,102,241,.15)}
+.main-skeleton .header-icon{width:36px;height:36px;border-radius:12px;background:color-mix(in oklch, oklch(var(--color-primary)) 18%, transparent)}
 .main-skeleton .header-title{width:180px;height:28px;background:rgba(255,255,255,.06);border-radius:8px}
 .main-skeleton .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .main-skeleton .kpi-s{height:88px;background:rgba(22,25,34,.8);border:1px solid rgba(255,255,255,.07);border-radius:16px}

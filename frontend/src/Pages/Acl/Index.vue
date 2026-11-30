@@ -5,10 +5,10 @@
       <div class="flex flex-wrap items-center gap-3 justify-between">
         <div>
           <div class="flex items-center gap-2">
-            <Shield :size="20" class="text-indigo-400" />
+            <Shield :size="20" class="text-primary" />
             <h2 class="font-bold text-lg">Access Control</h2>
           </div>
-          <p class="text-xs text-slate-400">RBAC with field-level rules, row-level filters, JWT, and audit logging</p>
+          <p class="text-xs text-base-content/70">RBAC with field-level rules, row-level filters, JWT, and audit logging</p>
         </div>
         <div class="flex items-center gap-2 text-xs">
           <span v-if="authUser" class="badge badge-info">
@@ -31,7 +31,7 @@
         </button>
         <button class="btn-ghost btn-sm" @click="doRegister">Register</button>
       </div>
-      <div v-else class="text-xs text-slate-400 mt-2 break-all flex items-center gap-2">
+      <div v-else class="text-xs text-base-content/70 mt-2 break-all flex items-center gap-2">
         <span>Token: {{ authToken.slice(0,60) }}…</span>
         <button class="btn-ghost-sm" @click="copyToken" title="Copy token"><Copy :size="14" /></button>
         <button class="btn-ghost-sm" @click="testMe" title="Test /auth/me">
@@ -55,13 +55,13 @@
         </button>
         <label class="flex items-center gap-2 text-sm ml-auto">
           <input type="checkbox" v-model="acl.enabled"/>
-          <span :class="acl.enabled ? 'text-emerald-300' : 'text-slate-400'">
+          <span :class="acl.enabled ? 'text-success' : 'text-base-content/70'">
             <Lock v-if="acl.enabled" :size="14" class="inline mr-1" />
             <Unlock v-else :size="14" class="inline mr-1" />
             {{ acl.enabled ? 'ACL ON' : 'ACL OFF' }}
           </span>
         </label>
-        <select v-model="acl.default_role" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs">
+        <select v-model="acl.default_role" class="bg-base-300/40 border border-base-300/50 rounded-lg px-2 py-1.5 text-xs">
           <option v-for="r in Object.keys(acl.roles)" :key="r" :value="r">default: {{ r }}</option>
         </select>
       </div>
@@ -84,7 +84,7 @@
             <tr v-for="(perms, role) in acl.roles" :key="role">
               <td class="pr-2">
                 <input :value="role" @change="renameRole(role, $event.target.value)"
-                       class="bg-transparent outline-none w-28 font-mono text-indigo-300"/>
+                       class="bg-transparent outline-none w-28 font-mono text-primary"/>
               </td>
               <td v-for="p in allPerms" :key="p" class="text-center">
                 <input type="checkbox"
@@ -93,7 +93,7 @@
                   @change="togglePerm(role,p,$event.target.checked)"/>
               </td>
               <td class="text-right">
-                <button class="btn-ghost-sm text-red-400" @click="removeRole(role)" title="Remove role"><X :size="14" /></button>
+                <button class="btn-ghost-sm text-error" @click="removeRole(role)" title="Remove role"><X :size="14" /></button>
               </td>
             </tr>
           </tbody>
@@ -104,7 +104,7 @@
           <button class="btn-ghost btn-sm" @click="addRole">
             <Plus :size="14" class="inline mr-1" /> Role
           </button>
-          <span class="text-[11px] text-slate-400 ml-auto">* = all · read=find · create=insert · update · delete</span>
+          <span class="text-[11px] text-base-content/70 ml-auto">* = all · read=find · create=insert · update · delete</span>
         </div>
       </div>
 
@@ -124,7 +124,7 @@
           </button>
         </div>
         <pre class="code-block">{{ testResult }}</pre>
-        <div class="text-[10px] text-slate-400">
+        <div class="text-[10px] text-base-content/70">
           Headers used by server:<br/>
           <code>X-Role: admin,editor</code><br/>
           <code>X-API-Key: sk_...</code><br/>
@@ -140,11 +140,11 @@
           <h3 class="font-semibold">Field-level ACL</h3>
           <span class="badge badge-warning">allowlist & denylist</span>
         </div>
-        <div v-for="role in Object.keys(acl.roles)" :key="role" class="mb-4 border border-slate-800 rounded-xl p-3">
+        <div v-for="role in Object.keys(acl.roles)" :key="role" class="mb-4 border border-base-300/50 rounded-xl p-3">
           <div class="flex justify-between items-center mb-2">
-            <b class="text-indigo-300">{{ role }}</b>
+            <b class="text-primary">{{ role }}</b>
             <select :value="getFieldMode(role)" @change="setFieldMode(role, $event.target.value)"
-              class="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-[11px]">
+              class="bg-base-300/40 border border-base-300/50 rounded px-2 py-1 text-[11px]">
               <option value="deny">Deny list (default allow)</option>
               <option value="allow">Allow list (default deny)</option>
             </select>
@@ -152,11 +152,11 @@
           <div v-for="(mode, field) in getFieldRules(role)" :key="field" class="flex gap-2 mb-1 items-center">
             <input :value="field" disabled class="input input-sm flex-1 opacity-80"/>
             <select :value="mode" @change="setFieldRule(role, field, $event.target.value)"
-              class="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-[11px] w-24">
+              class="bg-base-300/40 border border-base-300/50 rounded px-2 py-1 text-[11px] w-24">
               <option value="allow">allow</option>
               <option value="deny">deny</option>
             </select>
-            <button class="btn-ghost-sm text-red-400" @click="removeFieldRule(role, field)" title="Remove"><X :size="14" /></button>
+            <button class="btn-ghost-sm text-error" @click="removeFieldRule(role, field)" title="Remove"><X :size="14" /></button>
           </div>
           <div class="flex gap-2 mt-2">
             <input v-model="fieldRuleInput[role]" @keyup.enter="addFieldRule(role,'deny')"
@@ -165,7 +165,7 @@
             <button class="btn-ghost btn-sm text-[11px]" @click="addFieldRule(role,'allow')">allow</button>
           </div>
         </div>
-        <p class="text-[10px] text-slate-500">Allowlist mode: only explicitly allowed fields are returned. Deny always overrides allow.</p>
+        <p class="text-[10px] text-base-content/55">Allowlist mode: only explicitly allowed fields are returned. Deny always overrides allow.</p>
       </div>
 
       <div class="card">
@@ -176,7 +176,7 @@
             @change="setRowFilter(role, $event.target.value)"
             rows="2" class="input font-mono text-[11px]"></textarea>
         </div>
-        <div class="text-[10px] text-slate-400">
+        <div class="text-[10px] text-base-content/70">
           Example:<br/>
           editor → <code>{"status":{"$ne":"draft"}}</code><br/>
           user → <code>{"owner_id":"$user.sub"}</code> (supports variables)
@@ -188,7 +188,7 @@
     <div class="grid lg:grid-cols-2 gap-4">
       <div class="card">
         <div class="flex items-center gap-2 mb-2">
-          <Key :size="16" class="text-indigo-400" />
+          <Key :size="16" class="text-primary" />
           <h3 class="font-semibold">API Keys</h3>
         </div>
         <div class="table-container">
@@ -201,7 +201,7 @@
                 <td class="font-mono">{{ k.key }}</td>
                 <td>{{ (k.roles||[]).join(', ') }}</td>
                 <td class="text-right">
-                  <button @click="acl.api_keys.splice(i,1)" class="btn-ghost-sm text-red-400" title="Delete">
+                  <button @click="acl.api_keys.splice(i,1)" class="btn-ghost-sm text-error" title="Delete">
                     <X :size="14" />
                   </button>
                 </td>
@@ -224,7 +224,7 @@
       <div class="card">
         <div class="flex justify-between items-center mb-2">
           <div class="flex items-center gap-2">
-            <FileText :size="16" class="text-indigo-400" />
+            <FileText :size="16" class="text-primary" />
             <h3 class="font-semibold">Audit Log</h3>
           </div>
           <button class="btn-ghost-sm" @click="loadAudit" title="Refresh">
@@ -241,7 +241,7 @@
             <tbody>
               <tr v-for="a in audit" :key="a._id">
                 <td>{{ new Date(a.created_at).toLocaleTimeString() }}</td>
-                <td>{{ a.username || a.user_id || 'anon' }}<br><span class="text-slate-500">{{ (a.roles||[]).join(',') }}</span></td>
+                <td>{{ a.username || a.user_id || 'anon' }}<br><span class="text-base-content/55">{{ (a.roles||[]).join(',') }}</span></td>
                 <td class="font-mono">{{ a.action }}</td>
                 <td>{{ a.db }}<span v-if="a.collection">.{{a.collection}}</span></td>
                 <td>
@@ -258,7 +258,7 @@
     </div>
 
     <details class="card">
-      <summary class="cursor-pointer text-sm text-slate-300">View Full ACL JSON</summary>
+      <summary class="cursor-pointer text-sm text-base-content">View Full ACL JSON</summary>
       <pre class="code-block mt-2">{{ JSON.stringify(acl, null, 2) }}</pre>
     </details>
   </div>

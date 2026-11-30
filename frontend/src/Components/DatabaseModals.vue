@@ -4,7 +4,7 @@
     <AppModal v-model="actions.state.showCreate">
       <template #default>
         <div class="flex items-center justify-between mb-5">
-          <h3 class="font-bold text-lg text-white">New Database</h3>
+          <h3 class="font-bold text-lg text-base-content">New Database</h3>
           <button class="btn-ghost-sm" @click="actions.state.showCreate = false">
             <X class="w-4 h-4" />
           </button>
@@ -18,11 +18,11 @@
             @keyup.enter="actions.submitCreate()"
             ref="createInput"
           />
-          <p v-if="actions.state.createError" class="text-red-400 text-xs mt-1.5">
+          <p v-if="actions.state.createError" class="text-error text-xs mt-1.5">
             {{ actions.state.createError }}
           </p>
         </div>
-        <div class="flex justify-end gap-2 pt-2 border-t border-white/[0.06]">
+        <div class="flex justify-end gap-2 pt-2 border-t border-base-300/40">
           <button class="btn-ghost" @click="actions.state.showCreate = false">Cancel</button>
           <button class="btn" :disabled="actions.state.busy" @click="actions.submitCreate()">
             <Loader2 v-if="actions.state.busy" class="w-4 h-4 animate-spin" />
@@ -36,7 +36,7 @@
     <AppModal v-model="actions.state.showRename">
       <template #default>
         <div class="flex items-center justify-between mb-5">
-          <h3 class="font-bold text-lg text-white">Rename Database</h3>
+          <h3 class="font-bold text-lg text-base-content">Rename Database</h3>
           <button class="btn-ghost-sm" @click="actions.state.showRename = false">
             <X class="w-4 h-4" />
           </button>
@@ -49,12 +49,12 @@
             @keyup.enter="actions.submitRename()"
             ref="renameInput"
           />
-          <p class="text-slate-500 text-xs mt-1.5">From <span class="font-mono text-slate-400">{{ actions.state.renameOld }}</span></p>
-          <p v-if="actions.state.renameError" class="text-red-400 text-xs mt-1.5">
+          <p class="text-base-content/55 text-xs mt-1.5">From <span class="font-mono text-base-content/70">{{ actions.state.renameOld }}</span></p>
+          <p v-if="actions.state.renameError" class="text-error text-xs mt-1.5">
             {{ actions.state.renameError }}
           </p>
         </div>
-        <div class="flex justify-end gap-2 pt-2 border-t border-white/[0.06]">
+        <div class="flex justify-end gap-2 pt-2 border-t border-base-300/40">
           <button class="btn-ghost" @click="actions.state.showRename = false">Cancel</button>
           <button class="btn" :disabled="actions.state.busy" @click="actions.submitRename()">
             <Loader2 v-if="actions.state.busy" class="w-4 h-4 animate-spin" />
@@ -68,19 +68,19 @@
     <AppModal v-model="actions.state.showDrop">
       <template #default>
         <div class="flex items-start gap-3 mb-4">
-          <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 grid place-items-center flex-shrink-0">
-            <AlertTriangle class="w-5 h-5 text-red-400" />
+          <div class="w-10 h-10 rounded-xl bg-error border border-error grid place-items-center flex-shrink-0">
+            <AlertTriangle class="w-5 h-5 text-error" />
           </div>
           <div>
-            <h3 class="font-bold text-white text-sm">Delete Database</h3>
-            <p class="text-xs text-slate-400 mt-1">
-              Permanently delete <span class="font-mono text-slate-300">{{ actions.state.dropTarget }}</span> and all its collections?
+            <h3 class="font-bold text-base-content text-sm">Delete Database</h3>
+            <p class="text-xs text-base-content/70 mt-1">
+              Permanently delete <span class="font-mono text-base-content">{{ actions.state.dropTarget }}</span> and all its collections?
             </p>
           </div>
         </div>
         <div class="flex justify-end gap-2">
           <button class="btn-ghost-sm" @click="actions.state.showDrop = false">Cancel</button>
-          <button class="btn-sm !bg-red-600 hover:!bg-red-500" :disabled="actions.state.busy" @click="actions.submitDrop()">
+          <button class="btn-sm !bg-error hover:!bg-error" :disabled="actions.state.busy" @click="actions.submitDrop()">
             <Loader2 v-if="actions.state.busy" class="w-3.5 h-3.5 animate-spin" />
             <Trash2 v-else class="w-3.5 h-3.5" />Delete
           </button>

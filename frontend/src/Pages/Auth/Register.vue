@@ -2,11 +2,11 @@
   <div class="animate-fade-in">
     <!-- Brand -->
     <div class="text-center mb-8">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 grid place-items-center shadow-xl shadow-indigo-500/25 mb-4">
-        <Box class="w-7 h-7 text-white" />
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-primary to-secondary grid place-items-center shadow-xl shadow-primary/20 mb-4">
+        <Box class="w-7 h-7 text-base-content" />
       </div>
-      <h1 class="text-[22px] font-extrabold text-white tracking-tight">Create Account</h1>
-      <p class="text-slate-500 text-[13px] mt-1">Register a new Bangron Studio account</p>
+      <h1 class="text-[22px] font-extrabold text-base-content tracking-tight">Create Account</h1>
+      <p class="text-base-content/55 text-[13px] mt-1">Register a new Bangron Studio account</p>
     </div>
 
     <div class="setup-card">
@@ -15,23 +15,23 @@
           <div>
             <label class="setup-label">Username</label>
             <div class="relative">
-              <User class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <User class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
               <input v-model="form.username" class="input !pl-10" placeholder="admin" />
             </div>
           </div>
           <div>
             <label class="setup-label">Email Address</label>
             <div class="relative">
-              <Mail class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <Mail class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
               <input v-model="form.email" type="email" class="input !pl-10" placeholder="admin@example.com" />
             </div>
           </div>
           <div>
             <label class="setup-label">Password</label>
             <div class="relative">
-              <Lock class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <Lock class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
               <input v-model="form.password" :type="showPass ? 'text' : 'password'" class="input !pl-10 !pr-10" placeholder="Min. 8 characters" />
-              <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors" @click="showPass = !showPass">
+              <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/55 hover:text-base-content transition-colors" @click="showPass = !showPass">
                 <Eye v-if="!showPass" class="w-4 h-4" />
                 <EyeOff v-else class="w-4 h-4" />
               </button>
@@ -39,12 +39,12 @@
           </div>
         </div>
 
-        <div v-if="error" class="mt-4 p-3 rounded-xl bg-red-500/[0.06] border border-red-500/15 text-red-300 text-[12px] flex items-start gap-2">
+        <div v-if="error" class="mt-4 p-3 rounded-xl bg-error/[0.06] border border-error text-error text-[12px] flex items-start gap-2">
           <AlertCircle class="w-4 h-4 mt-0.5 flex-shrink-0" />
           <span>{{ error }}</span>
         </div>
 
-        <div v-if="success" class="mt-4 p-3 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/15 text-emerald-300 text-[12px] flex items-start gap-2">
+        <div v-if="success" class="mt-4 p-3 rounded-xl bg-success/[0.06] border border-success text-success text-[12px] flex items-start gap-2">
           <CheckCircle class="w-4 h-4 mt-0.5 flex-shrink-0" />
           <span>Account created! Redirecting to login...</span>
         </div>
@@ -62,12 +62,12 @@
       </form>
 
       <div class="text-center mt-5">
-        <span class="text-slate-500 text-[13px]">Already have an account? </span>
-        <a href="/auth/login" class="text-indigo-400 hover:text-indigo-300 text-[13px] font-medium transition-colors">Sign In</a>
+        <span class="text-base-content/55 text-[13px]">Already have an account? </span>
+        <a href="/auth/login" class="text-primary hover:text-primary text-[13px] font-medium transition-colors">Sign In</a>
       </div>
     </div>
 
-    <div class="text-center mt-6 text-[11px] text-slate-700">Bangron Studio v2.0.0</div>
+    <div class="text-center mt-6 text-[11px] text-base-content/45">Bangron Studio v2.0.0</div>
   </div>
 </template>
 

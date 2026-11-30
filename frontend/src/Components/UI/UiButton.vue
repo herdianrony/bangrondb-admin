@@ -35,11 +35,11 @@ const classes = computed(() => {
     lg: 'px-4 py-2.5 text-[14px] rounded-2xl'
   }
   const variants = {
-    primary: 'bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow shadow-indigo-900/20 hover:opacity-95',
-    secondary: 'bg-slate-800 text-slate-100 border border-slate-700 hover:bg-slate-750',
-    ghost: 'border border-white/[0.1] text-slate-300 hover:bg-white/[0.04]',
-    danger: 'bg-red-600/90 text-white hover:bg-red-600 border border-red-500/30',
-    subtle: 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04]',
+    primary: 'bg-gradient-to-r from-primary to-secondary text-base-content shadow shadow-primary/20 hover:opacity-95',
+    secondary: 'bg-base-300/30 text-base-content border border-base-300/50 hover:bg-base-300/30',
+    ghost: 'border border-base-300/40 text-base-content hover:bg-base-300/20',
+    danger: 'bg-error text-base-content hover:bg-error border border-error',
+    subtle: 'text-base-content/70 hover:text-base-content hover:bg-base-300/20',
   }
   return [
     base,

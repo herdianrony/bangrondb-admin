@@ -2,12 +2,12 @@
   <div class="space-y-5 animate-fade-in">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/15 to-teal-600/10 border border-emerald-500/20 grid place-items-center">
-          <ImageIcon class="w-5 h-5 text-emerald-300" />
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-success to-success border border-success grid place-items-center">
+          <ImageIcon class="w-5 h-5 text-success" />
         </div>
         <div>
-          <h1 class="text-2xl font-bold tracking-tight text-white">Media Library</h1>
-          <p class="text-slate-500 text-sm mt-0.5">Upload aset, kelola alt text, dan dapatkan URL thumbnail</p>
+          <h1 class="text-2xl font-bold tracking-tight text-base-content">Media Library</h1>
+          <p class="text-base-content/55 text-sm mt-0.5">Upload aset, kelola alt text, dan dapatkan URL thumbnail</p>
         </div>
       </div>
       <label class="btn flex items-center gap-2 cursor-pointer">
@@ -16,7 +16,7 @@
       </label>
     </div>
 
-    <div v-if="uploading" class="card text-sm text-indigo-300">Mengunggah {{ uploadCount }} file…</div>
+    <div v-if="uploading" class="card text-sm text-primary">Mengunggah {{ uploadCount }} file…</div>
 
     <div class="card">
       <div class="flex flex-wrap items-center gap-3 mb-4">
@@ -25,26 +25,26 @@
           <option value="">Semua folder</option>
           <option v-for="f in folders" :key="f" :value="f">{{ f }}</option>
         </select>
-        <span class="ml-auto text-xs text-slate-500">{{ filtered.length }} aset</span>
+        <span class="ml-auto text-xs text-base-content/55">{{ filtered.length }} aset</span>
       </div>
 
-      <div v-if="filtered.length === 0" class="text-center py-14 text-slate-500 text-sm">
-        Belum ada aset. Klik <span class="text-emerald-300">Upload</span> untuk menambahkan.
+      <div v-if="filtered.length === 0" class="text-center py-14 text-base-content/55 text-sm">
+        Belum ada aset. Klik <span class="text-success">Upload</span> untuk menambahkan.
       </div>
       <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         <div v-for="m in filtered" :key="m._id"
-             class="group rounded-xl border border-white/[0.07] bg-white/[0.02] overflow-hidden hover:border-emerald-500/40 transition-colors">
-          <div class="aspect-square bg-[#0b0d13] grid place-items-center overflow-hidden">
+             class="group rounded-xl border border-base-300/40 bg-base-300/20 overflow-hidden hover:border-success transition-colors">
+          <div class="aspect-square bg-base-200 grid place-items-center overflow-hidden">
             <img v-if="isImage(m)" :src="assetUrl(m._id, 240, 240)" :alt="m.alt || m.name" class="w-full h-full object-cover" />
-            <FileText v-else class="w-9 h-9 text-slate-600" />
+            <FileText v-else class="w-9 h-9 text-base-content/50" />
           </div>
           <div class="p-2.5">
-            <div class="text-[12px] text-slate-200 truncate" :title="m.name">{{ m.name }}</div>
-            <div class="text-[10px] text-slate-500 mt-0.5">{{ formatSize(m.size) }} · {{ m.folder }}</div>
+            <div class="text-[12px] text-base-content truncate" :title="m.name">{{ m.name }}</div>
+            <div class="text-[10px] text-base-content/55 mt-0.5">{{ formatSize(m.size) }} · {{ m.folder }}</div>
             <input v-model="m.alt" class="input text-[11px] mt-2 !py-1" placeholder="Alt text" @change="saveAlt(m)" />
             <div class="flex items-center gap-1 mt-2">
-              <button class="text-[10px] text-indigo-300 hover:text-indigo-200 truncate flex-1 text-left" @click="copyUrl(m)">Salin URL</button>
-              <button class="text-[10px] text-red-400 hover:text-red-300" @click="remove(m)">Hapus</button>
+              <button class="text-[10px] text-primary hover:text-primary truncate flex-1 text-left" @click="copyUrl(m)">Salin URL</button>
+              <button class="text-[10px] text-error hover:text-error" @click="remove(m)">Hapus</button>
             </div>
           </div>
         </div>

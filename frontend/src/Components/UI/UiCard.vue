@@ -1,8 +1,8 @@
 <template>
   <div :class="[
-    'bg-[#181c25]/90 backdrop-blur border border-white/[0.07] rounded-2xl shadow-sm',
+    'bg-base-200/90 backdrop-blur border border-base-300/40 rounded-2xl shadow-sm',
     padding ? 'p-5' : '',
-    hover ? 'hover:border-white/[0.12] hover:shadow-lg hover:shadow-black/20 transition-all duration-200' : '',
+    hover ? 'hover:border-base-300/40 hover:shadow-lg hover:shadow-black/20 transition-all duration-200' : '',
     className
   ]">
     <slot />

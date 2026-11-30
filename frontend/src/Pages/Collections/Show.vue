@@ -10,11 +10,11 @@
           <h1 class="page-title truncate">{{ col }}</h1>
           <p class="page-desc flex items-center gap-2">
             <Database class="w-3 h-3" />
-            <a :href="`/databases/${db}`" class="font-mono text-slate-400 hover:text-indigo-400 transition-colors">{{ db }}</a>
-            <span class="text-slate-600">/</span>
-            <span class="font-mono text-slate-400">{{ col }}</span>
-            <span v-if="Object.keys(schema).length" class="text-slate-700">|</span>
-            <span v-if="Object.keys(schema).length" class="text-slate-500">{{ Object.keys(schema).length }} fields</span>
+            <a :href="`/databases/${db}`" class="font-mono text-base-content/70 hover:text-primary transition-colors">{{ db }}</a>
+            <span class="text-base-content/50">/</span>
+            <span class="font-mono text-base-content/70">{{ col }}</span>
+            <span v-if="Object.keys(schema).length" class="text-base-content/45">|</span>
+            <span v-if="Object.keys(schema).length" class="text-base-content/55">{{ Object.keys(schema).length }} fields</span>
           </p>
         </div>
       </div>
@@ -28,24 +28,24 @@
     <div class="card !p-3">
       <div class="flex flex-wrap items-center gap-3">
         <div class="relative flex-1 min-w-[200px] max-w-sm">
-          <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
           <input v-model="searchText" @keyup.enter="applySearch" :placeholder="`Search in ${col}...`" class="input !pl-10 !py-2 !rounded-lg text-sm" />
-          <button v-if="searchText" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md hover:bg-white/[0.06] text-slate-500 hover:text-slate-300" @click="clearSearch">
+          <button v-if="searchText" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md hover:bg-base-300/20 text-base-content/55 hover:text-base-content" @click="clearSearch">
             <X class="w-3.5 h-3.5" />
           </button>
         </div>
         <div class="flex-1"></div>
-        <div class="hidden md:flex items-center gap-3 text-xs border-l border-white/[0.07] pl-3">
-          <label class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-slate-300">
+        <div class="hidden md:flex items-center gap-3 text-xs border-l border-base-300/40 pl-3">
+          <label class="flex items-center gap-1.5 cursor-pointer text-base-content/70 hover:text-base-content">
             <input type="checkbox" v-model="withTrashed" @change="loadDocs" class="rounded" />
             withTrashed
           </label>
-          <label class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-slate-300">
+          <label class="flex items-center gap-1.5 cursor-pointer text-base-content/70 hover:text-base-content">
             <input type="checkbox" v-model="onlyTrashed" @change="loadDocs" class="rounded" />
             onlyTrashed
           </label>
         </div>
-        <button class="btn-ghost-sm" @click="showFilters = !showFilters" :class="{ '!bg-indigo-500/10 !border-indigo-500/30 !text-indigo-300': showFilters }">
+        <button class="btn-ghost-sm" @click="showFilters = !showFilters" :class="{ '!bg-primary !border-primary !text-primary': showFilters }">
           <Filter class="w-3.5 h-3.5" />
           <span class="hidden sm:inline">Filters</span>
         </button>
@@ -56,14 +56,14 @@
           </button>
           <Transition name="dropdown">
             <div v-if="colMenuOpen" class="col-dropdown">
-              <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold px-3 py-2">
+              <div class="text-[10px] uppercase tracking-wider text-base-content/55 font-semibold px-3 py-2">
                 Toggle Columns ({{ visibleColCount }}/{{ allColumns.length }})
               </div>
               <div class="max-h-60 overflow-y-auto">
                 <label v-for="c in allColumns" :key="c.field" class="col-dropdown-item">
                   <input type="checkbox" v-model="c.visible" class="rounded" />
                   <span class="truncate">{{ c.label }}</span>
-                  <span class="text-[10px] text-slate-600 font-mono ml-auto flex-shrink-0">{{ shortType(c.type) }}</span>
+                  <span class="text-[10px] text-base-content/50 font-mono ml-auto flex-shrink-0">{{ shortType(c.type) }}</span>
                 </label>
               </div>
             </div>
@@ -80,7 +80,7 @@
       <span class="badge badge-info"><Hash class="w-3 h-3 mr-1" />{{ total }} records</span>
       <span v-if="searchText" class="badge badge-warning">
         <Search class="w-3 h-3 mr-1" />Filtered: "{{ searchText }}"
-        <button @click="clearSearch" class="ml-1 hover:text-white"><X class="w-3 h-3 inline" /></button>
+        <button @click="clearSearch" class="ml-1 hover:text-base-content"><X class="w-3 h-3 inline" /></button>
       </span>
     </div>
 
@@ -114,7 +114,7 @@
         @select-all="onSelectAll"
       >
         <template #bulk-actions="{ ids, clear }">
-          <button class="btn-sm !bg-red-600/90 hover:!bg-red-500 !text-white flex items-center gap-1.5" @click="bulkDelete(ids, clear)">
+          <button class="btn-sm !bg-error/90 hover:!bg-error !text-base-content flex items-center gap-1.5" @click="bulkDelete(ids, clear)">
             <Trash2 class="w-3.5 h-3.5" />Delete ({{ ids.length }})
           </button>
         </template>
@@ -127,20 +127,20 @@
     <!-- Delete Confirmation Modal -->
     <Teleport to="body">
       <div v-if="deleteTarget" class="fixed inset-0 z-50 flex items-center justify-center p-4" @keydown.escape="deleteTarget = null">
-        <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="deleteTarget = null"></div>
+        <div class="fixed inset-0 bg-base-100/80 backdrop-blur-sm" @click="deleteTarget = null"></div>
         <div class="relative card w-full max-w-sm animate-scale-in">
           <div class="flex items-start gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 grid place-items-center flex-shrink-0">
-              <AlertTriangle class="w-5 h-5 text-red-400" />
+            <div class="w-10 h-10 rounded-xl bg-error border border-error grid place-items-center flex-shrink-0">
+              <AlertTriangle class="w-5 h-5 text-error" />
             </div>
             <div>
-              <h3 class="font-bold text-white text-sm">Delete Document</h3>
-              <p class="text-xs text-slate-400 mt-1">Permanently delete <span class="font-mono text-slate-300">{{ deleteTarget._id }}</span>?</p>
+              <h3 class="font-bold text-base-content text-sm">Delete Document</h3>
+              <p class="text-xs text-base-content/70 mt-1">Permanently delete <span class="font-mono text-base-content">{{ deleteTarget._id }}</span>?</p>
             </div>
           </div>
           <div class="flex justify-end gap-2">
             <button class="btn-ghost-sm" @click="deleteTarget = null">Cancel</button>
-            <button class="btn-sm !bg-red-600 hover:!bg-red-500" @click="doDelete" :disabled="deleting">
+            <button class="btn-sm !bg-error hover:!bg-error" @click="doDelete" :disabled="deleting">
               <Loader2 v-if="deleting" class="w-3.5 h-3.5 animate-spin" />
               <Trash2 v-else class="w-3.5 h-3.5" />Delete
             </button>

@@ -1,8 +1,8 @@
 <template>
   <div class="space-y-4">
     <div class="card">
-      <h2 class="font-bold text-lg flex items-center gap-2"><Link :size="20" class="text-cyan-400" /> Relations</h2>
-      <p class="text-sm text-slate-400">Populate relations across collections and databases.</p>
+      <h2 class="font-bold text-lg flex items-center gap-2"><Link :size="20" class="text-accent" /> Relations</h2>
+      <p class="text-sm text-base-content/70">Populate relations across collections and databases.</p>
     </div>
     <div class="grid lg:grid-cols-2 gap-4">
       <div class="card space-y-3">

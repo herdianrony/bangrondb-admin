@@ -17,6 +17,22 @@ Palette: base `#0f1117`/`#161922`/`#242836`, primary ungu `#6366f1`, secondary `
 
 Tema `light` juga tersedia. Ganti lewat `document.documentElement.dataset.theme = 'light'`.
 
+## Layout
+
+`AppLayout.vue` memakai pola DaisyUI `drawer`:
+
+```
+.drawer.lg:drawer-open
+  input.drawer-toggle (v-model drawerOpen)
+  .drawer-content → .navbar + main + footer
+  .drawer-side → label.drawer-overlay + aside (menu w-full grow)
+```
+
+- Desktop (≥1024px): drawer selalu terbuka (256px), tombol `PanelLeft` di navbar untuk collapse ke 64px.
+- Mobile/tablet: drawer tertutup, tombol `Menu` di navbar membukanya.
+- Sidebar memakai `menu`, `menu-title`, `is-drawer-close:tooltip`, dan `is-drawer-close:hidden` untuk menyembunyikan label saat collapse.
+- State drawer disinkronkan dengan lebar viewport lewat `syncDrawer()` di `onMounted`.
+
 ## Class
 
 DaisyUI langsung: `btn`, `btn-sm`, `btn-ghost`, `input`, `input-sm`, `badge`, `badge-success`, `badge-warning`, `badge-info`, `badge-ghost`, `rounded-box`, `rounded-field`.

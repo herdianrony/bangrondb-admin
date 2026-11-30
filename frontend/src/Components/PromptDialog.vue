@@ -2,7 +2,7 @@
   <AppModal :model-value="visible" @update:model-value="$emit('update:visible', $event)" @close="$emit('cancel')">
     <template #default>
       <div class="flex items-center justify-between mb-5">
-        <h3 class="font-bold text-lg text-white">{{ title }}</h3>
+        <h3 class="font-bold text-lg text-base-content">{{ title }}</h3>
         <button class="btn-ghost-sm" @click="$emit('cancel')">
           <X class="w-4 h-4" />
         </button>
@@ -18,7 +18,7 @@
           ref="inputRef"
         />
       </div>
-      <div class="flex justify-end gap-2 pt-2 border-t border-white/[0.06]">
+      <div class="flex justify-end gap-2 pt-2 border-t border-base-300/40">
         <button class="btn-ghost" @click="$emit('cancel')">Batal</button>
         <button class="btn" @click="$emit('confirm')">OK</button>
       </div>

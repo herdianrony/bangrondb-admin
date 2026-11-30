@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-4">
     <div class="card">
-      <h2 class="font-bold text-lg flex items-center gap-2"><Settings :size="20" class="text-slate-300" /> Settings</h2>
+      <h2 class="font-bold text-lg flex items-center gap-2"><Settings :size="20" class="text-base-content" /> Settings</h2>
       <div class="flex gap-3 flex-wrap">
         <input v-model="db" class="input w-40" placeholder="db"/>
         <input v-model="col" class="input w-48" placeholder="collection"/>
@@ -19,7 +19,7 @@
         </select>
         <input v-if="idMode==='prefix'" v-model="prefix" class="input" placeholder="USR"/>
         <button class="btn w-full mt-2" @click="applyId">Apply ID Mode</button>
-        <p class="text-xs text-slate-400 mt-2">Configuration is persisted via saveConfiguration()</p>
+        <p class="text-xs text-base-content/70 mt-2">Configuration is persisted via saveConfiguration()</p>
       </div>
       <div class="card">
         <h3 class="font-semibold mb-2">Current Configuration</h3>

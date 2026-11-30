@@ -13,11 +13,11 @@
           </div>
           <p class="page-desc flex items-center gap-2">
             <Database class="w-3 h-3" />
-            <span class="font-mono text-slate-400">{{ db }}</span>
-            <span v-if="collection" class="text-slate-600">/</span>
-            <span v-if="collection" class="font-mono text-slate-400">{{ collection }}</span>
-            <span v-if="schema && Object.keys(schema).length" class="text-slate-700">|</span>
-            <span v-if="schema && Object.keys(schema).length" class="text-slate-500">{{ Object.keys(schema).length }} fields</span>
+            <span class="font-mono text-base-content/70">{{ db }}</span>
+            <span v-if="collection" class="text-base-content/50">/</span>
+            <span v-if="collection" class="font-mono text-base-content/70">{{ collection }}</span>
+            <span v-if="schema && Object.keys(schema).length" class="text-base-content/45">|</span>
+            <span v-if="schema && Object.keys(schema).length" class="text-base-content/55">{{ Object.keys(schema).length }} fields</span>
           </p>
         </div>
       </div>
@@ -32,7 +32,7 @@
       <div class="flex flex-wrap gap-4 items-end">
         <div class="w-full sm:w-56">
           <label class="section-label flex items-center gap-1.5">
-            <Database :size="13" class="text-slate-500" />
+            <Database :size="13" class="text-base-content/55" />
             Database
           </label>
           <select v-model="db" @change="loadCollections" class="select">
@@ -42,7 +42,7 @@
         </div>
         <div class="w-full sm:w-64">
           <label class="section-label flex items-center gap-1.5">
-            <FolderOpen :size="13" class="text-slate-500" />
+            <FolderOpen :size="13" class="text-base-content/55" />
             Collection
           </label>
           <select v-model="collection" @change="onCollectionChange" class="select">
@@ -58,7 +58,7 @@
       <div class="flex flex-wrap items-center gap-3">
         <!-- Search -->
         <div class="relative flex-1 min-w-[200px] max-w-sm">
-          <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
           <input
             v-model="searchText"
             @keyup.enter="applySearch"
@@ -67,7 +67,7 @@
           />
           <button
             v-if="searchText"
-            class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md hover:bg-white/[0.06] text-slate-500 hover:text-slate-300 transition-colors"
+            class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md hover:bg-base-300/20 text-base-content/55 hover:text-base-content transition-colors"
             @click="clearSearch"
           >
             <X class="w-3.5 h-3.5" />
@@ -78,12 +78,12 @@
         <div class="flex-1"></div>
 
         <!-- Soft delete toggles -->
-        <div class="hidden md:flex items-center gap-3 text-xs border-l border-white/[0.07] pl-3">
-          <label class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-slate-300 transition-colors">
+        <div class="hidden md:flex items-center gap-3 text-xs border-l border-base-300/40 pl-3">
+          <label class="flex items-center gap-1.5 cursor-pointer text-base-content/70 hover:text-base-content transition-colors">
             <input type="checkbox" v-model="withTrashed" @change="loadDocs" class="rounded" />
             withTrashed
           </label>
-          <label class="flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-slate-300 transition-colors">
+          <label class="flex items-center gap-1.5 cursor-pointer text-base-content/70 hover:text-base-content transition-colors">
             <input type="checkbox" v-model="onlyTrashed" @change="loadDocs" class="rounded" />
             onlyTrashed
           </label>
@@ -92,7 +92,7 @@
         <!-- Filter toggle -->
         <button
           class="btn-ghost-sm flex items-center gap-1.5"
-          :class="{ '!bg-indigo-500/10 !border-indigo-500/30 !text-indigo-300': showFilters }"
+          :class="{ '!bg-primary !border-primary !text-primary': showFilters }"
           @click="showFilters = !showFilters"
         >
           <Filter class="w-3.5 h-3.5" />
@@ -107,7 +107,7 @@
           </button>
           <Transition name="dropdown">
             <div v-if="colMenuOpen" class="col-dropdown">
-              <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold px-3 py-2">
+              <div class="text-[10px] uppercase tracking-wider text-base-content/55 font-semibold px-3 py-2">
                 Toggle Columns ({{ visibleColCount }}/{{ allColumns.length }})
               </div>
               <div class="max-h-60 overflow-y-auto">
@@ -118,12 +118,12 @@
                 >
                   <input type="checkbox" v-model="col.visible" class="rounded" />
                   <span class="truncate">{{ col.label }}</span>
-                  <span class="text-[10px] text-slate-600 font-mono ml-auto flex-shrink-0">{{ shortType(col.type) }}</span>
+                  <span class="text-[10px] text-base-content/50 font-mono ml-auto flex-shrink-0">{{ shortType(col.type) }}</span>
                 </label>
               </div>
-              <div class="border-t border-white/[0.06] px-3 py-2 flex gap-2">
-                <button class="text-[11px] text-indigo-400 hover:text-indigo-300" @click="showAllCols">Show all</button>
-                <button class="text-[11px] text-slate-500 hover:text-slate-400" @click="hideAllCols">Hide all</button>
+              <div class="border-t border-base-300/40 px-3 py-2 flex gap-2">
+                <button class="text-[11px] text-primary hover:text-primary" @click="showAllCols">Show all</button>
+                <button class="text-[11px] text-base-content/55 hover:text-base-content/70" @click="hideAllCols">Hide all</button>
               </div>
             </div>
           </Transition>
@@ -138,11 +138,11 @@
           <Transition name="dropdown">
             <div v-if="exportMenuOpen" class="col-dropdown !w-44">
               <button class="col-dropdown-item w-full" @click="exportJson">
-                <FileJson class="w-4 h-4 text-blue-400" />
+                <FileJson class="w-4 h-4 text-info" />
                 <span>Export JSON</span>
               </button>
               <button class="col-dropdown-item w-full" @click="exportCsv">
-                <FileSpreadsheet class="w-4 h-4 text-emerald-400" />
+                <FileSpreadsheet class="w-4 h-4 text-success" />
                 <span>Export CSV</span>
               </button>
             </div>
@@ -165,12 +165,12 @@
       <span v-if="searchText" class="badge badge-warning">
         <Search class="w-3 h-3 mr-1" />
         Filtered: "{{ searchText }}"
-        <button @click="clearSearch" class="ml-1 hover:text-white"><X class="w-3 h-3 inline" /></button>
+        <button @click="clearSearch" class="ml-1 hover:text-base-content"><X class="w-3 h-3 inline" /></button>
       </span>
       <span v-if="activeFilterCount" class="badge">
         <Filter class="w-3 h-3 mr-1" />
         {{ activeFilterCount }} filter{{ activeFilterCount > 1 ? 's' : '' }}
-        <button @click="clearAllFilters" class="ml-1 hover:text-white"><X class="w-3 h-3 inline" /></button>
+        <button @click="clearAllFilters" class="ml-1 hover:text-base-content"><X class="w-3 h-3 inline" /></button>
       </span>
       <span v-if="relationFields.length" class="badge badge-violet">
         <Link class="w-3 h-3 mr-1" />
@@ -208,7 +208,7 @@
         @select-all="onSelectAll"
       >
         <template #bulk-actions="{ ids, clear }">
-          <button class="btn-sm !bg-red-600/90 hover:!bg-red-500 !text-white flex items-center gap-1.5" @click="bulkDelete(ids, clear)">
+          <button class="btn-sm !bg-error/90 hover:!bg-error !text-base-content flex items-center gap-1.5" @click="bulkDelete(ids, clear)">
             <Trash2 class="w-3.5 h-3.5" />
             Delete ({{ ids.length }})
           </button>
@@ -218,11 +218,11 @@
 
     <!-- ═══ Empty State (no collection selected) ═══ -->
     <div v-if="!collection" class="empty-state py-24">
-      <div class="w-20 h-20 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 grid place-items-center mb-5 mx-auto">
-        <Table2 class="w-9 h-9 text-indigo-400" />
+      <div class="w-20 h-20 rounded-2xl bg-primary border border-primary grid place-items-center mb-5 mx-auto">
+        <Table2 class="w-9 h-9 text-primary" />
       </div>
-      <div class="font-semibold text-slate-300 text-lg mb-1">Select a collection</div>
-      <div class="text-sm text-slate-500 mb-6 max-w-sm mx-auto">
+      <div class="font-semibold text-base-content text-lg mb-1">Select a collection</div>
+      <div class="text-sm text-base-content/55 mb-6 max-w-sm mx-auto">
         Choose a database and collection from the selectors above to browse and manage your documents
       </div>
       <a href="/app/collections" class="btn-ghost inline-flex items-center gap-2">
@@ -245,24 +245,24 @@
     <!-- ═══ Delete Confirmation Modal ═══ -->
     <Teleport to="body">
       <div v-if="deleteTarget" class="fixed inset-0 z-50 flex items-center justify-center p-4" @keydown.escape="deleteTarget = null">
-        <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="deleteTarget = null"></div>
+        <div class="fixed inset-0 bg-base-100/80 backdrop-blur-sm" @click="deleteTarget = null"></div>
         <div class="relative card w-full max-w-sm animate-scale-in">
           <div class="flex items-start gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 grid place-items-center flex-shrink-0">
-              <AlertTriangle class="w-5 h-5 text-red-400" />
+            <div class="w-10 h-10 rounded-xl bg-error border border-error grid place-items-center flex-shrink-0">
+              <AlertTriangle class="w-5 h-5 text-error" />
             </div>
             <div>
-              <h3 class="font-bold text-white text-sm">Delete Document</h3>
-              <p class="text-xs text-slate-400 mt-1">
+              <h3 class="font-bold text-base-content text-sm">Delete Document</h3>
+              <p class="text-xs text-base-content/70 mt-1">
                 This will permanently delete
-                <span class="font-mono text-slate-300">{{ deleteTarget._id }}</span>.
+                <span class="font-mono text-base-content">{{ deleteTarget._id }}</span>.
                 This action cannot be undone.
               </p>
             </div>
           </div>
           <div class="flex justify-end gap-2">
             <button class="btn-ghost-sm" @click="deleteTarget = null">Cancel</button>
-            <button class="btn-sm !bg-red-600 hover:!bg-red-500" @click="doDelete" :disabled="deleting">
+            <button class="btn-sm !bg-error hover:!bg-error" @click="doDelete" :disabled="deleting">
               <Loader2 v-if="deleting" class="w-3.5 h-3.5 animate-spin" />
               <Trash2 v-else class="w-3.5 h-3.5" />
               Delete

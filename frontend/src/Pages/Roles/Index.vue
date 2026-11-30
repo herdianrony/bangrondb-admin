@@ -20,7 +20,7 @@
     <div class="grid lg:grid-cols-3 gap-4">
       <!-- table -->
       <UiCard class="lg:col-span-2" :padding="false">
-        <div class="p-4 border-b border-white/[0.06] text-[12px] font-[600] text-slate-300">
+        <div class="p-4 border-b border-base-300/40 text-[12px] font-[600] text-base-content">
           Roles registry – auth.roles
         </div>
         <UiTable
@@ -34,10 +34,10 @@
         >
           <template #cell-name="{row}">
             <div class="flex items-center gap-2">
-              <span class="font-mono text-indigo-300">{{ row.name }}</span>
+              <span class="font-mono text-primary">{{ row.name }}</span>
               <UiBadge v-if="row.is_system" color="amber" size="sm">system</UiBadge>
             </div>
-            <div class="text-[10px] text-slate-500">{{ row._id || '' }}</div>
+            <div class="text-[10px] text-base-content/55">{{ row._id || '' }}</div>
           </template>
           <template #cell-permissions="{row}">
             <div class="flex flex-wrap gap-1 max-w-[420px]">
@@ -45,13 +45,13 @@
                 :color="p==='*' ? 'red' : p.startsWith('manage') ? 'violet' : p==='read' ? 'emerald' : 'slate'">
                 {{ p }}
               </UiBadge>
-              <span v-if="!row.permissions?.length" class="text-slate-600 text-[11px]">—</span>
+              <span v-if="!row.permissions?.length" class="text-base-content/50 text-[11px]">—</span>
             </div>
           </template>
           <template #actions="{row}">
             <div class="flex gap-1">
               <UiButton size="sm" variant="subtle" @click="edit(row)"><Pencil :size="13"/></UiButton>
-              <UiButton v-if="!row.is_system" size="sm" variant="ghost" @click="remove(row)"><Trash2 :size="13" class="text-red-400"/></UiButton>
+              <UiButton v-if="!row.is_system" size="sm" variant="ghost" @click="remove(row)"><Trash2 :size="13" class="text-error"/></UiButton>
             </div>
           </template>
           <template #empty>
@@ -63,8 +63,8 @@
 
       <!-- form -->
       <UiCard>
-        <h3 class="font-[600] text-slate-100 mb-3 flex items-center gap-2">
-          <component :is="form._id ? Save : Plus" :size="15" class="text-indigo-400"/>
+        <h3 class="font-[600] text-base-content mb-3 flex items-center gap-2">
+          <component :is="form._id ? Save : Plus" :size="15" class="text-primary"/>
           {{ form._id ? 'Edit Role' : 'New Role' }}
         </h3>
         <div class="space-y-3">
@@ -74,32 +74,32 @@
           <UiTextarea v-model="form.description" label="Description" :rows="2" placeholder="Apa yang boleh role ini lakukan?" />
 
           <div>
-            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-slate-400 mb-2">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-base-content/70 mb-2">
               <span>Permissions</span>
-              <a href="/permissions" class="text-indigo-400 normal-case tracking-normal hover:underline">manage →</a>
+              <a href="/permissions" class="text-primary normal-case tracking-normal hover:underline">manage →</a>
             </div>
-            <div class="max-h-[360px] overflow-auto bg-[#0f131c] border border-white/[0.08] rounded-xl p-3 space-y-3">
+            <div class="max-h-[360px] overflow-auto bg-base-200 border border-base-300/40 rounded-xl p-3 space-y-3">
               <div v-if="Object.keys(permsGrouped).length">
                 <div v-for="(items, grp) in permsGrouped" :key="grp" class="mb-3">
-                  <div class="text-[10px] uppercase text-slate-500 mb-1.5">{{ grp }}</div>
+                  <div class="text-[10px] uppercase text-base-content/55 mb-1.5">{{ grp }}</div>
                   <div class="space-y-1">
                     <label v-for="p in items" :key="p.name"
-                      class="flex items-start gap-2 px-2 py-1.5 rounded-lg hover:bg-white/[0.03] cursor-pointer">
+                      class="flex items-start gap-2 px-2 py-1.5 rounded-lg hover:bg-base-300/20 cursor-pointer">
                       <input type="checkbox" :value="p.name" v-model="form.permissions"
-                        class="mt-0.5 rounded border-slate-600 bg-slate-900 text-indigo-500 focus:ring-indigo-500/30">
+                        class="mt-0.5 rounded border-slate-600 bg-base-300/30 text-indigo-500 focus:ring-indigo-500/30">
                       <div class="min-w-0 flex-1">
-                        <div class="text-[12px] font-mono text-slate-200">{{ p.name }}
+                        <div class="text-[12px] font-mono text-base-content">{{ p.name }}
                           <UiBadge v-if="p.is_system" color="amber" size="sm" class="ml-1">sys</UiBadge>
                         </div>
-                        <div class="text-[11px] text-slate-400">{{ p.label }}</div>
+                        <div class="text-[11px] text-base-content/70">{{ p.label }}</div>
                       </div>
                     </label>
                   </div>
                 </div>
               </div>
-              <div v-else class="text-slate-500 text-xs">Loading permissions…</div>
+              <div v-else class="text-base-content/55 text-xs">Loading permissions…</div>
             </div>
-            <div class="text-[10px] text-slate-500 mt-1.5">
+            <div class="text-[10px] text-base-content/55 mt-1.5">
               {{ form.permissions.length }} selected • 
               source: <code>GET /admin/permissions</code>
             </div>
@@ -112,7 +112,7 @@
             <UiButton v-if="form._id" variant="ghost" @click="reset">Cancel</UiButton>
           </div>
 
-          <div v-if="msg" class="text-[11px] bg-slate-950 border border-slate-800 rounded-xl p-2 text-emerald-300">
+          <div v-if="msg" class="text-[11px] bg-base-300/40 border border-base-300/50 rounded-xl p-2 text-success">
             {{ msg }}
           </div>
         </div>

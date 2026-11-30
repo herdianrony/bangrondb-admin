@@ -1,12 +1,12 @@
 <template>
   <div class="space-y-5 animate-fade-in">
     <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 grid place-items-center">
-        <Heart class="w-4 h-4 text-emerald-400" />
+      <div class="w-9 h-9 rounded-lg bg-success border border-success grid place-items-center">
+        <Heart class="w-4 h-4 text-success" />
       </div>
       <div>
-        <h1 class="text-2xl font-bold tracking-tight text-white">Health</h1>
-        <p class="text-slate-500 text-sm mt-0.5">Monitor database health and performance metrics</p>
+        <h1 class="text-2xl font-bold tracking-tight text-base-content">Health</h1>
+        <p class="text-base-content/55 text-sm mt-0.5">Monitor database health and performance metrics</p>
       </div>
     </div>
     <div class="card flex gap-3 items-end flex-wrap">
@@ -17,7 +17,7 @@
     </div>
     <div class="grid md:grid-cols-3 gap-4" v-if="health.metrics">
       <div class="kpi-card" v-for="(v,k) in health.metrics" :key="k">
-        <div class="text-slate-400 text-xs">{{ k }}</div>
+        <div class="text-base-content/70 text-xs">{{ k }}</div>
         <div class="text-2xl font-bold">{{ typeof v === 'object' ? JSON.stringify(v) : v }}</div>
       </div>
     </div>
@@ -27,7 +27,7 @@
         <pre class="code-block overflow-auto max-h-[380px]">{{ JSON.stringify(health.report, null, 2) }}</pre>
       </div>
       <div class="card">
-        <h3 class="font-semibold mb-2 flex items-center gap-2"><RefreshCw :size="16" class="text-indigo-400" /> Performance</h3>
+        <h3 class="font-semibold mb-2 flex items-center gap-2"><RefreshCw :size="16" class="text-primary" /> Performance</h3>
         <pre class="code-block overflow-auto max-h-[380px]">{{ JSON.stringify(metrics, null, 2) }}</pre>
       </div>
     </div>

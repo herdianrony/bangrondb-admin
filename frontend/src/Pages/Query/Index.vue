@@ -2,7 +2,7 @@
   <div class="space-y-5">
     <div class="card">
       <div class="flex items-center gap-2 mb-3">
-        <Database :size="20" class="text-indigo-400" />
+        <Database :size="20" class="text-primary" />
         <h2 class="font-bold text-lg">Query Builder</h2>
       </div>
       <div class="grid md:grid-cols-3 gap-3">
@@ -26,12 +26,12 @@
     <div class="grid lg:grid-cols-2 gap-4">
       <div class="card">
         <div class="flex items-center gap-2 mb-2">
-          <Filter :size="16" class="text-slate-400" />
+          <Filter :size="16" class="text-base-content/70" />
           <label class="section-label">Filter (Mongo-style)</label>
         </div>
         <textarea v-model="filter" rows="10" class="input font-mono text-sm"></textarea>
         <div class="flex flex-wrap gap-2 mt-2 text-[11px]">
-          <button v-for="s in samples" :key="s.label" @click="filter=s.code" class="badge hover:bg-slate-800">{{ s.label }}</button>
+          <button v-for="s in samples" :key="s.label" @click="filter=s.code" class="badge hover:bg-base-300/30">{{ s.label }}</button>
         </div>
       </div>
       <div class="card">

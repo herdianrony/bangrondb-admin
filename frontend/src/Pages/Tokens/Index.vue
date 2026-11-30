@@ -2,10 +2,10 @@
   <div class="space-y-4">
     <div class="card">
       <div class="flex items-center gap-2">
-        <KeyRound :size="20" class="text-indigo-400" />
+        <KeyRound :size="20" class="text-primary" />
         <h2 class="text-xl font-bold">Tokens</h2>
       </div>
-      <p class="text-sm text-slate-400">Access TTL: 15 min · Refresh TTL: 30 days · rotate on refresh</p>
+      <p class="text-sm text-base-content/70">Access TTL: 15 min · Refresh TTL: 30 days · rotate on refresh</p>
     </div>
     <div class="grid md:grid-cols-2 gap-4">
       <div class="card">
@@ -54,9 +54,9 @@
         </div>
       </div>
     </div>
-    <div class="card text-xs text-slate-400">
+    <div class="card text-xs text-base-content/70">
       <div class="flex items-center gap-2 mb-2">
-        <Shield :size="14" class="text-slate-400" />
+        <Shield :size="14" class="text-base-content/70" />
         <b>API Endpoints</b>
       </div>
       POST /auth/login → access_token (15m) + refresh_token (30d)<br/>

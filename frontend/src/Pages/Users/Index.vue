@@ -17,7 +17,7 @@
         </UiButton>
       </template>
       <template #meta>
-        Model: <code class="text-[11px] bg-slate-900 px-1.5 py-0.5 rounded text-indigo-300">user.role → roles.permissions[] → resource → action</code>
+        Model: <code class="text-[11px] bg-base-300/30 px-1.5 py-0.5 rounded text-primary">user.role → roles.permissions[] → resource → action</code>
         • JWT: access 15m / refresh 30d • Session: PHPSESSID HttpOnly
       </template>
     </UiPageHeader>
@@ -25,9 +25,9 @@
     <div class="grid lg:grid-cols-3 gap-4">
       <!-- Users table -->
       <UiCard class="lg:col-span-2" :padding="false">
-        <div class="p-4 border-b border-white/[0.06] flex items-center justify-between">
-          <div class="text-[12px] font-[600] text-slate-300">Auth Users – auth.users</div>
-          <div class="text-[10px] text-slate-500">{{ users.length }} records</div>
+        <div class="p-4 border-b border-base-300/40 flex items-center justify-between">
+          <div class="text-[12px] font-[600] text-base-content">Auth Users – auth.users</div>
+          <div class="text-[10px] text-base-content/55">{{ users.length }} records</div>
         </div>
 
         <UiTable
@@ -41,9 +41,9 @@
           :loading="loading"
         >
           <template #cell-username="{row}">
-            <div class="font-[550] text-slate-100">{{ row.username }}</div>
-            <div class="text-[10px] text-slate-500 font-mono">{{ row._id }}</div>
-            <div v-if="row.name" class="text-[11px] text-slate-400">{{ row.name }}</div>
+            <div class="font-[550] text-base-content">{{ row.username }}</div>
+            <div class="text-[10px] text-base-content/55 font-mono">{{ row._id }}</div>
+            <div v-if="row.name" class="text-[11px] text-base-content/70">{{ row.name }}</div>
           </template>
           <template #cell-role="{row}">
             <UiBadge :color="roleColor(row.role || row.roles?.[0])">
@@ -51,9 +51,9 @@
             </UiBadge>
           </template>
           <template #cell-active="{row}">
-            <span :class="row.active===false ? 'text-red-400' : 'text-emerald-400'" class="text-[11px] flex items-center gap-1">
+            <span :class="row.active===false ? 'text-error' : 'text-success'" class="text-[11px] flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full"
-                :class="row.active===false ? 'bg-red-400' : 'bg-emerald-400'"></span>
+                :class="row.active===false ? 'bg-error/10' : 'bg-success'"></span>
               {{ row.active===false ? 'Disabled' : 'Active' }}
             </span>
           </template>
@@ -70,7 +70,7 @@
                 <CheckCircle v-else :size="13"/>
               </UiButton>
               <UiButton size="sm" variant="ghost" @click="revokeTokens(row)" title="Revoke tokens">
-                <AlertTriangle :size="13" class="text-amber-400"/>
+                <AlertTriangle :size="13" class="text-warning"/>
               </UiButton>
             </div>
           </template>
@@ -90,8 +90,8 @@
 
       <!-- Form -->
       <UiCard class="h-fit">
-        <h3 class="font-[600] text-slate-100 mb-3 flex items-center gap-2">
-          <component :is="form._id ? Pencil : UserPlus" :size="15" :class="form._id ? 'text-indigo-400' : 'text-emerald-400'"/>
+        <h3 class="font-[600] text-base-content mb-3 flex items-center gap-2">
+          <component :is="form._id ? Pencil : UserPlus" :size="15" :class="form._id ? 'text-primary' : 'text-success'"/>
           {{ form._id ? 'Edit User' : 'New User' }}
         </h3>
 
@@ -118,8 +118,8 @@
             </option>
           </UiSelect>
 
-          <label class="flex items-center gap-2 text-[13px] text-slate-300">
-            <input type="checkbox" v-model="form.active" class="rounded border-slate-600 bg-slate-900 text-indigo-500 focus:ring-indigo-500/30">
+          <label class="flex items-center gap-2 text-[13px] text-base-content">
+            <input type="checkbox" v-model="form.active" class="rounded border-slate-600 bg-base-300/30 text-indigo-500 focus:ring-indigo-500/30">
             Active
           </label>
 
@@ -130,11 +130,11 @@
             <UiButton v-if="form._id" variant="ghost" @click="resetForm">Cancel</UiButton>
           </div>
 
-          <div v-if="result" class="text-[11px] bg-slate-950 border border-slate-800 rounded-xl p-2 overflow-auto max-h-40">
+          <div v-if="result" class="text-[11px] bg-base-300/40 border border-base-300/50 rounded-xl p-2 overflow-auto max-h-40">
             <pre class="text-indigo-200 whitespace-pre-wrap">{{ result }}</pre>
           </div>
 
-          <div class="text-[10px] text-slate-500 bg-slate-950/70 border border-slate-800 rounded-xl p-2 leading-relaxed">
+          <div class="text-[10px] text-base-content/55 bg-base-300/40/70 border border-base-300/50 rounded-xl p-2 leading-relaxed">
             • <b>role</b> disimpan di <code>auth.users.role</code> (relation ONE)<br>
             • <code>roles[]</code> tetap disimpan otomatis untuk BC JWT<br>
             • Password → Argon2id<br>
@@ -150,16 +150,16 @@
         <template #default>
           <div class="flex items-center justify-between mb-3">
             <h3 class="font-[600] text-[13px] flex items-center gap-2">
-              <KeyRound :size="15" class="text-emerald-400"/> Active Refresh Tokens
+              <KeyRound :size="15" class="text-success"/> Active Refresh Tokens
             </h3>
             <UiButton size="sm" variant="ghost" @click="loadTokens">Reload</UiButton>
           </div>
           <div class="space-y-1.5 max-h-72 overflow-auto text-[11px] pr-1">
             <div v-for="t in tokens" :key="t.jti"
-              class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
+              class="flex items-center justify-between bg-base-300/40 border border-base-300/50 rounded-xl px-3 py-2">
               <div class="min-w-0">
-                <div class="font-mono text-indigo-300 truncate">{{ (t.jti||'').slice(0,20) }}…</div>
-                <div class="text-slate-400 truncate">{{ t.username || t.user_id }} • {{ t.ip || '-' }}</div>
+                <div class="font-mono text-primary truncate">{{ (t.jti||'').slice(0,20) }}…</div>
+                <div class="text-base-content/70 truncate">{{ t.username || t.user_id }} • {{ t.ip || '-' }}</div>
               </div>
               <UiButton size="sm" variant="ghost" @click="revokeJti(t.jti)">Revoke</UiButton>
             </div>
@@ -174,17 +174,17 @@
       <UiCard>
         <div class="flex items-center justify-between mb-3">
           <h3 class="font-[600] text-[13px] flex items-center gap-2">
-            <Ban :size="15" class="text-red-400"/> Token Blacklist
+            <Ban :size="15" class="text-error"/> Token Blacklist
           </h3>
           <UiButton size="sm" variant="ghost" @click="loadBlacklist">Reload</UiButton>
         </div>
         <div class="space-y-1 text-[11px] max-h-72 overflow-auto">
           <div v-for="b in blacklist" :key="b.jti"
-            class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 flex justify-between">
-            <span class="font-mono text-slate-300">{{ (b.jti||'').slice(0,16) }}…</span>
-            <span class="text-slate-500">{{ b.reason || 'revoked' }}</span>
+            class="bg-base-300/40 border border-base-300/50 rounded-lg px-3 py-1.5 flex justify-between">
+            <span class="font-mono text-base-content">{{ (b.jti||'').slice(0,16) }}…</span>
+            <span class="text-base-content/55">{{ b.reason || 'revoked' }}</span>
           </div>
-          <div v-if="blacklist.length===0" class="text-slate-600 text-center py-6 text-xs">
+          <div v-if="blacklist.length===0" class="text-base-content/50 text-center py-6 text-xs">
             Blacklist kosong – good!
           </div>
         </div>

@@ -1,237 +1,194 @@
 <template>
-  <div class="min-h-screen bg-[#0e1116] text-slate-200 antialiased">
-    <!-- Sidebar -->
-    <aside class="fixed left-0 top-0 h-screen w-[260px] bg-[#141824]/95 backdrop-blur-xl border-r border-white/[0.06] z-40 hidden lg:flex flex-col">
-      <!-- Brand -->
-      <div class="h-[56px] px-4 flex items-center gap-3 border-b border-white/[0.06] flex-shrink-0">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 grid place-items-center shadow-lg shadow-indigo-900/30">
-          <Box :size="16" class="text-white"/>
-        </div>
-        <div class="min-w-0">
-          <div class="font-[650] text-[14px] text-white tracking-tight">Bangron Studio</div>
-          <div class="text-[10px] text-slate-500 -mt-0.5">v2.3 • RBAC</div>
-        </div>
-      </div>
+  <div class="drawer lg:drawer-open min-h-screen bg-base-100 text-base-content antialiased">
+    <input id="studio-drawer" v-model="drawerOpen" type="checkbox" class="drawer-toggle" />
 
-      <div class="flex-1 overflow-y-auto py-4 px-3 space-y-5">
-        <!-- General -->
-        <div>
-          <div class="nav-section">General</div>
-          <nav class="space-y-1">
-            <a href="/" :class="navCls('/')"> 
-              <LayoutDashboard :size="16"/> <span>Dashboard</span>
-            </a>
-          </nav>
-        </div>
+    <!-- ── Drawer content: navbar + page ─────────────────────────────── -->
+    <div class="drawer-content flex flex-col min-h-screen">
+      <nav class="navbar sticky top-0 z-30 min-h-[56px] gap-2 bg-base-200/95 backdrop-blur border-b border-base-300/40 px-4">
+        <label for="studio-drawer" class="btn btn-square btn-ghost drawer-button lg:hidden" aria-label="Buka sidebar">
+          <Menu :size="18" />
+        </label>
+        <label for="studio-drawer" class="btn btn-square btn-ghost hidden lg:inline-flex" aria-label="Lipat sidebar">
+          <PanelLeft :size="18" />
+        </label>
 
-        <!-- Content -->
-        <div>
-          <div class="flex items-center justify-between pr-2">
-            <div class="nav-section">Content</div>
-            <button v-if="can('create')" @click="openCreateDb" class="text-slate-500 hover:text-indigo-300"><Plus :size="13"/></button>
+        <div class="flex-1 min-w-0">
+          <div class="hidden sm:flex items-center gap-1.5 text-[12px] text-base-content/60">
+            <a href="/" class="hover:text-base-content">Home</a>
+            <span class="text-base-content/40">/</span>
+            <span class="text-base-content truncate">{{ breadcrumb }}</span>
           </div>
-          <div class="space-y-1">
-            <div v-if="databases.length===0" class="px-3 py-2 text-[11px] text-slate-600">no databases</div>
-            <div v-for="db in databases" :key="db.name">
-              <a :href="`/databases/${db.name}`"
-                 :class="[navCls(`/databases/${db.name}`),'justify-between']"
-                 @click.prevent="toggleDb(db.name)">
-                <span class="flex items-center gap-2 truncate"><Database :size="14"/> {{ db.name }}</span>
-                <ChevronRight :size="12" :class="['text-slate-600 transition', expandedDbs.has(db.name)?'rotate-90':'']"/>
-              </a>
-              <div v-if="expandedDbs.has(db.name)" class="ml-4 pl-3 border-l border-white/[0.05] space-y-0.5 my-1">
-                <a v-for="c in db.collections" :key="c"
-                   :href="`/databases/${db.name}/collections/${c}`"
-                   :class="['nav-item !text-[12px] !py-1.5', isColActive(db.name,c)?'!bg-indigo-500/10 !text-indigo-300':'']">
-                  <FileText :size="13"/> {{ c }}
-                </a>
-                <div v-if="db.collections?.length===0" class="text-[10px] text-slate-600 px-2 py-1">empty</div>
-              </div>
-            </div>
-          </div>
+          <div class="sm:hidden font-semibold text-sm truncate">Bangron Studio</div>
         </div>
 
-        <!-- Access Control – RBAC filtered -->
-        <div v-if="showAccess">
-          <div class="nav-section">Access Control
-            <span class="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-300">{{ userRole }}</span>
-          </div>
-          <nav class="space-y-1">
-            <a v-for="n in accessNav" :key="n.href" :href="n.href" :class="navCls(n.href)">
-              <component :is="n.icon" :size="15"/> 
-              <span>{{ n.label }}</span>
-              <span v-if="n.badge" class="ml-auto text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300">{{ n.badge }}</span>
-            </a>
-          </nav>
-        </div>
-
-        <!-- Workflow – editor+ -->
-        <div v-if="editorNav.length">
-          <div class="nav-group-label">Workflow</div>
-          <nav class="space-y-1">
-            <a v-for="n in editorNav" :key="n.href" :href="n.href" :class="navCls(n.href)">
-              <component :is="n.icon" :size="15"/> <span>{{ n.label }}</span>
-            </a>
-          </nav>
-        </div>
-
-        <!-- Addons – discovered from filesystem -->
-        <div v-if="addonNav.length">
-          <div class="nav-group-label">Addons</div>
-          <nav class="space-y-1">
-            <a v-for="n in addonNav" :key="n.href" :href="n.href" :class="navCls(n.href)">
-              <component :is="addonIcon(n.icon)" :size="15"/> <span>{{ n.label }}</span>
-            </a>
-          </nav>
-        </div>
-
-        <!-- System – superadmin -->
-        <div v-if="adminNav.length">
-          <div class="nav-group-label">System</div>
-          <nav class="space-y-1">
-            <a v-for="n in adminNav" :key="n.href" :href="n.href" :class="navCls(n.href)">
-              <component :is="n.icon" :size="15"/> <span>{{ n.label }}</span>
-              <span v-if="n.ping" class="ml-auto w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
-            </a>
-          </nav>
-        </div>
-      </div>
-
-      <!-- User pill footer -->
-      <div class="p-3 border-t border-white/[0.06] bg-black/10">
-        <div v-if="authUser" class="flex items-center gap-2 text-xs">
-          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 grid place-items-center text-[11px] font-bold text-white">
-            {{ (authUser.username||'U').slice(0,2).toUpperCase() }}
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="text-white truncate text-[12px]">{{ authUser.username }}</div>
-            <div class="text-[10px] text-slate-400">{{ authUser.role || userRole }} • session</div>
-          </div>
-          <button @click="doLogout" class="text-slate-500 hover:text-red-300" title="Logout">
-            <LogOut :size="14"/>
-          </button>
-        </div>
-        <a v-else href="/auth/login" class="btn w-full text-xs !py-2">Sign in</a>
-      </div>
-    </aside>
-
-    <!-- Main -->
-    <div class="lg:pl-[260px] min-h-screen flex flex-col">
-      <!-- Topbar -->
-      <header class="h-[56px] sticky top-0 z-30 bg-[#0f1117]/85 backdrop-blur-xl border-b border-white/[0.06] flex items-center px-4 lg:px-6 gap-4">
-        <button class="lg:hidden p-2 -ml-2 text-slate-400" @click="mobileOpen=true"><Menu :size="18"/></button>
-        
-        <!-- breadcrumbs -->
-        <nav class="text-[12px] text-slate-400 hidden sm:flex items-center gap-1.5">
-          <a href="/" class="hover:text-slate-200">Home</a>
-          <span class="text-slate-600">/</span>
-          <span class="text-slate-200">{{ breadcrumb }}</span>
-        </nav>
-
-        <div class="flex-1"></div>
-
-        <!-- search -->
-        <button class="hidden md:flex items-center gap-2 bg-[#161a22] border border-white/[0.07] rounded-xl px-3 py-1.5 text-[12px] text-slate-400 hover:border-slate-600 w-72"
-          @click="openCommand=true">
-          <Search :size="14"/> 
-          <span class="flex-1 text-left">Search collections, docs…</span>
-          <kbd class="text-[10px] bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">⌘K</kbd>
+        <button class="btn btn-ghost btn-sm hidden md:inline-flex" @click="openCommand=true">
+          <Search :size="14" />
+          <span class="hidden xl:inline">Search collections, docs…</span>
+          <kbd class="text-[10px] opacity-60">⌘K</kbd>
         </button>
 
-        <!-- API key indicator -->
-        <div class="hidden lg:flex items-center gap-1.5 text-[10px] px-2 py-1 rounded-full bg-emerald-500/8 border border-emerald-500/15 text-emerald-300"
-             v-if="authUser" title="Session authenticated">
-          <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span>
-          {{ userRole }}
+        <div v-if="authUser" class="badge badge-success badge-sm hidden lg:inline-flex gap-1">
+          <span class="size-1.5 rounded-full bg-success"></span>{{ userRole }}
         </div>
 
-        <!-- user menu -->
         <div class="relative" v-if="authUser">
-          <button @click="userMenu=!userMenu" class="flex items-center gap-2 hover:opacity-90">
-            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 grid place-items-center text-[11px] font-bold text-white">
-              {{ (authUser.username||'U').slice(0,1).toUpperCase() }}
-            </div>
-            <ChevronDown :size="12" class="text-slate-500 hidden sm:block"/>
+          <button @click="userMenu=!userMenu" class="btn btn-ghost btn-sm gap-1">
+            <span class="avatar placeholder">
+              <span class="bg-primary text-primary-content rounded-full w-7 h-7 text-[11px]">{{ (authUser.username||'U').slice(0,1).toUpperCase() }}</span>
+            </span>
+            <span class="hidden xl:inline text-xs">{{ authUser.username }}</span>
+            <ChevronDown :size="12" />
           </button>
-          <div v-if="userMenu" @click.outside="userMenu=false"
-            class="absolute right-0 mt-2 w-56 bg-[#181c25] border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden text-sm z-50">
-            <div class="px-3 py-2.5 border-b border-white/[0.06]">
-              <div class="text-white font-medium">{{ authUser.name || authUser.username }}</div>
-              <div class="text-[11px] text-slate-400">{{ authUser.email || '' }}</div>
-              <div class="text-[10px] text-indigo-300 mt-1">role: {{ userRole }} • single relation</div>
-            </div>
-            <a href="/tokens" class="block px-3 py-2 hover:bg-white/[0.04]">🔐 API Keys & Tokens</a>
-            <a href="/users" v-if="['admin','superadmin'].includes(userRole)" class="block px-3 py-2 hover:bg-white/[0.04]">👥 User Management</a>
-            <div class="border-t border-white/[0.06]"></div>
-            <button @click="doLogout" class="w-full text-left px-3 py-2 hover:bg-red-950/30 text-red-300">Sign out</button>
-          </div>
+          <ul v-if="userMenu" @click.outside="userMenu=false" class="menu dropdown-content absolute right-0 mt-2 z-50 w-60 rounded-box bg-base-200 p-2 shadow-xl">
+            <li class="menu-title"><span>{{ authUser.name || authUser.username }}</span></li>
+            <li><a href="/tokens">🔐 API Keys &amp; Tokens</a></li>
+            <li v-if="['admin','superadmin'].includes(userRole)"><a href="/users">👥 User Management</a></li>
+            <li><button class="text-error" @click="doLogout">Sign out</button></li>
+          </ul>
         </div>
-        <a v-else href="/auth/login" class="btn-sm">Sign in</a>
-      </header>
+        <a v-else href="/auth/login" class="btn btn-primary btn-sm">Sign in</a>
+      </nav>
 
-      <!-- Page -->
-      <main class="flex-1 px-4 lg:px-8 py-6 max-w-7xl w-full mx-auto">
+      <main class="flex-1 w-full max-w-7xl mx-auto p-4 lg:p-8">
         <slot />
       </main>
 
-      <!-- Footer -->
-      <footer class="border-t border-white/[0.05] px-6 py-3 text-[11px] text-slate-600 flex justify-between">
-        <span>Bangron Studio v2.3 Clarity • RBAC user→role→resource→action</span>
-        <span>Auth: <b class="text-emerald-400" v-if="authUser">session</b><b v-else class="text-slate-500">guest</b> • {{ userRole }}</span>
+      <footer class="footer footer-center border-t border-base-300/40 py-3 text-[11px] text-base-content/50">
+        <aside>Bangron Studio v2.3 Clarity • RBAC user→role→resource→action</aside>
       </footer>
     </div>
 
-    <!-- Mobile drawer -->
-    <div v-if="mobileOpen" class="fixed inset-0 z-50 lg:hidden">
-      <div class="absolute inset-0 bg-black/60" @click="mobileOpen=false"></div>
-      <div class="absolute left-0 top-0 h-full w-[300px] bg-[#141824] border-r border-white/[0.08] overflow-y-auto">
-        <!-- duplicate nav simplified -->
-        <div class="p-4">
-          <div class="flex items-center justify-between mb-4">
-            <b class="text-white">Bangron Studio</b>
-            <button @click="mobileOpen=false"><X :size="18"/></button>
+    <!-- ── Drawer sidebar ────────────────────────────────────────────── -->
+    <div class="drawer-side z-40">
+      <label for="studio-drawer" class="drawer-overlay" aria-label="Tutup sidebar"></label>
+      <aside class="flex min-h-full w-64 flex-col border-r border-base-300/40 bg-base-200 transition-all duration-200 is-drawer-close:w-16 is-drawer-open:w-64">
+        <div class="flex h-[56px] shrink-0 items-center gap-3 border-b border-base-300/40 px-4">
+          <div class="grid size-8 shrink-0 place-items-center rounded-box bg-gradient-to-br from-primary to-secondary">
+            <Box :size="16" class="text-primary-content" />
           </div>
-          <nav class="space-y-1 text-sm">
-            <a v-for="n in [...accessNav, ...editorNav, ...adminNav]" :key="n.href" :href="n.href"
-               class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/[0.05]">
-              <component :is="n.icon" :size="15"/> {{ n.label }}
-            </a>
-          </nav>
+          <div class="min-w-0 is-drawer-close:hidden">
+            <div class="truncate text-sm font-semibold">Bangron Studio</div>
+            <div class="text-[10px] text-base-content/55">v2.3 • RBAC</div>
+          </div>
         </div>
-      </div>
+
+        <ul class="menu w-full grow gap-0.5 px-2 py-3">
+          <li class="menu-title is-drawer-close:hidden"><span>General</span></li>
+          <li>
+            <a href="/" :class="navCls('/')" class="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Dashboard">
+              <LayoutDashboard :size="16" /> <span class="is-drawer-close:hidden">Dashboard</span>
+            </a>
+          </li>
+
+          <li class="menu-title mt-2 is-drawer-close:hidden">
+            <span class="flex items-center justify-between">
+              Content
+              <button v-if="can('create')" class="btn btn-ghost btn-xs" @click="openCreateDb"><Plus :size="12" /></button>
+            </span>
+          </li>
+          <li v-for="db in databases" :key="db.name">
+            <a :href="`/databases/${db.name}`" :class="navCls(`/databases/${db.name}`)"
+               class="justify-between is-drawer-close:tooltip is-drawer-close:tooltip-right" :data-tip="db.name"
+               @click.prevent="toggleDb(db.name)">
+              <span class="flex items-center gap-2 truncate"><Database :size="14" /><span class="is-drawer-close:hidden">{{ db.name }}</span></span>
+              <ChevronRight :size="12" :class="['transition', expandedDbs.has(db.name)?'rotate-90':'']" />
+            </a>
+            <ul v-if="expandedDbs.has(db.name)">
+              <li v-for="c in db.collections" :key="c">
+                <a :href="`/databases/${db.name}/collections/${c}`" :class="isColActive(db.name,c)?'active':''" class="text-xs">
+                  <FileText :size="13" /> <span class="truncate">{{ c }}</span>
+                </a>
+              </li>
+              <li v-if="!db.collections?.length"><span class="text-[10px] opacity-50">empty</span></li>
+            </ul>
+          </li>
+
+          <template v-if="showAccess">
+            <li class="menu-title mt-2 is-drawer-close:hidden"><span>Access Control</span></li>
+            <li v-for="n in accessNav" :key="n.href">
+              <a :href="n.href" :class="navCls(n.href)" class="is-drawer-close:tooltip is-drawer-close:tooltip-right" :data-tip="n.label">
+                <component :is="n.icon" :size="15" /> <span class="is-drawer-close:hidden">{{ n.label }}</span>
+                <span v-if="n.badge" class="badge badge-warning badge-xs ml-auto is-drawer-close:hidden">{{ n.badge }}</span>
+              </a>
+            </li>
+          </template>
+
+          <template v-if="editorNav.length">
+            <li class="menu-title mt-2 is-drawer-close:hidden"><span>Workflow</span></li>
+            <li v-for="n in editorNav" :key="n.href">
+              <a :href="n.href" :class="navCls(n.href)" class="is-drawer-close:tooltip is-drawer-close:tooltip-right" :data-tip="n.label">
+                <component :is="n.icon" :size="15" /> <span class="is-drawer-close:hidden">{{ n.label }}</span>
+              </a>
+            </li>
+          </template>
+
+          <template v-if="addonNav.length">
+            <li class="menu-title mt-2 is-drawer-close:hidden"><span>Addons</span></li>
+            <li v-for="n in addonNav" :key="n.href">
+              <a :href="n.href" :class="navCls(n.href)" class="is-drawer-close:tooltip is-drawer-close:tooltip-right" :data-tip="n.label">
+                <component :is="addonIcon(n.icon)" :size="15" /> <span class="is-drawer-close:hidden">{{ n.label }}</span>
+              </a>
+            </li>
+          </template>
+
+          <template v-if="adminNav.length">
+            <li class="menu-title mt-2 is-drawer-close:hidden"><span>System</span></li>
+            <li v-for="n in adminNav" :key="n.href">
+              <a :href="n.href" :class="navCls(n.href)" class="is-drawer-close:tooltip is-drawer-close:tooltip-right" :data-tip="n.label">
+                <component :is="n.icon" :size="15" /> <span class="is-drawer-close:hidden">{{ n.label }}</span>
+                <span v-if="n.ping" class="ml-auto size-1.5 rounded-full bg-success animate-pulse is-drawer-close:hidden"></span>
+              </a>
+            </li>
+          </template>
+        </ul>
+
+        <div class="shrink-0 border-t border-base-300/40 p-3">
+          <div v-if="authUser" class="flex items-center gap-2 is-drawer-close:hidden">
+            <div class="avatar placeholder">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary text-[11px] font-bold text-primary-content">
+                {{ (authUser.username||'U').slice(0,2).toUpperCase() }}
+              </div>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="truncate text-xs">{{ authUser.username }}</div>
+              <div class="text-[10px] text-base-content/70">{{ userRole }} • session</div>
+            </div>
+            <button class="btn btn-ghost btn-xs text-error" @click="doLogout" title="Logout"><LogOut :size="14" /></button>
+          </div>
+          <a v-else href="/auth/login" class="btn btn-primary btn-sm w-full is-drawer-close:hidden">Sign in</a>
+        </div>
+      </aside>
     </div>
 
-    <!-- Command palette ⌘K -->
-    <div v-if="openCommand" class="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm flex items-start justify-center pt-[20vh] p-4"
-         @click.self="openCommand=false">
-      <div class="w-full max-w-lg bg-[#181c25] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden">
-        <div class="flex items-center px-4 border-b border-white/[0.06]">
-          <Search :size="16" class="text-slate-500 mr-2"/>
+    <!-- ── Command palette ⌘K ───────────────────────────────────────── -->
+    <div v-if="openCommand" class="modal modal-open" @click.self="openCommand=false">
+      <div class="modal-box max-w-lg p-0">
+        <div class="flex items-center border-b border-base-300/40 px-4">
+          <Search :size="16" class="mr-2 text-base-content/55" />
           <input ref="cmdInput" v-model="cmdQ" placeholder="Go to users, roles, database, collection…"
-            class="flex-1 bg-transparent py-3 outline-none text-slate-100 placeholder-slate-500"/>
-          <kbd class="text-[10px] text-slate-500">ESC</kbd>
+                 class="flex-1 bg-transparent py-3 text-sm outline-none placeholder-base-content/40" />
+          <kbd class="text-[10px] text-base-content/55">ESC</kbd>
         </div>
         <div class="max-h-80 overflow-auto py-1 text-sm">
-          <button v-for="r in cmdResults" :key="r.href"
-            @click="go(r.href)"
-            class="w-full text-left px-4 py-2.5 hover:bg-white/[0.04] flex items-center gap-3">
-            <component :is="r.icon" :size="15" class="text-slate-400"/>
+          <button v-for="r in cmdResults" :key="r.href" class="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-base-300/20" @click="go(r.href)">
+            <component :is="r.icon" :size="15" class="text-base-content/70" />
             <div>
-              <div class="text-slate-100">{{ r.label }}</div>
-              <div class="text-[11px] text-slate-500">{{ r.desc }}</div>
+              <div>{{ r.label }}</div>
+              <div class="text-[11px] text-base-content/55">{{ r.desc }}</div>
             </div>
-            <span class="ml-auto text-[10px] text-slate-600">{{ r.shortcut }}</span>
+            <span class="ml-auto text-[10px] text-base-content/50">{{ r.shortcut }}</span>
           </button>
         </div>
-        <div class="px-4 py-2 text-[10px] text-slate-500 border-t border-white/[0.06]">
+        <div class="border-t border-base-300/40 px-4 py-2 text-[10px] text-base-content/55">
           Navigate by role • {{ userRole }} • {{ filteredNavCount }} items accessible
         </div>
       </div>
     </div>
 
-    <ToastContainer/>
+    <ToastContainer />
   </div>
 </template>
+
 
 <script setup>
 import { ref, reactive, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
@@ -240,11 +197,13 @@ import {
   LayoutDashboard, Database, FileText, FolderOpen,
   Users, Shield, KeyRound, Lock, ShieldCheck,
   FileEdit, ClipboardList, Activity, Settings, LayoutTemplate, Image as ImageIcon, Settings2, Wrench, Palette, Blocks, Inbox, ShoppingCart,
-  Box, Menu, X, Plus, ChevronRight, ChevronDown, Search, LogOut, LogIn
+  Box, Menu, X, Plus, ChevronRight, ChevronDown, Search, LogOut, LogIn, PanelLeft,
 } from '@lucide/vue'
 import ToastContainer from '@/Components/ToastContainer.vue'
 
 const mobileOpen = ref(false)
+const drawerOpen = ref(false)
+const syncDrawer = () => { drawerOpen.value = window.innerWidth >= 1024 }
 const userMenu = ref(false)
 const openCommand = ref(false)
 const cmdQ = ref('')
@@ -312,10 +271,12 @@ onMounted(async ()=>{
   }
   loadDatabases()
   loadAddons()
+  syncDrawer()
+  window.addEventListener('resize', syncDrawer)
   // ⌘K
   const onKey = (e)=>{ if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openCommand.value=true; nextTick(()=>cmdInput.value?.focus()) } if(e.key==='Escape') openCommand.value=false }
   window.addEventListener('keydown', onKey)
-  onUnmounted(()=> window.removeEventListener('keydown', onKey))
+  onUnmounted(()=> { window.removeEventListener('keydown', onKey); window.removeEventListener('resize', syncDrawer) })
 })
 
 async function loadDatabases(){
@@ -356,7 +317,7 @@ function openCreateDb(){
 const isActive = (href)=> href==='/' ? window.location.pathname==='/' : window.location.pathname.startsWith(href)
 const isColActive = (db,col)=> window.location.pathname===`/databases/${db}/collections/${col}`
 const navCls = (href)=> isActive(href)
-  ? 'nav-item !bg-indigo-500/10 !text-indigo-200 border border-indigo-500/20'
+  ? 'nav-item !bg-primary !text-indigo-200 border border-primary'
   : 'nav-item'
 const can = (action)=>{
   const role = userRole.value
