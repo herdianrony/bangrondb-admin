@@ -1,52 +1,91 @@
 <template>
   <div class="space-y-5">
-    <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded-lg bg-success border border-success grid place-items-center">
-        <Heart class="w-4 h-4 text-success" />
-      </div>
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-base-content">Health</h1>
-        <p class="text-base-content/55 text-sm mt-0.5">Monitor database health and performance metrics</p>
-      </div>
+    <UiPageHeader
+      title="Health"
+      description="Monitor database health and performance metrics"
+      :icon="HeartIcon"
+    >
+      <template #actions>
+        <div class="flex items-end gap-2">
+          <UiInput v-model="db" placeholder="database name" class="w-56" />
+          <UiButton @click="load">
+            <HeartIcon :size="14" />
+            Check Health
+          </UiButton>
+          <UiButton variant="ghost" @click="vacuum">
+            <HardDriveIcon :size="14" />
+            Vacuum
+          </UiButton>
+        </div>
+      </template>
+    </UiPageHeader>
+
+    <div v-if="last" class="flex items-center gap-2 text-xs text-foreground">
+      <span class="badge badge-secondary">updated {{ last }}</span>
     </div>
-    <div class="card flex gap-3 items-end flex-wrap">
-      <input v-model="db" class="input w-56" placeholder="database name"/>
-      <button class="btn flex items-center gap-2" @click="load"><Heart :size="16" /> Check Health</button>
-      <button class="btn btn-ghost flex items-center gap-2" @click="vacuum"><HardDrive :size="16" /> Vacuum</button>
-      <span class="badge" v-if="last">updated {{ last }}</span>
+
+    <div v-if="health.metrics" class="grid md:grid-cols-3 gap-4">
+      <UiCard v-for="(v, k) in health.metrics" :key="k" class="bg-muted shadow-sm">
+        <CardContent class="p-4">
+          <div class="text-xs text-foreground mb-1">{{ k }}</div>
+          <div class="text-2xl font-bold">{{ typeof v === 'object' ? JSON.stringify(v) : v }}</div>
+        </CardContent>
+      </UiCard>
     </div>
-    <div class="grid md:grid-cols-3 gap-4" v-if="health.metrics">
-      <div class="stat bg-base-200 shadow-sm" v-for="(v,k) in health.metrics" :key="k">
-        <div class="text-base-content/70 text-xs">{{ k }}</div>
-        <div class="text-2xl font-bold">{{ typeof v === 'object' ? JSON.stringify(v) : v }}</div>
-      </div>
-    </div>
-    <div class="grid lg:grid-cols-2 gap-4">
-      <div class="card">
-        <h3 class="font-semibold mb-2 flex items-center gap-2"><Heart :size="16" class="text-rose-400" /> Health Report</h3>
-        <pre class="mockup-code text-xs overflow-auto rounded-box max-h-[380px]">{{ JSON.stringify(health.report, null, 2) }}</pre>
-      </div>
-      <div class="card">
-        <h3 class="font-semibold mb-2 flex items-center gap-2"><RefreshCw :size="16" class="text-primary" /> Performance</h3>
-        <pre class="mockup-code text-xs overflow-auto rounded-box max-h-[380px]">{{ JSON.stringify(metrics, null, 2) }}</pre>
-      </div>
+
+    <div v-if="health.metrics" class="grid lg:grid-cols-2 gap-4">
+      <UiCard>
+        <CardHeader>
+          <CardTitle class="text-base font-semibold flex items-center gap-2">
+            <HeartIcon :size="16" class="text-rose-400" />
+            Health Report
+          </CardTitle>
+        </CardHeader>
+        <CardContent class="pt-0">
+          <div class="rounded-md border border-border bg-muted p-3 overflow-auto max-h-[380px]">
+            <pre class="text-xs text-foreground font-mono whitespace-pre-wrap">{{ JSON.stringify(health.report, null, 2) }}</pre>
+          </div>
+        </CardContent>
+      </UiCard>
+
+      <UiCard>
+        <CardHeader>
+          <CardTitle class="text-base font-semibold flex items-center gap-2">
+            <RefreshCwIcon :size="16" class="text-primary" />
+            Performance
+          </CardTitle>
+        </CardHeader>
+        <CardContent class="pt-0">
+          <div class="rounded-md border border-border bg-muted p-3 overflow-auto max-h-[380px]">
+            <pre class="text-xs text-foreground font-mono whitespace-pre-wrap">{{ JSON.stringify(metrics, null, 2) }}</pre>
+          </div>
+        </CardContent>
+      </UiCard>
     </div>
   </div>
 </template>
+
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-import { Heart, RefreshCw, HardDrive } from '@lucide/vue'
+import { Heart as HeartIcon, RefreshCw as RefreshCwIcon, HardDrive as HardDriveIcon } from '@lucide/vue'
+import { UiPageHeader, UiCard, UiBadge, UiButton, UiInput } from '@/Components/UI'
+import { CardHeader, CardTitle, CardContent } from '@/components/ui/card'
+
 const db = ref('app')
 const health = ref({})
 const metrics = ref({})
 const last = ref('')
-async function load(){
+
+async function load() {
   const h = await axios.get(`/databases/${db.value}/health`)
   health.value = h.data
   const m = await axios.get(`/databases/${db.value}/metrics`)
   metrics.value = m.data
   last.value = new Date().toLocaleTimeString()
 }
-async function vacuum(){ await axios.post(`/databases/${db.value}/vacuum`); load() }
+async function vacuum() {
+  await axios.post(`/databases/${db.value}/vacuum`)
+  await load()
+}
 </script>

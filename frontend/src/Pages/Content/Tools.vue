@@ -1,33 +1,33 @@
 <template>
   <div class="space-y-5">
-    <section class="hero bg-base-200 rounded-box border border-base-300 py-6">
+    <section class="hero bg-muted rounded-box border border-border py-6">
       <div class="hero-content w-full max-w-none px-6">
         <div class="flex items-center gap-4">
-          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-content"><Wrench class="size-5" /></div>
-          <div><h1 class="text-2xl font-bold">Content Tools</h1><p class="text-sm text-base-content/60">Webhook, import/export, trash, dan revisi</p></div>
+          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-foreground"><Wrench class="size-5" /></div>
+          <div><h1 class="text-2xl font-bold">Content Tools</h1><p class="text-sm text-foreground">Webhook, import/export, trash, dan revisi</p></div>
         </div>
       </div>
     </section>
 
-    <div role="tablist" class="tabs tabs-box bg-base-200 border border-base-300 w-fit">
+    <div role="tablist" class="tabs tabs-box bg-muted border border-border w-fit">
       <button role="tab" class="tab" :class="{'tab-active':tab==='webhooks'}" @click="tab='webhooks'">Webhook</button>
       <button role="tab" class="tab" :class="{'tab-active':tab==='import'}" @click="tab='import'">Import / Export</button>
       <button role="tab" class="tab" :class="{'tab-active':tab==='trash'}" @click="tab='trash'">Trash</button>
       <button role="tab" class="tab" :class="{'tab-active':tab==='revisions'}" @click="tab='revisions'">Revisi</button>
     </div>
 
-    <section v-if="tab==='webhooks'" class="card card-bordered bg-base-200">
+    <section v-if="tab==='webhooks'" class="card card-bordered bg-muted">
       <div class="card-body">
         <div class="flex justify-between"><h2 class="card-title text-base">Webhook</h2><button class="btn btn-primary btn-sm" @click="saveHook"><Plus class="size-4" /> Tambah</button></div>
         <div class="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-4">
           <ul class="menu w-full">
             <li v-for="h in hooks" :key="h._id">
               <div class="flex items-center gap-3"><span class="size-2 rounded-full" :class="h.active?'bg-success':'bg-base-content/30'"></span>
-                <div class="min-w-0 flex-1"><div class="truncate text-sm">{{ h.name }}</div><div class="font-mono text-xs text-base-content/60 truncate">{{ h.url }}</div><div class="text-xs text-base-content/50">{{ (h.events||[]).join(', ')||'*' }}</div></div>
-                <button class="btn btn-ghost btn-xs" @click="testHook(h)">Test</button><button class="btn btn-ghost btn-xs text-error" @click="deleteHook(h)"><Trash2 class="size-3" /></button>
+                <div class="min-w-0 flex-1"><div class="truncate text-sm">{{ h.name }}</div><div class="font-mono text-xs text-foreground truncate">{{ h.url }}</div><div class="text-xs text-foreground">{{ (h.events||[]).join(', ')||'*' }}</div></div>
+                <button class="btn btn-ghost btn-xs" @click="testHook(h)">Test</button><button class="btn btn-ghost btn-xs text-destructive" @click="deleteHook(h)"><Trash2 class="size-3" /></button>
               </div>
             </li>
-            <li v-if="!hooks.length"><span class="text-base-content/50 text-xs">Belum ada webhook.</span></li>
+            <li v-if="!hooks.length"><span class="text-foreground text-xs">Belum ada webhook.</span></li>
           </ul>
           <div class="space-y-2">
             <fieldset class="fieldset"><legend class="fieldset-legend">Nama</legend><input class="input w-full" v-model="hookForm.name" /></fieldset>
@@ -41,14 +41,14 @@
     </section>
 
     <div v-else-if="tab==='import'" class="grid lg:grid-cols-2 gap-4">
-      <section class="card card-bordered bg-base-200"><div class="card-body">
+      <section class="card card-bordered bg-muted"><div class="card-body">
         <h2 class="card-title text-base">Export</h2>
         <fieldset class="fieldset"><legend class="fieldset-legend">Database</legend><select class="select w-full" v-model="dbName"><option v-for="d in dbs" :key="d">{{ d }}</option></select></fieldset>
         <fieldset class="fieldset"><legend class="fieldset-legend">Collection</legend><select class="select w-full" v-model="colName"><option v-for="c in collections" :key="c">{{ c }}</option></select></fieldset>
         <button class="btn btn-primary btn-sm" @click="doExport"><Download class="size-4" /> Download JSON</button>
         <textarea v-if="exportJson" class="textarea w-full font-mono text-xs" rows="10" readonly v-model="exportJson"></textarea>
       </div></section>
-      <section class="card card-bordered bg-base-200"><div class="card-body">
+      <section class="card card-bordered bg-muted"><div class="card-body">
         <h2 class="card-title text-base">Import</h2>
         <fieldset class="fieldset"><legend class="fieldset-legend">Database</legend><select class="select w-full" v-model="impDb"><option v-for="d in dbs" :key="d">{{ d }}</option></select></fieldset>
         <fieldset class="fieldset"><legend class="fieldset-legend">Collection</legend><input class="input w-full" v-model="impCol" /></fieldset>
@@ -58,19 +58,19 @@
       </div></section>
     </div>
 
-    <section v-else-if="tab==='trash'" class="card card-bordered bg-base-200"><div class="card-body">
+    <section v-else-if="tab==='trash'" class="card card-bordered bg-muted"><div class="card-body">
       <div class="flex flex-wrap gap-3 items-end">
         <fieldset class="fieldset"><legend class="fieldset-legend">Database</legend><select class="select select-sm" v-model="dbName"><option v-for="d in dbs" :key="d">{{ d }}</option></select></fieldset>
         <fieldset class="fieldset"><legend class="fieldset-legend">Collection</legend><select class="select select-sm" v-model="colName"><option v-for="c in collections" :key="c">{{ c }}</option></select></fieldset>
         <button class="btn btn-ghost btn-sm" @click="loadTrash">Muat</button>
       </div>
       <ul class="menu w-full mt-3">
-        <li v-for="d in trash" :key="d._id"><div class="flex items-center gap-3"><span class="truncate flex-1">{{ d.title||d.name||d._id }}</span><span class="text-xs text-base-content/50">{{ d.deleted_at||'' }}</span><button class="btn btn-ghost btn-xs text-success" @click="restoreTrash(d)">Pulihkan</button><button class="btn btn-ghost btn-xs text-error" @click="forceDelete(d)">Hapus permanen</button></div></li>
-        <li v-if="!trash.length"><span class="text-base-content/50 text-xs">Tidak ada dokumen terhapus.</span></li>
+        <li v-for="d in trash" :key="d._id"><div class="flex items-center gap-3"><span class="truncate flex-1">{{ d.title||d.name||d._id }}</span><span class="text-xs text-foreground">{{ d.deleted_at||'' }}</span><button class="btn btn-ghost btn-xs text-success" @click="restoreTrash(d)">Pulihkan</button><button class="btn btn-ghost btn-xs text-destructive" @click="forceDelete(d)">Hapus permanen</button></div></li>
+        <li v-if="!trash.length"><span class="text-foreground text-xs">Tidak ada dokumen terhapus.</span></li>
       </ul>
     </div></section>
 
-    <section v-else class="card card-bordered bg-base-200"><div class="card-body">
+    <section v-else class="card card-bordered bg-muted"><div class="card-body">
       <div class="flex flex-wrap gap-3 items-end">
         <fieldset class="fieldset"><legend class="fieldset-legend">Database</legend><select class="select select-sm" v-model="dbName"><option v-for="d in dbs" :key="d">{{ d }}</option></select></fieldset>
         <fieldset class="fieldset"><legend class="fieldset-legend">Collection</legend><select class="select select-sm" v-model="colName"><option v-for="c in collections" :key="c">{{ c }}</option></select></fieldset>
@@ -78,8 +78,8 @@
         <button class="btn btn-ghost btn-sm" @click="loadRevisions">Muat</button>
       </div>
       <ul class="menu w-full mt-3">
-        <li v-for="r in revisions" :key="r._id"><div class="flex items-center gap-3"><span class="badge badge-primary badge-sm">v{{ r.revision }}</span><span class="badge badge-ghost badge-xs">{{ r.action }}</span><span class="text-xs text-base-content/60 flex-1">{{ r.note||'—' }} · {{ r.created_at }}</span><button class="btn btn-ghost btn-xs text-success" @click="restoreRevision(r)">Pulihkan</button></div></li>
-        <li v-if="!revisions.length"><span class="text-base-content/50 text-xs">Belum ada revisi.</span></li>
+        <li v-for="r in revisions" :key="r._id"><div class="flex items-center gap-3"><span class="badge badge-primary badge-sm">v{{ r.revision }}</span><span class="badge badge-ghost badge-xs">{{ r.action }}</span><span class="text-xs text-foreground flex-1">{{ r.note||'—' }} · {{ r.created_at }}</span><button class="btn btn-ghost btn-xs text-success" @click="restoreRevision(r)">Pulihkan</button></div></li>
+        <li v-if="!revisions.length"><span class="text-foreground text-xs">Belum ada revisi.</span></li>
       </ul>
     </div></section>
   </div>

@@ -1,7 +1,7 @@
 import './app.css'
 import { createApp, h } from 'vue'
 import { createInertiaApp } from '@inertiajs/vue3'
-import AppLayout from '@/Layouts/AppLayout.vue'
+import AppShell from '@/Layouts/AppShell.vue'
 import { registerUi } from '@/Components/UI'
 
 createInertiaApp({
@@ -9,7 +9,7 @@ createInertiaApp({
     const pages = import.meta.glob('./Pages/**/*.vue', { eager: true })
     const page = pages[`./Pages/${name}.vue`]
     if (!page) throw new Error(`Page not found: ${name}`)
-    page.default.layout = page.default.layout || AppLayout
+    page.default.layout = page.default.layout || AppShell
     return page
   },
   setup({ el, App, props, plugin }) {

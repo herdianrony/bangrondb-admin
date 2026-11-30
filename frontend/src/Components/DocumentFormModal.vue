@@ -7,13 +7,13 @@
         @keydown.escape="close"
       >
         <!-- Backdrop -->
-        <div class="fixed inset-0 bg-base-100/80 backdrop-blur-sm" @click="close"></div>
+        <div class="fixed inset-0 bg-card backdrop-blur-sm" @click="close"></div>
 
         <!-- Panel -->
         <div class="relative w-full max-w-2xl my-8 mx-4">
           <div class="card !p-0 overflow-hidden">
             <!-- ═══ Header ═══ -->
-            <div class="px-6 py-5 border-b border-base-300/40 flex items-center justify-between bg-base-200">
+            <div class="px-6 py-5 border-b border-border flex items-center justify-between bg-muted">
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl grid place-items-center"
                      :class="isEdit ? 'bg-warning border border-warning' : 'bg-success border border-success'">
@@ -21,9 +21,9 @@
                     :class="isEdit ? 'text-warning' : 'text-success'" />
                 </div>
                 <div>
-                  <h3 class="font-bold text-base-content text-base">{{ isEdit ? 'Edit Document' : 'New Document' }}</h3>
-                  <p class="text-xs text-base-content/55 mt-0.5">
-                    <span class="font-mono text-base-content/70">{{ db }}.{{ collection }}</span>
+                  <h3 class="font-bold text-foreground text-base">{{ isEdit ? 'Edit Document' : 'New Document' }}</h3>
+                  <p class="text-xs text-foreground mt-0.5">
+                    <span class="font-mono text-foreground">{{ db }}.{{ collection }}</span>
                     <span v-if="Object.keys(schema).length" class="ml-2">
                       {{ Object.keys(schema).length }} fields
                     </span>
@@ -33,17 +33,17 @@
               </div>
               <div class="flex items-center gap-2">
                 <!-- View toggle -->
-                <div class="flex items-center bg-base-200 border border-base-300/40 rounded-lg p-0.5">
+                <div class="flex items-center bg-muted border border-border rounded-lg p-0.5">
                   <button
                     class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all"
-                    :class="!useRaw ? 'bg-primary text-primary' : 'text-base-content/55 hover:text-base-content'"
+                    :class="!useRaw ? 'bg-primary text-primary' : 'text-foreground hover:text-foreground'"
                     @click="useRaw = false"
                   >
                     <LayoutGrid class="w-3.5 h-3.5" /> Form
                   </button>
                   <button
                     class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all"
-                    :class="useRaw ? 'bg-primary text-primary' : 'text-base-content/55 hover:text-base-content'"
+                    :class="useRaw ? 'bg-primary text-primary' : 'text-foreground hover:text-foreground'"
                     @click="useRaw = true"
                   >
                     <FileJson class="w-3.5 h-3.5" /> JSON
@@ -70,8 +70,8 @@
               <!-- JSON Mode or No Schema -->
               <div v-else>
                 <div class="flex items-center justify-between mb-2">
-                  <label class="block text-xs font-medium text-base-content/60 mb-1.5 mb-0">JSON Document</label>
-                  <button class="text-xs text-base-content/55 hover:text-base-content flex items-center gap-1 transition-colors" @click="formatJson">
+                  <label class="block text-xs font-medium text-foreground mb-1.5 mb-0">JSON Document</label>
+                  <button class="text-xs text-foreground hover:text-foreground flex items-center gap-1 transition-colors" @click="formatJson">
                     <AlignLeft class="w-3 h-3" /> Format
                   </button>
                 </div>
@@ -82,7 +82,7 @@
                   placeholder='{"key": "value"}'
                   spellcheck="false"
                 ></textarea>
-                <p class="text-xs text-base-content/50 mt-1.5">
+                <p class="text-xs text-foreground mt-1.5">
                   <AlertTriangle class="w-3 h-3 inline mr-1 -mt-0.5" />
                   Pastikan JSON valid sebelum menyimpan
                 </p>
@@ -90,15 +90,15 @@
 
               <!-- Error -->
               <Transition name="fade">
-                <div v-if="error" class="flex items-start gap-2.5 bg-error/10 border border-red-900/50 rounded-xl p-3.5">
-                  <AlertCircle class="w-4 h-4 text-error flex-shrink-0 mt-0.5" />
-                  <p class="text-error text-sm leading-relaxed">{{ error }}</p>
+                <div v-if="error" class="flex items-start gap-2.5 bg-destructive/10 border border-red-900/50 rounded-xl p-3.5">
+                  <AlertCircle class="w-4 h-4 text-destructive flex-shrink-0 mt-0.5" />
+                  <p class="text-destructive text-sm leading-relaxed">{{ error }}</p>
                 </div>
               </Transition>
             </div>
 
             <!-- ═══ Footer ═══ -->
-            <div class="px-6 py-4 border-t border-base-300/40 flex items-center justify-between bg-base-200/50">
+            <div class="px-6 py-4 border-t border-border flex items-center justify-between bg-muted">
               <div class="flex items-center gap-3">
                 <button class="btn btn-ghost btn-sm" @click="validateServer()">
                   <ShieldCheck class="w-3.5 h-3.5" />

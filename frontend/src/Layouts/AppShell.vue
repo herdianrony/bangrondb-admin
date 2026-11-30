@@ -1,15 +1,15 @@
 <template>
-  <div class="min-h-screen bg-base-200 text-base-content antialiased">
+  <div class="min-h-screen bg-muted text-foreground antialiased">
     <!-- Sidebar -->
-    <aside class="fixed left-0 top-0 h-screen w-64 bg-base-200/95 backdrop-blur-xl border-r border-base-300/40 z-40 hidden lg:flex flex-col">
+    <aside class="fixed left-0 top-0 h-screen w-64 bg-muted backdrop-blur-xl border-r border-border z-40 hidden lg:flex flex-col">
       <!-- Brand -->
-      <div class="h-14 px-4 flex items-center gap-3 border-b border-base-300/40 flex-shrink-0">
+      <div class="h-14 px-4 flex items-center gap-3 border-b border-border flex-shrink-0">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-primary to-secondary grid place-items-center shadow-lg shadow-primary/20">
-          <Box :size="16" class="text-base-content"/>
+          <Box :size="16" class="text-foreground"/>
         </div>
         <div class="min-w-0">
-          <div class="font-semibold text-[14px] text-base-content tracking-tight">Bangron Studio</div>
-          <div class="text-xs text-base-content/55 -mt-0.5">v2.3 • RBAC</div>
+          <div class="font-semibold text-[14px] text-foreground tracking-tight">Bangron Studio</div>
+          <div class="text-xs text-foreground -mt-0.5">v2.3 • RBAC</div>
         </div>
       </div>
 
@@ -28,24 +28,24 @@
         <div>
           <div class="flex items-center justify-between pr-2">
             <div class="nav-section">Content</div>
-            <button v-if="can('create')" @click="openCreateDb" class="text-base-content/55 hover:text-primary"><Plus :size="13"/></button>
+            <button v-if="can('create')" @click="openCreateDb" class="text-foreground hover:text-primary"><Plus :size="13"/></button>
           </div>
           <div class="space-y-1">
-            <div v-if="databases.length===0" class="px-3 py-2 text-xs text-base-content/50">no databases</div>
+            <div v-if="databases.length===0" class="px-3 py-2 text-xs text-foreground">no databases</div>
             <div v-for="db in databases" :key="db.name">
               <a :href="`/databases/${db.name}`"
                  :class="[navCls(`/databases/${db.name}`),'justify-between']"
                  @click.prevent="toggleDb(db.name)">
                 <span class="flex items-center gap-2 truncate"><Database :size="14"/> {{ db.name }}</span>
-                <ChevronRight :size="12" :class="['text-base-content/50 transition', expandedDbs.has(db.name)?'rotate-90':'']"/>
+                <ChevronRight :size="12" :class="['text-foreground transition', expandedDbs.has(db.name)?'rotate-90':'']"/>
               </a>
-              <div v-if="expandedDbs.has(db.name)" class="ml-4 pl-3 border-l border-base-300/40 space-y-0.5 my-1">
+              <div v-if="expandedDbs.has(db.name)" class="ml-4 pl-3 border-l border-border space-y-0.5 my-1">
                 <a v-for="c in db.collections" :key="c"
                    :href="`/databases/${db.name}/collections/${c}`"
                    :class="['!text-sm !py-1.5', isColActive(db.name,c)?'!bg-primary !text-primary':'']">
                   <FileText :size="13"/> {{ c }}
                 </a>
-                <div v-if="db.collections?.length===0" class="text-xs text-base-content/50 px-2 py-1">empty</div>
+                <div v-if="db.collections?.length===0" class="text-xs text-foreground px-2 py-1">empty</div>
               </div>
             </div>
           </div>
@@ -88,16 +88,16 @@
       </div>
 
       <!-- User pill footer -->
-      <div class="p-3 border-t border-base-300/40 bg-base-100/50">
+      <div class="p-3 border-t border-border bg-card">
         <div v-if="authUser" class="flex items-center gap-2 text-xs">
-          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-secondary grid place-items-center text-xs font-bold text-base-content">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-secondary grid place-items-center text-xs font-bold text-foreground">
             {{ (authUser.username||'U').slice(0,2).toUpperCase() }}
           </div>
           <div class="min-w-0 flex-1">
-            <div class="text-base-content truncate text-sm">{{ authUser.username }}</div>
-            <div class="text-xs text-base-content/70">{{ authUser.role || userRole }} • session</div>
+            <div class="text-foreground truncate text-sm">{{ authUser.username }}</div>
+            <div class="text-xs text-foreground">{{ authUser.role || userRole }} • session</div>
           </div>
-          <button @click="doLogout" class="text-base-content/55 hover:text-error" title="Logout">
+          <button @click="doLogout" class="text-foreground hover:text-destructive" title="Logout">
             <LogOut :size="14"/>
           </button>
         </div>
@@ -108,24 +108,24 @@
     <!-- Main -->
     <div class="lg:pl-64 min-h-screen flex flex-col">
       <!-- Topbar -->
-      <header class="h-14 sticky top-0 z-30 bg-base-200/85 backdrop-blur-xl border-b border-base-300/40 flex items-center px-4 lg:px-6 gap-4">
-        <button class="lg:hidden p-2 -ml-2 text-base-content/70" @click="mobileOpen=true"><Menu :size="18"/></button>
+      <header class="h-14 sticky top-0 z-30 bg-muted backdrop-blur-xl border-b border-border flex items-center px-4 lg:px-6 gap-4">
+        <button class="lg:hidden p-2 -ml-2 text-foreground" @click="mobileOpen=true"><Menu :size="18"/></button>
         
         <!-- breadcrumbs -->
-        <nav class="text-sm text-base-content/70 hidden sm:flex items-center gap-1.5">
-          <a href="/" class="hover:text-base-content">Home</a>
-          <span class="text-base-content/50">/</span>
-          <span class="text-base-content">{{ breadcrumb }}</span>
+        <nav class="text-sm text-foreground hidden sm:flex items-center gap-1.5">
+          <a href="/" class="hover:text-foreground">Home</a>
+          <span class="text-foreground">/</span>
+          <span class="text-foreground">{{ breadcrumb }}</span>
         </nav>
 
         <div class="flex-1"></div>
 
         <!-- search -->
-        <button class="hidden md:flex items-center gap-2 bg-base-200 border border-base-300/40 rounded-xl px-3 py-1.5 text-sm text-base-content/70 hover:border-base-300/60 w-72"
+        <button class="hidden md:flex items-center gap-2 bg-muted border border-border rounded-xl px-3 py-1.5 text-sm text-foreground hover:border-border w-72"
           @click="openCommand=true">
           <Search :size="14"/> 
           <span class="flex-1 text-left">Search collections, docs…</span>
-          <kbd class="text-xs bg-base-300/30 px-1.5 py-0.5 rounded border border-base-300/50">⌘K</kbd>
+          <kbd class="text-xs bg-accent px-1.5 py-0.5 rounded border border-border">⌘K</kbd>
         </button>
 
         <!-- API key indicator -->
@@ -138,22 +138,22 @@
         <!-- user menu -->
         <div class="relative" v-if="authUser">
           <button @click="userMenu=!userMenu" class="flex items-center gap-2 hover:opacity-90">
-            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-secondary grid place-items-center text-xs font-bold text-base-content">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-secondary grid place-items-center text-xs font-bold text-foreground">
               {{ (authUser.username||'U').slice(0,1).toUpperCase() }}
             </div>
-            <ChevronDown :size="12" class="text-base-content/55 hidden sm:block"/>
+            <ChevronDown :size="12" class="text-foreground hidden sm:block"/>
           </button>
           <div v-if="userMenu" @click.outside="userMenu=false"
-            class="absolute right-0 mt-2 w-56 bg-base-200 border border-base-300/40 rounded-2xl shadow-2xl overflow-hidden text-sm z-50">
-            <div class="px-3 py-2.5 border-b border-base-300/40">
-              <div class="text-base-content font-medium">{{ authUser.name || authUser.username }}</div>
-              <div class="text-xs text-base-content/70">{{ authUser.email || '' }}</div>
+            class="absolute right-0 mt-2 w-56 bg-muted border border-border rounded-2xl shadow-2xl overflow-hidden text-sm z-50">
+            <div class="px-3 py-2.5 border-b border-border">
+              <div class="text-foreground font-medium">{{ authUser.name || authUser.username }}</div>
+              <div class="text-xs text-foreground">{{ authUser.email || '' }}</div>
               <div class="text-xs text-primary mt-1">role: {{ userRole }} • single relation</div>
             </div>
-            <a href="/tokens" class="block px-3 py-2 hover:bg-base-300/20">🔐 API Keys & Tokens</a>
-            <a href="/users" v-if="['admin','superadmin'].includes(userRole)" class="block px-3 py-2 hover:bg-base-300/20">👥 User Management</a>
-            <div class="border-t border-base-300/40"></div>
-            <button @click="doLogout" class="w-full text-left px-3 py-2 hover:bg-error/10 text-error">Sign out</button>
+            <a href="/tokens" class="block px-3 py-2 hover:bg-accent">🔐 API Keys & Tokens</a>
+            <a href="/users" v-if="['admin','superadmin'].includes(userRole)" class="block px-3 py-2 hover:bg-accent">👥 User Management</a>
+            <div class="border-t border-border"></div>
+            <button @click="doLogout" class="w-full text-left px-3 py-2 hover:bg-destructive/10 text-destructive">Sign out</button>
           </div>
         </div>
         <a v-else href="/auth/login" class="btn-sm">Sign in</a>
@@ -165,25 +165,25 @@
       </main>
 
       <!-- Footer -->
-      <footer class="border-t border-base-300/40 px-6 py-3 text-xs text-base-content/50 flex justify-between">
+      <footer class="border-t border-border px-6 py-3 text-xs text-foreground flex justify-between">
         <span>Bangron Studio v2.3 Clarity • RBAC user→role→resource→action</span>
-        <span>Auth: <b class="text-success" v-if="authUser">session</b><b v-else class="text-base-content/55">guest</b> • {{ userRole }}</span>
+        <span>Auth: <b class="text-success" v-if="authUser">session</b><b v-else class="text-foreground">guest</b> • {{ userRole }}</span>
       </footer>
     </div>
 
     <!-- Mobile drawer -->
     <div v-if="mobileOpen" class="fixed inset-0 z-50 lg:hidden">
-      <div class="absolute inset-0 bg-base-100/80" @click="mobileOpen=false"></div>
-      <div class="absolute left-0 top-0 h-full w-72 bg-base-200 border-r border-base-300/40 overflow-y-auto">
+      <div class="absolute inset-0 bg-card" @click="mobileOpen=false"></div>
+      <div class="absolute left-0 top-0 h-full w-72 bg-muted border-r border-border overflow-y-auto">
         <!-- duplicate nav simplified -->
         <div class="p-4">
           <div class="flex items-center justify-between mb-4">
-            <b class="text-base-content">Bangron Studio</b>
+            <b class="text-foreground">Bangron Studio</b>
             <button @click="mobileOpen=false"><X :size="18"/></button>
           </div>
           <nav class="space-y-1 text-sm">
             <a v-for="n in [...accessNav, ...editorNav, ...adminNav]" :key="n.href" :href="n.href"
-               class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-base-300/20">
+               class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-accent">
               <component :is="n.icon" :size="15"/> {{ n.label }}
             </a>
           </nav>
@@ -194,26 +194,26 @@
     <!-- Command palette ⌘K -->
     <div v-if="openCommand" class="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm flex items-start justify-center pt-[20vh] p-4"
          @click.self="openCommand=false">
-      <div class="w-full max-w-lg bg-base-200 border border-base-300/40 rounded-2xl shadow-2xl overflow-hidden">
-        <div class="flex items-center px-4 border-b border-base-300/40">
-          <Search :size="16" class="text-base-content/55 mr-2"/>
+      <div class="w-full max-w-lg bg-muted border border-border rounded-2xl shadow-2xl overflow-hidden">
+        <div class="flex items-center px-4 border-b border-border">
+          <Search :size="16" class="text-foreground mr-2"/>
           <input ref="cmdInput" v-model="cmdQ" placeholder="Go to users, roles, database, collection…"
-            class="flex-1 bg-transparent py-3 outline-none text-base-content placeholder-base-content/40"/>
-          <kbd class="text-xs text-base-content/55">ESC</kbd>
+            class="flex-1 bg-transparent py-3 outline-none text-foreground placeholder-base-content/40"/>
+          <kbd class="text-xs text-foreground">ESC</kbd>
         </div>
         <div class="max-h-80 overflow-auto py-1 text-sm">
           <button v-for="r in cmdResults" :key="r.href"
             @click="go(r.href)"
-            class="w-full text-left px-4 py-2.5 hover:bg-base-300/20 flex items-center gap-3">
-            <component :is="r.icon" :size="15" class="text-base-content/70"/>
+            class="w-full text-left px-4 py-2.5 hover:bg-accent flex items-center gap-3">
+            <component :is="r.icon" :size="15" class="text-foreground"/>
             <div>
-              <div class="text-base-content">{{ r.label }}</div>
-              <div class="text-xs text-base-content/55">{{ r.desc }}</div>
+              <div class="text-foreground">{{ r.label }}</div>
+              <div class="text-xs text-foreground">{{ r.desc }}</div>
             </div>
-            <span class="ml-auto text-xs text-base-content/50">{{ r.shortcut }}</span>
+            <span class="ml-auto text-xs text-foreground">{{ r.shortcut }}</span>
           </button>
         </div>
-        <div class="px-4 py-2 text-xs text-base-content/55 border-t border-base-300/40">
+        <div class="px-4 py-2 text-xs text-foreground border-t border-border">
           Navigate by role • {{ userRole }} • {{ filteredNavCount }} items accessible
         </div>
       </div>

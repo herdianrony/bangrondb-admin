@@ -1,11 +1,11 @@
 <template>
-  <div class="rounded-box border border-base-300 bg-base-200 overflow-hidden">
+  <div class="rounded-box border border-border bg-muted overflow-hidden">
     <!-- ── Table Scroll Area ── -->
     <div class="overflow-x-auto" ref="scrollRef">
       <table class="table table-sm w-full" :style="{ minWidth: tableMinWidth }">
         <!-- ═══ Header ═══ -->
         <thead>
-          <tr class="border-b border-base-300">
+          <tr class="border-b border-border">
             <!-- Checkbox -->
             <th v-if="selectable" class="w-10 text-center">
               <div class="flex items-center gap-1 whitespace-nowrap">
@@ -25,15 +25,15 @@
               <div class="flex items-center gap-1 whitespace-nowrap"></div>
             </th>
             <!-- # -->
-            <th class="w-10 text-xs tabular-nums text-base-content/50">
-              <div class="flex items-center gap-1 whitespace-nowrap text-base-content/50">#</div>
+            <th class="w-10 text-xs tabular-nums text-foreground">
+              <div class="flex items-center gap-1 whitespace-nowrap text-foreground">#</div>
             </th>
             <!-- Data columns -->
             <th
               v-for="col in visibleColumns"
               :key="col.field"
               class="dt-col"
-              :class="{ 'cursor-pointer hover:bg-base-300/20': col.sortable }"
+              :class="{ 'cursor-pointer hover:bg-accent': col.sortable }"
               :style="colWidthStyle(col)"
               @click="col.sortable && toggleSort(col.field)"
             >
@@ -42,7 +42,7 @@
                 <span v-if="col.sortable" class="inline-flex">
                   <ChevronUp v-if="sortField === col.field && sortDir === 1" class="w-3.5 h-3.5 text-primary" />
                   <ChevronDown v-else-if="sortField === col.field && sortDir === -1" class="w-3.5 h-3.5 text-primary" />
-                  <ChevronsUpDown v-else class="w-3 h-3 text-base-content/50" />
+                  <ChevronsUpDown v-else class="w-3 h-3 text-foreground" />
                 </span>
                 <span class="badge badge-ghost badge-xs uppercase ml-1">{{ shortType(col.type) }}</span>
               </div>
@@ -54,10 +54,10 @@
           </tr>
 
           <!-- ═══ Filter Row ═══ -->
-          <tr v-if="showFilterRow" class="bg-base-300/30">
+          <tr v-if="showFilterRow" class="bg-accent">
             <td v-if="selectable" class="w-10 text-center">
               <div class="flex items-center justify-center">
-                <Filter class="w-3 h-3 text-base-content/50" />
+                <Filter class="w-3 h-3 text-foreground" />
               </div>
             </td>
             <td v-if="expandable"></td>
@@ -74,11 +74,11 @@
                 :placeholder="col.label"
                 class="input input-xs w-full"
               />
-              <span v-else class="text-base-content/45 text-xs">--</span>
+              <span v-else class="text-foreground text-xs">--</span>
             </td>
             <td class="text-right px-2 py-1.5">
               <button class="text-xs text-primary hover:text-primary font-medium" @click="$emit('apply-filters', localFilters)">Apply</button>
-              <button class="text-xs text-base-content/55 hover:text-base-content/70 ml-2" @click="clearFilters">Clear</button>
+              <button class="text-xs text-foreground hover:text-foreground ml-2" @click="clearFilters">Clear</button>
             </td>
           </tr>
         </thead>
@@ -87,7 +87,7 @@
         <tbody>
           <!-- Loading skeleton -->
           <template v-if="loading">
-            <tr v-for="n in skeletonRows" :key="'sk-' + n" class="border-b border-base-300/40 hover:bg-base-300/20 animate-pulse">
+            <tr v-for="n in skeletonRows" :key="'sk-' + n" class="border-b border-border hover:bg-accent animate-pulse">
               <td v-if="selectable" class="w-10 text-center">
                 <div class="skeleton w-4 h-4 rounded"></div>
               </td>
@@ -105,8 +105,8 @@
             <tr
               v-for="(row, rowIdx) in data"
               :key="row._id"
-              class="border-b border-base-300/40 hover:bg-base-300/20"
-              :class="{ 'bg-primary/10': isSelected(row._id), 'bg-base-300/20': expandedId === row._id, 'bg-base-300/30': editingCell?.id === row._id, }"
+              class="border-b border-border hover:bg-accent"
+              :class="{ 'bg-primary/10': isSelected(row._id), 'bg-accent': expandedId === row._id, 'bg-accent': editingCell?.id === row._id, }"
             >
               <!-- Checkbox -->
               <td v-if="selectable" class="w-10 text-center">
@@ -131,7 +131,7 @@
                 </button>
               </td>
               <!-- Row number -->
-              <td class="w-10 text-xs tabular-nums text-base-content/50 text-base-content/50 text-xs tabular-nums">
+              <td class="w-10 text-xs tabular-nums text-foreground text-foreground text-xs tabular-nums">
                 {{ offset + rowIdx + 1 }}
               </td>
               <!-- Data cells -->
@@ -197,7 +197,7 @@
                       <span class="text-sm">
                         {{ getRelationDisplay(col, row[col.field]) || '--' }}
                       </span>
-                      <span class="font-mono text-xs text-base-content/50">{{ truncate(String(row[col.field] ?? ''), 12) }}</span>
+                      <span class="font-mono text-xs text-foreground">{{ truncate(String(row[col.field] ?? ''), 12) }}</span>
                     </div>
                   </template>
                   <!-- Enum badge -->
@@ -219,21 +219,21 @@
                   </template>
                   <!-- Boolean -->
                   <template v-else-if="col.type === 'bool' || col.type === 'boolean'">
-                    <span class="inline-flex rounded-field bg-base-300/60 p-1" :class="row[col.field] ? 'text-success' : 'text-base-content/40'">
+                    <span class="inline-flex rounded-field bg-accent p-1" :class="row[col.field] ? 'text-success' : 'text-foreground'">
                       <component :is="row[col.field] ? Check : X" class="w-3.5 h-3.5" />
                     </span>
                   </template>
                   <!-- Array count -->
                   <template v-else-if="Array.isArray(row[col.field])">
-                    <span class="text-base-content/70 text-xs font-mono">[{{ row[col.field].length }}]</span>
+                    <span class="text-foreground text-xs font-mono">[{{ row[col.field].length }}]</span>
                   </template>
                   <!-- Object indicator -->
                   <template v-else-if="isObjectValue(row[col.field])">
-                    <span class="text-base-content/55 text-xs font-mono">{...}</span>
+                    <span class="text-foreground text-xs font-mono">{...}</span>
                   </template>
                   <!-- Date/DateTime -->
                   <template v-else-if="col.type === 'date' || col.type === 'datetime' || col.type === 'time'">
-                    <span class="text-xs tabular-nums text-base-content/70" :title="String(row[col.field] ?? '')">
+                    <span class="text-xs tabular-nums text-foreground" :title="String(row[col.field] ?? '')">
                       {{ formatDate(row[col.field]) }}
                     </span>
                   </template>
@@ -251,7 +251,7 @@
                     </span>
                   </template>
                   <!-- Edit hint on hover -->
-                  <span v-if="col.sortable && !col.readonly && !col.relation" class="hidden group-hover:inline-flex text-base-content/40">
+                  <span v-if="col.sortable && !col.readonly && !col.relation" class="hidden group-hover:inline-flex text-foreground">
                     <Pencil class="w-2.5 h-2.5" />
                   </span>
                 </template>
@@ -277,14 +277,14 @@
               v-if="expandable && expandedId === row._id"
               v-for="row in data.filter(r => r._id === expandedId)"
               :key="'exp-' + row._id"
-              class="bg-base-300/20"
+              class="bg-accent"
             >
               <td :colspan="totalCols" class="p-0">
                 <div class="p-4">
                   <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
-                      <FileJson class="w-4 h-4 text-base-content/55" />
-                      <span class="text-xs font-medium text-base-content/70">Document {{ row._id }}</span>
+                      <FileJson class="w-4 h-4 text-foreground" />
+                      <span class="text-xs font-medium text-foreground">Document {{ row._id }}</span>
                     </div>
                     <button class="btn btn-ghost btn-sm text-xs" @click="copyJson(row)">
                       <ClipboardCopy class="w-3 h-3 mr-1" /> Copy JSON
@@ -299,9 +299,9 @@
             <tr v-if="!data.length && !loading">
               <td :colspan="totalCols" class="text-center py-12">
                 <div class="flex flex-col items-center">
-                  <component :is="emptyIcon" class="w-10 h-10 text-base-content/50 mb-3" />
-                  <div class="text-base-content/70 font-medium mb-1">{{ emptyTitle }}</div>
-                  <div class="text-base-content/50 text-xs">{{ emptySubtitle }}</div>
+                  <component :is="emptyIcon" class="w-10 h-10 text-foreground mb-3" />
+                  <div class="text-foreground font-medium mb-1">{{ emptyTitle }}</div>
+                  <div class="text-foreground text-xs">{{ emptySubtitle }}</div>
                 </div>
               </td>
             </tr>
@@ -311,16 +311,16 @@
     </div>
 
     <!-- ═══ Pagination Footer ═══ -->
-    <div v-if="!loading" class="flex flex-wrap items-center justify-between gap-3 border-t border-base-300 p-3">
+    <div v-if="!loading" class="flex flex-wrap items-center justify-between gap-3 border-t border-border p-3">
       <div class="flex items-center gap-3">
         <!-- Selection info -->
         <div v-if="selectable && selectedIds.size" class="flex items-center gap-2">
           <span class="text-xs text-primary font-medium">{{ selectedIds.size }} selected</span>
           <slot name="bulk-actions" :ids="[...selectedIds]" :clear="clearSelection" />
         </div>
-        <div v-else class="text-xs text-base-content/55">
+        <div v-else class="text-xs text-foreground">
           <template v-if="total > 0">
-            <span class="text-base-content/70 font-medium">{{ total }}</span> records
+            <span class="text-foreground font-medium">{{ total }}</span> records
           </template>
         </div>
       </div>
@@ -349,7 +349,7 @@
           </button>
 
           <template v-for="p in pageNumbers" :key="p">
-            <span v-if="p === '...'" class="px-2 text-base-content/50">...</span>
+            <span v-if="p === '...'" class="px-2 text-foreground">...</span>
             <button
               v-else
               class="join-item btn btn-sm btn-square btn-sm"
@@ -370,7 +370,7 @@
         </div>
 
         <!-- Jump to page -->
-        <div class="hidden sm:flex items-center gap-1.5 text-xs text-base-content/55">
+        <div class="hidden sm:flex items-center gap-1.5 text-xs text-foreground">
           <span>Go to</span>
           <input
             type="number"
@@ -599,13 +599,13 @@ function getRelationDisplay(col, id) {
 function badgeClass(col, value) {
   const color = col.colorMap?.[value] || 'slate'
   const map = {
-    gray: 'bg-slate-700/80 text-base-content',
+    gray: 'bg-slate-700/80 text-foreground',
     blue: 'bg-blue-900/80 text-blue-200',
     green: 'bg-emerald-900/80 text-emerald-200',
     amber: 'bg-amber-900/80 text-amber-200',
-    red: 'bg-error/10 text-red-200',
+    red: 'bg-destructive/10 text-red-200',
     violet: 'bg-violet-900/80 text-secondary',
-    slate: 'bg-base-300/30/80 text-base-content',
+    slate: 'bg-accent/80 text-foreground',
   }
   return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ' + (map[color] || map.slate)
 }

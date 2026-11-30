@@ -1,24 +1,10 @@
-<template>
-  <button
-    :type="type"
-    :disabled="disabled || loading"
-    :class="classes"
-    @click="$emit('click', $event)"
-  >
-    <span v-if="loading" class="loading loading-spinner loading-sm"></span>
-    <component v-if="icon && !loading" :is="icon" :size="iconSize" />
-    <slot />
-  </button>
-</template>
-
 <script setup>
 import { computed } from 'vue'
+import { Button } from '@/components/ui/button'
 
 const props = defineProps({
   variant: { type: String, default: 'primary' },
-  // primary | secondary | accent | info | success | warning | danger |
-  // ghost | link | outline | soft | subtle (legacy alias of link)
-  size: { type: String, default: 'md' }, // xs | sm | md | lg
+  size: { type: String, default: 'md' },
   disabled: Boolean,
   loading: Boolean,
   type: { type: String, default: 'button' },
@@ -27,28 +13,37 @@ const props = defineProps({
 })
 defineEmits(['click'])
 
-const sizes = { xs: 'btn-xs', sm: 'btn-sm', md: '', lg: 'btn-lg' }
 const variants = {
-  primary: 'btn-primary',
-  secondary: 'btn-secondary',
-  accent: 'btn-accent',
-  info: 'btn-info',
-  success: 'btn-success',
-  warning: 'btn-warning',
-  danger: 'btn-error',
-  ghost: 'btn-ghost',
-  link: 'btn-link',
-  outline: 'btn-outline',
-  soft: 'btn-soft',
-  subtle: 'btn-link',
+  primary: 'default',
+  secondary: 'secondary',
+  accent: 'secondary',
+  info: 'info',
+  success: 'success',
+  warning: 'warning',
+  danger: 'destructive',
+  ghost: 'ghost',
+  link: 'link',
+  outline: 'outline',
+  soft: 'secondary',
+  subtle: 'link',
 }
-const classes = computed(() => [
-  'btn',
-  sizes[props.size] ?? '',
-  variants[props.variant] ?? variants.primary,
-  props.block ? 'btn-block' : '',
-  props.loading ? 'btn-disabled' : '',
-].filter(Boolean).join(' '))
-
+const sizes = { xs: 'xs', sm: 'sm', md: 'default', lg: 'lg' }
+const shVariant = computed(() => variants[props.variant] ?? 'default')
+const shSize = computed(() => sizes[props.size] ?? 'default')
 const iconSize = computed(() => props.size === 'xs' ? 12 : props.size === 'sm' ? 14 : props.size === 'lg' ? 18 : 15)
 </script>
+
+<template>
+  <Button
+    :variant="shVariant"
+    :size="shSize"
+    :type="type"
+    :disabled="disabled || loading"
+    :class="block ? 'w-full' : ''"
+    @click="$emit('click', $event)"
+  >
+    <span v-if="loading" class="size-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
+    <component v-if="icon && !loading" :is="icon" :size="iconSize" />
+    <slot />
+  </Button>
+</template>

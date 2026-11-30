@@ -1,53 +1,68 @@
 <template>
   <div class="space-y-5">
-    <div class="card">
-      <div class="flex items-center gap-2 mb-3">
-        <Database :size="20" class="text-primary" />
-        <h2 class="font-bold text-lg">Query Builder</h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-3">
+    <UiPageHeader
+      title="Query Builder"
+      description="Run Mongo-style queries against any collection"
+      :icon="DatabaseIcon"
+    >
+      <template #actions>
+        <UiButton @click="run">
+          <PlayIcon :size="14" />
+          Run Query
+        </UiButton>
+      </template>
+    </UiPageHeader>
+
+    <UiCard :padding="false">
+      <div class="p-4 border-b border-border grid md:grid-cols-3 gap-3">
         <div>
-          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Database</label>
-          <input v-model="db" class="input" placeholder="app"/>
+          <div class="block text-xs font-medium text-foreground mb-1.5">Database</div>
+          <UiInput v-model="db" placeholder="app" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Collection</label>
-          <input v-model="col" class="input" placeholder="users"/>
-        </div>
-        <div class="flex items-end">
-          <button class="btn w-full flex items-center justify-center gap-2" @click="run">
-            <Play :size="16" />
-            Run Query
-          </button>
+          <div class="block text-xs font-medium text-foreground mb-1.5">Collection</div>
+          <UiInput v-model="col" placeholder="users" />
         </div>
       </div>
-    </div>
+    </UiCard>
 
     <div class="grid lg:grid-cols-2 gap-4">
-      <div class="card">
-        <div class="flex items-center gap-2 mb-2">
-          <Filter :size="16" class="text-base-content/70" />
-          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Filter (Mongo-style)</label>
-        </div>
-        <textarea v-model="filter" rows="10" class="input font-mono text-sm"></textarea>
-        <div class="flex flex-wrap gap-2 mt-2 text-xs">
-          <button v-for="s in samples" :key="s.label" @click="filter=s.code" class="badge hover:bg-base-300/30">{{ s.label }}</button>
-        </div>
-      </div>
-      <div class="card">
-        <div class="grid grid-cols-2 gap-3 mb-2">
-          <div>
-            <label class="block text-xs font-medium text-base-content/60 mb-1.5">Projection</label>
-            <input v-model="projection" class="input font-mono" placeholder='{"name":1}'/>
+      <UiCard>
+        <CardHeader>
+          <CardTitle class="text-base font-semibold flex items-center gap-2">
+            <FilterIcon :size="14" class="text-foreground" />
+            Filter (Mongo-style)
+          </CardTitle>
+        </CardHeader>
+        <CardContent class="pt-0 space-y-3">
+          <UiTextarea v-model="filter" rows="10" class="font-mono text-sm" placeholder='{ "age": { "$gte": 21 }, "status": "active" }' />
+          <div class="flex flex-wrap gap-2 mt-2 text-xs">
+            <button v-for="s in samples" :key="s.label" @click="filter=s.code" class="badge hover:bg-accent rounded-xl px-2 py-1 text-xs cursor-pointer">{{ s.label }}</button>
           </div>
-          <div>
-            <label class="block text-xs font-medium text-base-content/60 mb-1.5">Sort</label>
-            <input v-model="sort" class="input font-mono" placeholder='{"age":-1}'/>
+        </CardContent>
+      </UiCard>
+
+      <UiCard>
+        <CardHeader class="flex items-center gap-2">
+          <CardTitle class="text-base font-semibold">Projection & Sort</CardTitle>
+        </CardHeader>
+        <CardContent class="pt-0 space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="block text-xs font-medium text-foreground mb-1.5">Projection</div>
+              <UiInput v-model="projection" class="font-mono" placeholder='{"name":1}' />
+            </div>
+            <div>
+              <div class="block text-xs font-medium text-foreground mb-1.5">Sort</div>
+              <UiInput v-model="sort" class="font-mono" placeholder='{"_id":-1}' />
+            </div>
           </div>
-        </div>
-        <label class="block text-xs font-medium text-base-content/60 mb-1.5">Results ({{ results.length }})</label>
-        <pre class="mockup-code text-xs overflow-auto rounded-box h-[260px]">{{ JSON.stringify(results, null, 2) }}</pre>
-      </div>
+          <div class="block text-xs font-medium text-foreground mb-1.5">Results ({{ results.length }})</div>
+          <div class="rounded-md border border-border bg-muted p-2 overflow-auto h-[260px]">
+            <pre class="text-xs text-foreground font-mono whitespace-pre-wrap">{{ JSON.stringify(results, null, 2) }}</pre>
+          </div>
+        </CardContent>
+      </UiCard>
     </div>
   </div>
 </template>
@@ -55,7 +70,9 @@
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-import { Search, Play, Filter, Database, FolderOpen } from '@lucide/vue'
+import { Play as PlayIcon, Filter as FilterIcon, Database as DatabaseIcon } from '@lucide/vue'
+import { UiPageHeader, UiCard, UiBadge, UiButton, UiInput, UiTextarea } from '@/Components/UI'
+import { CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 
 const db = ref('app')
 const col = ref('users')

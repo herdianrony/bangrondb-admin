@@ -1,33 +1,33 @@
 <template>
   <div class="space-y-5">
-    <section class="hero bg-base-200 rounded-box border border-base-300 py-6">
+    <section class="hero bg-muted rounded-box border border-border py-6">
       <div class="hero-content w-full max-w-none px-6 flex-col lg:flex-row lg:justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-content"><Blocks class="size-5" /></div>
-          <div><h1 class="text-2xl font-bold">Engine Types</h1><p class="text-sm text-base-content/60">Definisikan tipe data apa pun — koleksi & CRUD otomatis</p></div>
+          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-foreground"><Blocks class="size-5" /></div>
+          <div><h1 class="text-2xl font-bold">Engine Types</h1><p class="text-sm text-foreground">Definisikan tipe data apa pun — koleksi & CRUD otomatis</p></div>
         </div>
         <button class="btn btn-primary" @click="showNew=true"><Plus class="size-4" /> Tipe Baru</button>
       </div>
     </section>
 
     <div class="grid lg:grid-cols-[280px_minmax(0,1fr)] gap-4 items-start">
-      <section class="card card-bordered bg-base-200">
+      <section class="card card-bordered bg-muted">
         <div class="card-body">
           <h2 class="card-title text-base">Tipe <span class="badge badge-ghost badge-sm">{{ types.length }}</span></h2>
           <ul class="menu w-full">
             <li v-for="t in types" :key="t.handle">
               <button :class="current?.handle===t.handle?'active':''" @click="select(t)"><Box class="size-4" />{{ t.label }}<span class="badge badge-ghost badge-xs ml-auto">{{ t.handle }}</span></button>
             </li>
-            <li v-if="!types.length"><span class="text-base-content/50 text-xs">Belum ada tipe.</span></li>
+            <li v-if="!types.length"><span class="text-foreground text-xs">Belum ada tipe.</span></li>
           </ul>
         </div>
       </section>
 
       <div v-if="current" class="space-y-4">
-        <section class="card card-bordered bg-base-200">
+        <section class="card card-bordered bg-muted">
           <div class="card-body">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div><h2 class="card-title text-base">{{ current.label }}</h2><p class="text-xs text-base-content/60">{{ current.description || current.handle }} · {{ dataList.total }} record</p></div>
+              <div><h2 class="card-title text-base">{{ current.label }}</h2><p class="text-xs text-foreground">{{ current.description || current.handle }} · {{ dataList.total }} record</p></div>
               <div class="card-actions">
                 <button class="btn btn-ghost btn-sm" @click="showSchema=!showSchema"><Code2 class="size-4" /> Schema</button>
                 <button class="btn btn-primary btn-sm" @click="showAdd=true"><Plus class="size-4" /> Tambah Data</button>
@@ -40,24 +40,24 @@
           </div>
         </section>
 
-        <section class="card card-bordered bg-base-200">
+        <section class="card card-bordered bg-muted">
           <div class="card-body">
-            <div class="overflow-x-auto rounded-box border border-base-300">
+            <div class="overflow-x-auto rounded-box border border-border">
               <table class="table table-zebra table-sm">
                 <thead><tr><th v-for="f in fieldNames" :key="f">{{ f }}</th><th class="text-right">Aksi</th></tr></thead>
                 <tbody>
                   <tr v-for="(d,i) in dataList.data" :key="d._id||i">
                     <td v-for="f in fieldNames" :key="f" class="max-w-xs truncate">{{ display(d[f]) }}</td>
-                    <td class="text-right"><button class="btn btn-ghost btn-xs text-error" @click="removeRow(d)"><Trash2 class="size-3.5" /></button></td>
+                    <td class="text-right"><button class="btn btn-ghost btn-xs text-destructive" @click="removeRow(d)"><Trash2 class="size-3.5" /></button></td>
                   </tr>
-                  <tr v-if="!dataList.data.length"><td :colspan="fieldNames.length+1" class="text-center text-base-content/60 py-8">Belum ada data.</td></tr>
+                  <tr v-if="!dataList.data.length"><td :colspan="fieldNames.length+1" class="text-center text-foreground py-8">Belum ada data.</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         </section>
       </div>
-      <div v-else class="card card-bordered bg-base-200"><div class="card-body text-center text-base-content/60">Pilih tipe untuk melihat datanya.</div></div>
+      <div v-else class="card card-bordered bg-muted"><div class="card-body text-center text-foreground">Pilih tipe untuk melihat datanya.</div></div>
     </div>
 
     <div v-if="showNew" class="modal modal-open">

@@ -1,16 +1,16 @@
 <template>
   <div class="space-y-3">
-    <div v-if="!schema || Object.keys(visibleFields).length===0" class="text-base-content/70 text-sm">
+    <div v-if="!schema || Object.keys(visibleFields).length===0" class="text-foreground text-sm">
       Tidak ada schema — menggunakan editor JSON
       <textarea v-model="jsonFallback" rows="10" class="input font-mono text-sm mt-2 w-full"></textarea>
     </div>
     <div v-else class="grid gap-4">
       <div v-for="(rules, field) in visibleFields" :key="field" :class="fieldClass(rules)">
-        <label class="text-xs text-base-content/70 flex justify-between mb-1">
+        <label class="text-xs text-foreground flex justify-between mb-1">
           <span>
             {{ rules.label || field }}
-            <span v-if="rules.required" class="text-error">*</span>
-            <span class="text-base-content/55"> • {{ rules.type }}</span>
+            <span v-if="rules.required" class="text-destructive">*</span>
+            <span class="text-foreground"> • {{ rules.type }}</span>
           </span>
           <span class="flex gap-2">
             <span v-if="rules.unique" class="badge badge-warning">UNIQUE</span>
@@ -57,8 +57,8 @@
         <div v-else-if="isTags(rules)" class="space-y-2">
           <div class="flex flex-wrap gap-1">
             <span v-for="(t,i) in (model[field]||[])" :key="i"
-              class="px-2 py-1 bg-base-300/30 rounded-full text-xs flex items-center gap-1">
-              {{ t }} <button type="button" @click="removeTag(field,i)" class="text-base-content/70 hover:text-base-content"><X :size="12"/></button>
+              class="px-2 py-1 bg-accent rounded-full text-xs flex items-center gap-1">
+              {{ t }} <button type="button" @click="removeTag(field,i)" class="text-foreground hover:text-foreground"><X :size="12"/></button>
             </span>
           </div>
           <div class="flex gap-2">
@@ -105,22 +105,22 @@
         <!-- fallback -->
         <input v-else v-model="model[field]" class="input" :readonly="rules.readonly"/>
 
-        <div class="text-xs text-base-content/55 mt-1 flex justify-between">
+        <div class="text-xs text-foreground mt-1 flex justify-between">
           <span v-if="rules.regex">regex: <code>{{ rules.regex }}</code></span>
           <span v-if="rules.filterable" class="text-accent">filterable</span>
           <span v-if="rules.sortable" class="text-secondary">sortable</span>
           <span v-if="rules.index" class="text-success">indexed</span>
           <span v-if="rules.searchable" class="text-warning">searchable</span>
         </div>
-        <div v-if="errors[field]" class="flex items-center gap-1 text-error text-xs mt-1"><AlertTriangle :size="13"/> {{ errors[field] }}</div>
+        <div v-if="errors[field]" class="flex items-center gap-1 text-destructive text-xs mt-1"><AlertTriangle :size="13"/> {{ errors[field] }}</div>
       </div>
     </div>
 
     <div class="flex gap-2 pt-2 items-center text-xs">
       <button type="button" class="btn btn-ghost btn-sm" @click="$emit('validate', getPayload())"><Check :size="14"/> Validate via API</button>
-      <span class="text-base-content/55">Supported: string, text, email, password, url, int, float, bool, array, object, enum, date, datetime, relation, tags</span>
+      <span class="text-foreground">Supported: string, text, email, password, url, int, float, bool, array, object, enum, date, datetime, relation, tags</span>
     </div>
-    <div v-if="apiError" class="text-error text-sm bg-error/10 p-2 rounded-xl border border-red-900">{{ apiError }}</div>
+    <div v-if="apiError" class="text-destructive text-sm bg-destructive/10 p-2 rounded-xl border border-red-900">{{ apiError }}</div>
   </div>
 </template>
 
@@ -190,13 +190,13 @@ function fieldClass(rules){
 function badgeClass(rules, value){
   const color = rules.ui?.color?.[value] || 'slate'
   const map = {
-    gray:'bg-slate-700 text-base-content',
+    gray:'bg-slate-700 text-foreground',
     blue:'bg-blue-900 text-blue-200',
     green:'bg-emerald-900 text-emerald-200',
     amber:'bg-amber-900 text-amber-200',
-    red:'bg-error/10 text-red-200',
+    red:'bg-destructive/10 text-red-200',
     violet:'bg-violet-900 text-secondary',
-    slate:'bg-base-300/30 text-base-content'
+    slate:'bg-accent text-foreground'
   }
   return 'text-xs px-2 py-1 rounded-full ' + (map[color]||map.slate)
 }

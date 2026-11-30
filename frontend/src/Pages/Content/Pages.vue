@@ -1,13 +1,13 @@
 <template>
   <div class="space-y-5">
     <!-- Header -->
-    <section class="hero bg-base-200 rounded-box border border-base-300 py-6">
+    <section class="hero bg-muted rounded-box border border-border py-6">
       <div class="hero-content w-full max-w-none px-6 flex-col lg:flex-row lg:justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-content"><LayoutTemplate class="size-5" /></div>
+          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-foreground"><LayoutTemplate class="size-5" /></div>
           <div>
             <h1 class="text-2xl font-bold">Content Studio</h1>
-            <p class="text-sm text-base-content/60">Halaman, blok, dan publishing dalam satu tempat</p>
+            <p class="text-sm text-foreground">Halaman, blok, dan publishing dalam satu tempat</p>
           </div>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -25,7 +25,7 @@
 
     <template v-else>
       <!-- Tabs -->
-      <div role="tablist" class="tabs tabs-box bg-base-200 border border-base-300 w-fit">
+      <div role="tablist" class="tabs tabs-box bg-muted border border-border w-fit">
         <button role="tab" class="tab" :class="{'tab-active':tab==='pages'}" @click="tab='pages'">Halaman</button>
         <button role="tab" class="tab" :class="{'tab-active':tab==='components'}" @click="tab='components'">Komponen</button>
         <button role="tab" class="tab" :class="{'tab-active':tab==='templates'}" @click="tab='templates'">Template</button>
@@ -33,33 +33,33 @@
 
       <!-- Pages -->
       <div v-if="tab==='pages'" class="space-y-5">
-        <section class="card card-bordered bg-base-200">
+        <section class="card card-bordered bg-muted">
           <div class="card-body">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h2 class="card-title text-base">Daftar Halaman <span class="badge badge-ghost">{{ pages.length }}</span></h2>
               <label class="input input-sm w-56"><Search class="size-3.5 opacity-60" /><input v-model="search" placeholder="Cari judul / slug…" /></label>
             </div>
-            <div class="overflow-x-auto rounded-box border border-base-300">
+            <div class="overflow-x-auto rounded-box border border-border">
               <table class="table table-zebra table-sm">
                 <thead><tr><th>Judul</th><th>Slug</th><th>Status</th><th>Versi</th><th>Update</th><th class="text-right">Aksi</th></tr></thead>
                 <tbody>
                   <tr v-for="p in filteredPages" :key="p._id" class="hover">
                     <td><button class="link link-hover font-medium" @click="editPage(p)">{{ p.title }}</button></td>
-                    <td class="font-mono text-xs text-base-content/60">/{{ p.slug }}</td>
+                    <td class="font-mono text-xs text-foreground">/{{ p.slug }}</td>
                     <td><span class="badge badge-sm" :class="statusClass(p.status)">{{ p.status }}</span></td>
                     <td class="text-xs">v{{ p.version }}</td>
-                    <td class="text-xs text-base-content/60">{{ formatDate(p.updated_at) }}</td>
+                    <td class="text-xs text-foreground">{{ formatDate(p.updated_at) }}</td>
                     <td>
                       <div class="join justify-end">
                         <button class="btn btn-ghost btn-xs join-item" title="Edit" @click="editPage(p)"><Pencil class="size-3.5" /></button>
                         <button class="btn btn-ghost btn-xs join-item" title="Preview" @click="preview(p)"><Eye class="size-3.5" /></button>
                         <button v-if="p.status!=='published'" class="btn btn-ghost btn-xs join-item text-success" title="Publish" @click="setStatus(p,'published')"><Send class="size-3.5" /></button>
                         <button v-else class="btn btn-ghost btn-xs join-item text-warning" title="Unpublish" @click="setStatus(p,'draft')"><Undo2 class="size-3.5" /></button>
-                        <button class="btn btn-ghost btn-xs join-item text-error" title="Hapus" @click="removePage(p)"><Trash2 class="size-3.5" /></button>
+                        <button class="btn btn-ghost btn-xs join-item text-destructive" title="Hapus" @click="removePage(p)"><Trash2 class="size-3.5" /></button>
                       </div>
                     </td>
                   </tr>
-                  <tr v-if="!filteredPages.length"><td colspan="6" class="text-center text-base-content/60 py-8">Belum ada halaman.</td></tr>
+                  <tr v-if="!filteredPages.length"><td colspan="6" class="text-center text-foreground py-8">Belum ada halaman.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -69,7 +69,7 @@
         <!-- Editor -->
         <div v-if="form" class="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
           <div class="space-y-4">
-            <section class="card card-bordered bg-base-200">
+            <section class="card card-bordered bg-muted">
               <div class="card-body">
                 <div class="flex items-center justify-between">
                   <h2 class="card-title text-base">{{ form._id ? 'Edit Halaman' : 'Halaman Baru' }}</h2>
@@ -86,12 +86,12 @@
               </div>
             </section>
 
-            <section class="card card-bordered bg-base-200">
+            <section class="card card-bordered bg-muted">
               <div class="card-body">
                 <h2 class="card-title text-base">Blok Konten <span class="badge badge-ghost badge-sm">{{ form.blocks.length }}</span></h2>
-                <div v-if="!form.blocks.length" class="text-center py-10 text-base-content/60">Belum ada blok. Tambahkan dari panel kanan.</div>
+                <div v-if="!form.blocks.length" class="text-center py-10 text-foreground">Belum ada blok. Tambahkan dari panel kanan.</div>
                 <div class="space-y-2">
-                  <div v-for="(b,i) in form.blocks" :key="b._id||i" class="collapse collapse-arrow bg-base-100 border border-base-300" :class="selectedBlock===i?'border-primary':''" @click="selectedBlock=i">
+                  <div v-for="(b,i) in form.blocks" :key="b._id||i" class="collapse collapse-arrow bg-card border border-border" :class="selectedBlock===i?'border-primary':''" @click="selectedBlock=i">
                     <input type="checkbox" :checked="selectedBlock===i" />
                     <div class="collapse-title text-sm flex items-center gap-2">
                       <component :is="iconFor(componentById(b.type)?.icon)" class="size-4 text-primary" />
@@ -110,7 +110,7 @@
                         <button class="btn btn-ghost btn-xs join-item" :disabled="i===0" @click="moveBlock(i,-1)"><ArrowUp class="size-3" /></button>
                         <button class="btn btn-ghost btn-xs join-item" :disabled="i===form.blocks.length-1" @click="moveBlock(i,1)"><ArrowDown class="size-3" /></button>
                         <button class="btn btn-ghost btn-xs join-item" @click="duplicateBlock(i)"><Copy class="size-3" /></button>
-                        <button class="btn btn-ghost btn-xs join-item text-error" @click="removeBlock(i)"><Trash2 class="size-3" /></button>
+                        <button class="btn btn-ghost btn-xs join-item text-destructive" @click="removeBlock(i)"><Trash2 class="size-3" /></button>
                       </div>
                     </div>
                   </div>
@@ -120,7 +120,7 @@
           </div>
 
           <aside class="space-y-4">
-            <section class="card card-bordered bg-base-200">
+            <section class="card card-bordered bg-muted">
               <div class="card-body">
                 <h2 class="card-title text-base">Tambah Blok</h2>
                 <ul class="menu w-full">
@@ -128,14 +128,14 @@
                 </ul>
               </div>
             </section>
-            <section class="card card-bordered bg-base-200">
+            <section class="card card-bordered bg-muted">
               <div class="card-body">
                 <h2 class="card-title text-base">SEO</h2>
                 <fieldset class="fieldset"><legend class="fieldset-legend">Meta title</legend><input class="input w-full" v-model="form.seo.title" /></fieldset>
                 <fieldset class="fieldset"><legend class="fieldset-legend">Deskripsi</legend><textarea class="textarea w-full" rows="3" v-model="form.seo.description"></textarea></fieldset>
               </div>
             </section>
-            <section v-if="form._id" class="card card-bordered bg-base-200">
+            <section v-if="form._id" class="card card-bordered bg-muted">
               <div class="card-body">
                 <h2 class="card-title text-base">Publish</h2>
                 <button v-if="form.status!=='published'" class="btn btn-primary btn-block btn-sm" @click="setStatus(form,'published')"><Send class="size-4" /> Publish</button>
@@ -143,8 +143,8 @@
                 <button class="btn btn-ghost btn-block btn-sm" @click="preview(form)"><Eye class="size-4" /> Preview</button>
                 <div class="divider text-xs">Versi</div>
                 <ul class="menu w-full max-h-52 overflow-auto">
-                  <li v-for="v in versions" :key="v._id"><button @click="restore(v)"><span class="font-mono text-xs">v{{ v.version }}</span><span class="text-base-content/60 text-xs ml-auto">{{ formatDate(v.created_at) }}</span></button></li>
-                  <li v-if="!versions.length"><span class="text-base-content/50 text-xs">Belum ada riwayat.</span></li>
+                  <li v-for="v in versions" :key="v._id"><button @click="restore(v)"><span class="font-mono text-xs">v{{ v.version }}</span><span class="text-foreground text-xs ml-auto">{{ formatDate(v.created_at) }}</span></button></li>
+                  <li v-if="!versions.length"><span class="text-foreground text-xs">Belum ada riwayat.</span></li>
                 </ul>
               </div>
             </section>
@@ -153,14 +153,14 @@
       </div>
 
       <!-- Components -->
-      <section v-else-if="tab==='components'" class="card card-bordered bg-base-200">
+      <section v-else-if="tab==='components'" class="card card-bordered bg-muted">
         <div class="card-body">
           <h2 class="card-title text-base">Component Registry <span class="badge badge-ghost">{{ components.length }}</span></h2>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <div v-for="c in components" :key="c._id" class="card card-bordered bg-base-100">
+            <div v-for="c in components" :key="c._id" class="card card-bordered bg-card">
               <div class="card-body">
                 <h3 class="card-title text-sm"><component :is="iconFor(c.icon)" class="size-4 text-primary" />{{ c.label }}</h3>
-                <p class="text-xs text-base-content/60">{{ c.category }} · {{ c.name }}</p>
+                <p class="text-xs text-foreground">{{ c.category }} · {{ c.name }}</p>
                 <div class="card-actions"><span class="badge badge-success badge-sm" v-if="c.enabled">aktif</span><span class="badge badge-ghost badge-sm" v-else>nonaktif</span></div>
               </div>
             </div>
@@ -169,12 +169,12 @@
       </section>
 
       <!-- Templates -->
-      <section v-else class="card card-bordered bg-base-200">
+      <section v-else class="card card-bordered bg-muted">
         <div class="card-body">
           <h2 class="card-title text-base">Templates <span class="badge badge-ghost">{{ templates.length }}</span></h2>
           <div class="grid sm:grid-cols-2 gap-3">
-            <div v-for="t in templates" :key="t._id" class="card card-bordered bg-base-100">
-              <div class="card-body"><h3 class="card-title text-sm">{{ t.label }}</h3><p class="text-xs text-base-content/60">{{ t.name }} · {{ t.layout }}</p></div>
+            <div v-for="t in templates" :key="t._id" class="card card-bordered bg-card">
+              <div class="card-body"><h3 class="card-title text-sm">{{ t.label }}</h3><p class="text-xs text-foreground">{{ t.name }} · {{ t.layout }}</p></div>
             </div>
           </div>
         </div>

@@ -1,10 +1,10 @@
 <template>
   <div class="space-y-5">
-    <section class="hero bg-base-200 rounded-box border border-base-300 py-6">
+    <section class="hero bg-muted rounded-box border border-border py-6">
       <div class="hero-content w-full max-w-none px-6 flex-col lg:flex-row lg:justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-content"><ImageIcon class="size-5" /></div>
-          <div><h1 class="text-2xl font-bold">Media Library</h1><p class="text-sm text-base-content/60">Upload aset, alt text, dan thumbnail otomatis</p></div>
+          <div class="grid size-11 place-items-center rounded-box bg-primary text-primary-foreground"><ImageIcon class="size-5" /></div>
+          <div><h1 class="text-2xl font-bold">Media Library</h1><p class="text-sm text-foreground">Upload aset, alt text, dan thumbnail otomatis</p></div>
         </div>
         <label class="btn btn-primary cursor-pointer"><Upload class="size-4" /> Upload<input type="file" class="hidden" multiple @change="uploadFiles" /></label>
       </div>
@@ -12,7 +12,7 @@
 
     <div v-if="uploading" role="alert" class="alert alert-info"><span class="loading loading-spinner loading-sm"></span>Mengunggah {{ uploadCount }} file…</div>
 
-    <section class="card card-bordered bg-base-200">
+    <section class="card card-bordered bg-muted">
       <div class="card-body">
         <div class="flex flex-wrap gap-3 items-end">
           <fieldset class="fieldset"><legend class="fieldset-legend">Cari</legend><label class="input input-sm"><Search class="size-3.5 opacity-60" /><input v-model="search" placeholder="Nama / alt…" /></label></fieldset>
@@ -20,20 +20,20 @@
           <span class="badge badge-ghost ml-auto">{{ filtered.length }} aset</span>
         </div>
 
-        <div v-if="!filtered.length" class="text-center py-14 text-base-content/60">Belum ada aset. Klik Upload untuk menambahkan.</div>
+        <div v-if="!filtered.length" class="text-center py-14 text-foreground">Belum ada aset. Klik Upload untuk menambahkan.</div>
         <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          <div v-for="m in filtered" :key="m._id" class="card card-bordered bg-base-100 shadow-sm">
-            <figure class="aspect-square bg-base-300 overflow-hidden">
+          <div v-for="m in filtered" :key="m._id" class="card card-bordered bg-card shadow-sm">
+            <figure class="aspect-square bg-accent overflow-hidden">
               <img v-if="isImage(m)" :src="assetUrl(m._id,240,240)" :alt="m.alt||m.name" class="w-full h-full object-cover" />
-              <FileText v-else class="size-10 text-base-content/40" />
+              <FileText v-else class="size-10 text-foreground" />
             </figure>
             <div class="card-body p-3 gap-2">
               <h3 class="card-title text-xs truncate" :title="m.name">{{ m.name }}</h3>
-              <p class="text-xs text-base-content/60">{{ formatSize(m.size) }} · {{ m.folder }}</p>
+              <p class="text-xs text-foreground">{{ formatSize(m.size) }} · {{ m.folder }}</p>
               <input class="input input-xs w-full" v-model="m.alt" placeholder="Alt text" @change="saveAlt(m)" />
               <div class="card-actions justify-end">
                 <button class="btn btn-ghost btn-xs" @click="copyUrl(m)">URL</button>
-                <button class="btn btn-ghost btn-xs text-error" @click="remove(m)"><Trash2 class="size-3" /></button>
+                <button class="btn btn-ghost btn-xs text-destructive" @click="remove(m)"><Trash2 class="size-3" /></button>
               </div>
             </div>
           </div>

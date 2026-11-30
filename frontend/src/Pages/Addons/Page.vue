@@ -7,10 +7,10 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-2xl font-bold tracking-tight text-base-content">{{ page.label || page.handle }}</h1>
+            <h1 class="text-2xl font-bold tracking-tight text-foreground">{{ page.label || page.handle }}</h1>
             <span class="badge badge-outline text-xs">addon · {{ addon.slug }}</span>
           </div>
-          <p class="text-base-content/55 text-sm mt-0.5">{{ page.description || addon.label }}</p>
+          <p class="text-foreground text-sm mt-0.5">{{ page.description || addon.label }}</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-2">
@@ -21,34 +21,34 @@
       </div>
     </div>
 
-    <div v-if="error" class="card border-error text-sm text-error">{{ error }}</div>
+    <div v-if="error" class="card border-destructive text-sm text-destructive">{{ error }}</div>
 
     <div v-if="stats.length" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div v-for="s in stats" :key="s.label" class="card">
-        <div class="text-xs text-base-content/55 uppercase tracking-wider">{{ s.label }}</div>
-        <div class="text-2xl font-bold text-base-content mt-1">{{ s.value }}</div>
+        <div class="text-xs text-foreground uppercase tracking-wider">{{ s.label }}</div>
+        <div class="text-2xl font-bold text-foreground mt-1">{{ s.value }}</div>
       </div>
     </div>
 
-    <div v-if="notice" class="card text-sm text-base-content">{{ notice }}</div>
+    <div v-if="notice" class="card text-sm text-foreground">{{ notice }}</div>
 
     <div v-if="page.collection" class="card">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-sm font-semibold text-base-content">Data <span class="text-base-content/55 font-normal">({{ total }})</span></h2>
+        <h2 class="text-sm font-semibold text-foreground">Data <span class="text-foreground font-normal">({{ total }})</span></h2>
         <input v-model="search" placeholder="Cari…" class="input text-sm w-52" />
       </div>
-      <div v-if="filtered.length===0" class="text-center py-12 text-base-content/55 text-sm">Belum ada data.</div>
+      <div v-if="filtered.length===0" class="text-center py-12 text-foreground text-sm">Belum ada data.</div>
       <div v-else class="overflow-x-auto">
         <table class="table table-zebra table-sm w-full">
           <thead>
-            <tr class="text-left text-xs uppercase tracking-wider text-base-content/55 border-b border-base-300/40">
+            <tr class="text-left text-xs uppercase tracking-wider text-foreground border-b border-border">
               <th v-for="f in columns" :key="f.name" class="px-3 py-2 font-medium">{{ f.label || f.name }}</th>
               <th class="px-3 py-2"></th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(d, i) in filtered" :key="d._id || i" class="border-b border-base-300/40 hover:bg-base-300/20">
-              <td v-for="f in columns" :key="f.name" class="px-3 py-2.5 text-base-content max-w-xs truncate">
+            <tr v-for="(d, i) in filtered" :key="d._id || i" class="border-b border-border hover:bg-accent">
+              <td v-for="f in columns" :key="f.name" class="px-3 py-2.5 text-foreground max-w-xs truncate">
                 {{ display(d[f.name], f.type) }}
               </td>
               <td class="px-3 py-2.5 text-right">

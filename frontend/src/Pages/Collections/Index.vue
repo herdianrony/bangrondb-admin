@@ -1,238 +1,250 @@
 <template>
   <div class="space-y-5">
-    <!-- ── Page Header ── -->
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-base-content flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-secondary border border-secondary grid place-items-center">
-            <Database class="w-4 h-4 text-secondary" />
-          </div>
-          Collections
-        </h1>
-        <p class="text-base-content/55 text-sm mt-1">Manage collections and their schemas across your databases</p>
-      </div>
-      <button class="btn" @click="openCreateModal">
-        <Plus class="w-4 h-4" />
-        New Collection
-      </button>
-    </div>
+    <!-- Page Header -->
+    <UiPageHeader
+      title="Collections"
+      description="Manage collections and their schemas across your databases"
+      :icon="DatabaseIcon"
+    >
+      <template #actions>
+        <UiButton @click="openCreateModal">
+          <PlusIcon :size="14" />
+          New Collection
+        </UiButton>
+      </template>
+    </UiPageHeader>
 
-    <!-- ── Toolbar ── -->
-    <div class="card">
-      <div class="flex flex-wrap gap-4 items-end">
+    <!-- Toolbar -->
+    <UiCard :padding="false">
+      <div class="p-4 border-b border-border flex flex-wrap gap-3 items-end">
         <div class="w-full sm:w-52">
-          <label class="block text-xs font-medium text-base-content/60 mb-1.5 flex items-center gap-1.5">
-            <Database :size="13" class="text-base-content/55" />
-            Database
-          </label>
-          <select v-model="db" @change="load" class="select">
-            <option value="">Select database…</option>
-            <option v-for="d in dbs" :key="d" :value="d">{{ d }}</option>
-          </select>
+          <div class="flex items-center gap-1.5">
+            <DatabaseIcon :size="13" class="text-foreground" />
+            <span class="text-xs font-medium text-foreground">Database</span>
+          </div>
+          <UiSelect
+            v-model="db"
+            @change="load"
+            :options="dbs.map(d => ({ value: d, label: d }))"
+            placeholder="Select database…"
+          />
         </div>
-        <div v-if="db && collections.length" class="flex items-center gap-2 ml-auto text-xs text-base-content/55">
-          <span class="badge badge-info">{{ collections.length }} collection{{ collections.length !== 1 ? 's' : '' }}</span>
+        <div v-if="db && collections.length" class="flex items-center gap-2 ml-auto text-xs text-foreground">
+          <UiBadge color="info" size="sm">{{ collections.length }} collection{{ collections.length !== 1 ? 's' : '' }}</UiBadge>
         </div>
       </div>
-    </div>
+    </UiCard>
 
-    <!-- ── KPI Row ── -->
+    <!-- KPI Row -->
     <div v-if="db && collections.length" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="stat bg-base-200 shadow-sm">
-        <div class="text-xs text-base-content/55 mb-1">Collections</div>
-        <div class="text-xl font-bold text-base-content">{{ collections.length }}</div>
-      </div>
-      <div class="stat bg-base-200 shadow-sm">
-        <div class="text-xs text-base-content/55 mb-1">Total Documents</div>
-        <div class="text-xl font-bold text-base-content">{{ totalDocs }}</div>
-      </div>
-      <div class="stat bg-base-200 shadow-sm">
-        <div class="text-xs text-base-content/55 mb-1">Schema Fields</div>
-        <div class="text-xl font-bold text-base-content">{{ totalFields }}</div>
-      </div>
-      <div class="stat bg-base-200 shadow-sm">
-        <div class="text-xs text-base-content/55 mb-1">Relations</div>
-        <div class="text-xl font-bold text-base-content">{{ totalRelations }}</div>
-      </div>
+      <UiCard class="bg-muted shadow-sm">
+        <CardContent class="p-3">
+          <div class="text-xs text-foreground mb-1">Collections</div>
+          <div class="text-xl font-bold text-foreground">{{ collections.length }}</div>
+        </CardContent>
+      </UiCard>
+      <UiCard class="bg-muted shadow-sm">
+        <CardContent class="p-3">
+          <div class="text-xs text-foreground mb-1">Total Documents</div>
+          <div class="text-xl font-bold text-foreground">{{ totalDocs }}</div>
+        </CardContent>
+      </UiCard>
+      <UiCard class="bg-muted shadow-sm">
+        <CardContent class="p-3">
+          <div class="text-xs text-foreground mb-1">Schema Fields</div>
+          <div class="text-xl font-bold text-foreground">{{ totalFields }}</div>
+        </CardContent>
+      </UiCard>
+      <UiCard class="bg-muted shadow-sm">
+        <CardContent class="p-3">
+          <div class="text-xs text-foreground mb-1">Relations</div>
+          <div class="text-xl font-bold text-foreground">{{ totalRelations }}</div>
+        </CardContent>
+      </UiCard>
     </div>
 
-    <!-- ── Collection Grid ── -->
+    <!-- Collection Grid -->
     <div v-if="collections.length" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
       <div
         v-for="col in collections"
         :key="col.name"
         class="hover:shadow-xl transition-shadow group"
-        :class="{ 'border-error': deleteTarget === col.name }"
+        :class="{ 'border-destructive': deleteTarget === col.name }"
       >
         <!-- Delete confirmation -->
-        <div v-if="deleteTarget === col.name" class="">
+        <div v-if="deleteTarget === col.name" class="p-4 rounded-xl border border-destructive bg-destructive/5">
           <div class="flex items-start gap-3 mb-4">
-            <div class="w-9 h-9 rounded-xl bg-error border border-error grid place-items-center flex-shrink-0 mt-0.5">
-              <AlertCircle class="w-5 h-5 text-error" />
+            <div class="w-9 h-9 rounded-xl bg-destructive border border-destructive grid place-items-center flex-shrink-0 mt-0.5">
+              <AlertCircleIcon class="w-5 h-5 text-destructive" />
             </div>
             <div>
-              <div class="font-semibold text-base-content text-sm">Delete "{{ col.name }}"?</div>
-              <div class="text-xs text-base-content/55 mt-1">Semua dokumen dan schema akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.</div>
+              <div class="font-semibold text-foreground text-sm">Delete "{{ col.name }}"?</div>
+              <div class="text-xs text-foreground mt-1">Semua dokumen dan schema akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.</div>
             </div>
           </div>
           <div class="flex gap-2 justify-end">
-            <button class="btn btn-ghost btn-sm" @click="deleteTarget = null">Cancel</button>
-            <button class="btn-sm !bg-error hover:!bg-error" @click="confirmDelete(col.name)">Delete</button>
+            <UiButton variant="ghost" size="sm" @click="deleteTarget = null">Cancel</UiButton>
+            <UiButton variant="destructive" size="sm" @click="confirmDelete(col.name)">Delete</UiButton>
           </div>
         </div>
 
         <!-- Card content -->
         <template v-else>
-          <div class="flex items-start justify-between mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-secondary border border-secondary grid place-items-center">
-                <FolderOpen class="w-5 h-5 text-secondary" />
+          <div class="p-4 rounded-xl border border-border bg-card flex flex-col group-hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-secondary border border-secondary grid place-items-center">
+                  <FolderOpenIcon class="w-5 h-5 text-secondary" />
+                </div>
+                <div>
+                  <div class="font-bold text-foreground">{{ col.name }}</div>
+                  <div class="text-xs text-foreground font-mono">{{ db }}.{{ col.name }}</div>
+                </div>
               </div>
-              <div>
-                <div class="font-bold text-base-content">{{ col.name }}</div>
-                <div class="text-xs text-base-content/55 font-mono">{{ db }}.{{ col.name }}</div>
-              </div>
+              <UiButton
+                variant="ghost"
+                size="sm"
+                class="opacity-0 group-hover:opacity-100 !text-destructive !border-destructive/40 hover:!bg-destructive/20 transition-opacity px-2"
+                @click="deleteTarget = col.name"
+                title="Delete collection"
+              >
+                <Trash2Icon class="w-3.5 h-3.5" />
+              </UiButton>
             </div>
-            <button
-              class="btn btn-ghost btn-sm opacity-0 group-hover:opacity-100 !text-error !border-error/40 hover:!bg-error/20 transition-opacity"
-              @click="deleteTarget = col.name"
-              title="Delete collection"
-            >
-              <Trash2 class="w-3.5 h-3.5" />
-            </button>
-          </div>
 
-          <!-- Stats row -->
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="badge">
-              <Hash class="w-3 h-3 mr-1 text-base-content/55" />
-              {{ col.docCount ?? '–' }} docs
-            </span>
-            <span class="badge">
-              <Layers class="w-3 h-3 mr-1 text-base-content/55" />
-              {{ col.fieldCount ?? 0 }} fields
-            </span>
-            <span v-if="col.relationCount" class="badge badge-info">
-              <Link class="w-3 h-3 mr-1" />
-              {{ col.relationCount }} relation{{ col.relationCount > 1 ? 's' : '' }}
-            </span>
-          </div>
+            <!-- Stats row -->
+            <div class="flex flex-wrap gap-2 mb-4">
+              <UiBadge>
+                <HashIcon class="w-3 h-3 mr-1 text-foreground" />
+                {{ col.docCount ?? '–' }} docs
+              </UiBadge>
+              <UiBadge>
+                <LayersIcon class="w-3 h-3 mr-1 text-foreground" />
+                {{ col.fieldCount ?? 0 }} fields
+              </UiBadge>
+              <UiBadge v-if="col.relationCount" color="secondary" size="sm">
+                <LinkIcon class="w-3 h-3 mr-1" />
+                {{ col.relationCount }} relation{{ col.relationCount > 1 ? 's' : '' }}
+              </UiBadge>
+            </div>
 
-          <!-- Quick actions -->
-          <div class="flex gap-2">
-            <a
-              :href="`/app/documents?db=${db}&col=${col.name}`"
-              class="btn btn-ghost btn-sm flex-1 text-center flex items-center justify-center gap-1.5"
-            >
-              <ExternalLink class="w-3.5 h-3.5" />
-              Documents
-            </a>
-            <a
-              :href="`/app/schema?db=${db}&col=${col.name}`"
-              class="btn btn-ghost btn-sm flex-1 text-center flex items-center justify-center gap-1.5"
-            >
-              <Pencil class="w-3.5 h-3.5" />
-              Edit Schema
-            </a>
+            <!-- Quick actions -->
+            <div class="flex gap-2 mt-auto">
+              <a
+                :href="`/app/documents?db=${db}&col=${col.name}`"
+                class="UiButton btn-ghost btn-sm flex-1 text-center flex items-center justify-center gap-1.5"
+              >
+                <ExternalLinkIcon class="w-3.5 h-3.5" />
+                Documents
+              </a>
+              <a
+                :href="`/app/schema?db=${db}&col=${col.name}`"
+                class="UiButton btn-ghost btn-sm flex-1 text-center flex items-center justify-center gap-1.5"
+              >
+                <PencilIcon class="w-3.5 h-3.5" />
+                Edit Schema
+              </a>
+            </div>
           </div>
         </template>
       </div>
     </div>
 
-    <!-- ── Empty State ── -->
-    <div v-if="!collections.length && db" class="hero text-center py-24">
+    <!-- Empty State -->
+    <div v-if="!collections.length && db" class="p-8 text-center">
       <div class="w-16 h-16 rounded-2xl bg-primary border border-primary grid place-items-center mb-5 mx-auto">
-        <FolderPlus class="w-8 h-8 text-primary" />
+        <FolderPlusIcon class="w-8 h-8 text-primary" />
       </div>
-      <div class="font-semibold text-base-content text-lg mb-1">No collections yet</div>
-      <div class="text-sm text-base-content/55 mb-5">Create your first collection in <span class="text-base-content/70 font-mono">{{ db }}</span></div>
-      <button class="btn" @click="openCreateModal">
-        <Plus class="w-4 h-4" />
+      <div class="font-semibold text-foreground text-lg mb-1">No collections yet</div>
+      <div class="text-sm text-foreground mb-5">Create your first collection in <span class="text-foreground font-mono">{{ db }}</span></div>
+      <UiButton @click="openCreateModal">
+        <PlusIcon class="w-4 h-4" />
         Create your first collection
-      </button>
+      </UiButton>
     </div>
 
-    <!-- ── No DB selected ── -->
-    <div v-if="!db" class="hero text-center py-24">
-      <div class="w-16 h-16 rounded-2xl bg-slate-500/10 border border-slate-500/20 grid place-items-center mb-5 mx-auto">
-        <Database class="w-8 h-8 text-base-content/55" />
+    <!-- No DB selected -->
+    <div v-if="!db" class="p-8 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-muted border border-border grid place-items-center mb-5 mx-auto">
+        <DatabaseIcon class="w-8 h-8 text-foreground" />
       </div>
-      <div class="font-semibold text-base-content/70 text-lg mb-1">Select a database</div>
-      <div class="text-sm text-base-content/50">Choose a database from the dropdown above to view its collections</div>
+      <div class="font-semibold text-foreground text-lg mb-1">Select a database</div>
+      <div class="text-sm text-foreground">Choose a database from the dropdown above to view its collections</div>
     </div>
 
-    <!-- ── Create Collection Modal ── -->
+    <!-- Create Collection Modal -->
     <div
       v-if="showCreateModal"
-      class="fixed inset-0 bg-base-100/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 overflow-y-auto"
+      class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50 overflow-y-auto"
       @click.self="closeCreateModal"
     >
-      <div class="card w-full max-w-2xl my-8">
-        <div class="flex items-center justify-between mb-5">
+      <div class="rounded-xl border border-border bg-card shadow-2xl w-full max-w-2xl my-8">
+        <div class="flex items-center justify-between p-6 border-b border-border">
           <div>
-            <h3 class="font-bold text-lg text-base-content flex items-center gap-2">
-              <FolderPlus class="w-5 h-5 text-primary" />
+            <h3 class="font-bold text-lg text-foreground flex items-center gap-2">
+              <FolderPlusIcon class="w-5 h-5 text-primary" />
               New Collection
             </h3>
-            <p class="text-xs text-base-content/55 mt-1">Create in <span class="font-mono text-base-content/70">{{ db }}</span></p>
+            <p class="text-xs text-muted-foreground mt-1">Create in <span class="font-mono text-foreground">{{ db }}</span></p>
           </div>
-          <button class="btn btn-ghost btn-sm" @click="closeCreateModal">
-            <X class="w-4 h-4" />
+          <button class="btn-ghost btn-sm" @click="closeCreateModal">
+            <XIcon class="w-4 h-4" />
           </button>
         </div>
 
         <!-- Collection name -->
-        <div class="mb-5">
-          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Collection Name</label>
-          <div class="relative">
-            <FolderOpen class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
-            <input
-              v-model="newColName"
-              class="input !pl-11"
-              placeholder="e.g. products, users, articles"
-              @keyup.enter="createCollection"
-              ref="nameInput"
-            />
-          </div>
-          <p v-if="createError" class="text-error text-xs mt-1.5 flex items-center gap-1">
-            <AlertCircle :size="12" />
-            {{ createError }}
-          </p>
-        </div>
-
-        <!-- Template selector -->
-        <div class="mb-5">
-          <label class="block text-xs font-medium text-base-content/60 mb-1.5">Starter Template</label>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-2">
-            <button
-              v-for="(tpl, key) in templates"
-              :key="key"
-              class="text-left p-3.5 rounded-xl border transition-all duration-150"
-              :class="selectedTemplate === key ? 'bg-primary border-primary ring-1 ring-indigo-500/20' : 'bg-base-200 border-base-300/40 hover:border-base-300/40 hover:bg-base-200'"
-              @click="selectedTemplate = key"
-            >
-              <component
-                :is="tpl.icon"
-                class="w-5 h-5 mb-2"
-                :class="{ 'text-base-content/55': selectedTemplate !== key, 'text-primary': selectedTemplate === key }"
+        <div class="p-6">
+          <div class="mb-4">
+            <div class="block text-xs font-medium text-foreground mb-1.5">Collection Name</div>
+            <div class="relative">
+              <FolderOpenIcon class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <UiInput
+                v-model="newColName"
+                placeholder="e.g. products, users, articles"
+                ref="nameInput"
+                @keyup.enter="createCollection"
               />
-              <div class="text-sm font-semibold text-base-content">{{ tpl.label }}</div>
-              <div class="text-xs text-base-content/55 mt-0.5 leading-snug">{{ tpl.desc }}</div>
-              <div v-if="Object.keys(tpl.schema).length" class="text-xs text-base-content/50 mt-1.5">
-                {{ Object.keys(tpl.schema).length }} fields
-              </div>
-            </button>
+            </div>
+            <p v-if="createError" class="text-destructive text-xs mt-1.5 flex items-center gap-1">
+              <AlertCircleIcon :size="12" />
+              {{ createError }}
+            </p>
           </div>
-        </div>
 
-        <!-- Actions -->
-        <div class="flex justify-end gap-2 pt-2 border-t border-base-300/40">
-          <button class="btn-ghost" @click="closeCreateModal">Cancel</button>
-          <button class="btn flex items-center gap-2" :disabled="!newColName.trim() || creating" @click="createCollection">
-            <Plus v-if="!creating" class="w-4 h-4" />
-            <span v-if="creating" class="w-4 h-4 border-2 border-base-300/40 border-t-white rounded-full animate-spin"></span>
-            Create Collection
-          </button>
+          <!-- Template selector -->
+          <div class="mb-6">
+            <div class="block text-xs font-medium text-foreground mb-1.5">Starter Template</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-2">
+              <button
+                v-for="(tpl, key) in templates"
+                :key="key"
+                class="text-left p-3.5 rounded-xl border transition-all duration-150"
+                :class="selectedTemplate === key ? 'bg-primary border-primary ring-1 ring-indigo-500/20' : 'bg-muted border-border hover:border-border hover:bg-muted'"
+                @click="selectedTemplate = key"
+              >
+                <component
+                  :is="tpl.icon"
+                  class="w-5 h-5 mb-2"
+                  :class="{ 'text-foreground': selectedTemplate !== key, 'text-primary': selectedTemplate === key }"
+                />
+                <div class="text-sm font-semibold text-foreground">{{ tpl.label }}</div>
+                <div class="text-xs text-foreground mt-0.5 leading-snug">{{ tpl.desc }}</div>
+                <div v-if="Object.keys(tpl.schema).length" class="text-xs text-foreground mt-1.5">
+                  {{ Object.keys(tpl.schema).length }} fields
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex justify-end gap-2 pt-4 border-t border-border">
+            <button class="btn-ghost btn-sm" @click="closeCreateModal">Cancel</button>
+            <UiButton @click="createCollection" :disabled="!newColName.trim() || creating" class="w-auto">
+              <Plus v-if="!creating" class="w-4 h-4" />
+              <span v-if="creating" class="w-4 h-4 border-2 border-border border-t-white rounded-full animate-spin"></span>
+              Create Collection
+            </UiButton>
+          </div>
         </div>
       </div>
     </div>
@@ -263,7 +275,10 @@ import {
   Layers,
   Search,
   AlertCircle,
+  FolderPlus as FolderPlusIcon,
 } from '@lucide/vue'
+import { UiPageHeader, UiCard, UiBadge, UiButton, UiInput, UiSelect, UiEmptyState } from '@/Components/UI'
+import { CardContent } from '@/components/ui/card'
 
 const api = axios.create({ baseURL: '' })
 const toast = useToast()
@@ -399,25 +414,19 @@ async function load() {
       names.map(async (name) => {
         const meta = { name, docCount: 0, fieldCount: 0, relationCount: 0 }
         try {
-          // Fetch documents with limit=1 to get total count
           const dr = await api.get(`/databases/${db.value}/collections/${name}/documents`, {
             params: { limit: 1, skip: 0 },
           })
           meta.docCount = dr.data.total ?? dr.data.data?.length ?? 0
-        } catch (_) {
-          // collection may exist but be empty or inaccessible
-        }
+        } catch (_) { }
         try {
-          // Fetch schema to count fields and relations
           const sr = await api.get(`/databases/${db.value}/collections/${name}/schema`)
           const schema = sr.data.schema || {}
           meta.fieldCount = Object.keys(schema).length
           meta.relationCount = Object.values(schema).filter(
             (f) => f.type === 'relation' && f.relation
           ).length
-        } catch (_) {
-          // no schema
-        }
+        } catch (_) { }
         return meta
       })
     )
@@ -449,7 +458,6 @@ async function createCollection() {
     createError.value = 'Nama collection tidak boleh kosong'
     return
   }
-  // Validate name: alphanumeric + underscore
   if (!/^[a-z0-9_]+$/.test(name)) {
     createError.value = 'Nama collection hanya boleh berisi huruf kecil, angka, dan underscore'
     return
@@ -464,13 +472,11 @@ async function createCollection() {
   try {
     await api.post(`/databases/${db.value}/collections`, { name })
 
-    // If template has schema, save it
     const tpl = templates[selectedTemplate.value]
     if (tpl && Object.keys(tpl.schema).length) {
       try {
         await api.post(`/databases/${db.value}/collections/${name}/schema`, { schema: tpl.schema })
       } catch (e) {
-        // schema save failed but collection was created — continue
         console.warn('Schema save failed:', e)
       }
     }

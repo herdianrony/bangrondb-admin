@@ -1,64 +1,128 @@
 <template>
   <div class="space-y-5">
-    <!-- ═══ Breadcrumb & Header ═══ -->
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-3 min-w-0">
-        <a href="/app/collections" class="btn btn-ghost btn-sm !p-2 flex-shrink-0" title="Back to Collections">
-          <ArrowLeft class="w-4 h-4" />
-        </a>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="text-2xl font-bold tracking-tight truncate">{{ collection || 'Documents' }}</h1>
-            <span v-if="loading" class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+    <!-- Breadcrumb & Header -->
+    <UiPageHeader
+      :title="collection || 'Documents'"
+      :description="`${db} / ${collection} | ${schema && Object.keys(schema).length ? Object.keys(schema).length + ' fields' : ''}`"
+      :icon="DatabaseIcon"
+    >
+      <template #badge>
+        <UiBadge color="secondary">{{ total }} records</UiBadge>
+      </template>
+      <template #actions>
+        <div class="flex items-center gap-2">
+          <div class="relative">
+            <SearchIcon class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <UiInput
+              v-model="searchText"
+              @keyup.enter="applySearch"
+              :placeholder="`Search in ${collection}...`"
+              class="pl-10 w-64"
+            />
           </div>
-          <p class="text-sm text-base-content/60 mt-1 flex items-center gap-2">
-            <Database class="w-3 h-3" />
-            <span class="font-mono text-base-content/70">{{ db }}</span>
-            <span v-if="collection" class="text-base-content/50">/</span>
-            <span v-if="collection" class="font-mono text-base-content/70">{{ collection }}</span>
-            <span v-if="schema && Object.keys(schema).length" class="text-base-content/45">|</span>
-            <span v-if="schema && Object.keys(schema).length" class="text-base-content/55">{{ Object.keys(schema).length }} fields</span>
-          </p>
-        </div>
-      </div>
-      <button class="btn flex-shrink-0" @click="openCreate">
-        <Plus class="w-4 h-4" />
-        <span class="hidden sm:inline">New Record</span>
-      </button>
-    </div>
+          <button v-if="searchText" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md hover:bg-accent" @click="clearSearch">
+            <XIcon class="w-3.5 h-3.5" />
+          </button>
+          <UiButton variant="ghost" size="sm" :class="{ '!bg-primary !border-primary !text-primary': showFilters }" @click="showFilters = !showFilters">
+            <FilterIcon class="w-3.5 h-3.5" />
+            <span class="hidden sm:inline">Filters</span>
+          </UiButton>
+          <div class="relative" ref="colMenuRef">
+            <UiButton variant="ghost" size="sm" @click="colMenuOpen = !colMenuOpen">
+              <Columns3Icon class="w-3.5 h-3.5" />
+              <span class="hidden sm:inline">Columns</span>
+            </UiButton>
+            <Transition name="dropdown">
+              <div v-if="colMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-60 rounded-xl border border-border bg-card shadow-xl z-50 p-2">
+                <div class="text-xs uppercase tracking-wider text-foreground font-semibold px-3 py-2">
+                  Toggle Columns ({{ visibleColCount }}/{{ allColumns.length }})
+                </div>
+                <div class="max-h-60 overflow-y-auto">
+                  <label
+                    v-for="col in allColumns"
+                    :key="col.field"
+                    class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-accent rounded-lg cursor-pointer w-full"
+                  >
+                    <input type="checkbox" v-model="col.visible" class="rounded" />
+                    <span class="truncate">{{ col.label }}</span>
+                    <span class="text-xs text-muted-foreground font-mono ml-auto flex-shrink-0">{{ shortType(col.type) }}</span>
+                  </label>
+                </div>
+                <div class="border-t border-border px-3 py-2 flex gap-2">
+                  <button class="text-xs text-primary hover:text-primary" @click="showAllCols">Show all</button>
+                  <button class="text-xs text-foreground hover:text-foreground" @click="hideAllCols">Hide all</button>
+                </div>
+              </div>
+            </Transition>
+          </div>
 
-    <!-- ═══ Selector Card ═══ -->
-    <div v-if="!collection" class="card">
+          <div class="relative" ref="exportMenuRef">
+            <UiButton variant="ghost" size="sm" @click="exportMenuOpen = !exportMenuOpen">
+              <DownloadIcon class="w-3.5 h-3.5" />
+              <span class="hidden sm:inline">Export</span>
+            </UiButton>
+            <Transition name="dropdown">
+              <div v-if="exportMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-48 rounded-xl border border-border bg-card shadow-xl z-50 p-2">
+                <button class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-accent rounded-lg cursor-pointer w-full" @click="exportJson">
+                  <FileJsonIcon class="w-4 h-4 text-info" />
+                  <span>Export JSON</span>
+                </button>
+                <button class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-accent rounded-lg cursor-pointer w-full" @click="exportCsv">
+                  <FileSpreadsheetIcon class="w-4 h-4 text-success" />
+                  <span>Export CSV</span>
+                </button>
+              </div>
+            </Transition>
+          </div>
+
+          <UiButton variant="ghost" size="sm" !p-2 @click="loadDocs" title="Refresh data">
+            <RefreshCwIcon class="w-4 h-4" :class="{ 'animate-spin': loading }" />
+          </UiButton>
+
+          <UiButton @click="openCreate">
+            <PlusIcon class="w-4 h-4" />
+            <span class="hidden sm:inline">New Record</span>
+          </UiButton>
+        </div>
+      </template>
+    </UiPageHeader>
+
+    <!-- Selector Card -->
+    <div v-if="!collection" class="card p-4">
       <div class="flex flex-wrap gap-4 items-end">
         <div class="w-full sm:w-56">
-          <label class="block text-xs font-medium text-base-content/60 mb-1.5 flex items-center gap-1.5">
-            <Database :size="13" class="text-base-content/55" />
-            Database
-          </label>
-          <select v-model="db" @change="loadCollections" class="select">
-            <option value="">Select database...</option>
-            <option v-for="d in databases" :key="d" :value="d">{{ d }}</option>
-          </select>
+          <div class="block text-xs font-medium text-foreground mb-1.5 flex items-center gap-1.5">
+            <DatabaseIcon :size="13" class="text-foreground" />
+            <span>Database</span>
+          </div>
+          <UiSelect
+            v-model="db"
+            @change="loadCollections"
+            :options="databases.map(d => ({ value: d, label: d }))"
+            placeholder="Select database..."
+          />
         </div>
         <div class="w-full sm:w-64">
-          <label class="block text-xs font-medium text-base-content/60 mb-1.5 flex items-center gap-1.5">
-            <FolderOpen :size="13" class="text-base-content/55" />
-            Collection
-          </label>
-          <select v-model="collection" @change="onCollectionChange" class="select">
-            <option value="">Select collection...</option>
-            <option v-for="c in collections" :key="c" :value="c">{{ c }}</option>
-          </select>
+          <div class="block text-xs font-medium text-foreground mb-1.5 flex items-center gap-1.5">
+            <FolderOpenIcon :size="13" class="text-foreground" />
+            <span>Collection</span>
+          </div>
+          <UiSelect
+            v-model="collection"
+            @change="onCollectionChange"
+            :options="collections.map(c => ({ value: c, label: c }))"
+            placeholder="Select collection..."
+          />
         </div>
       </div>
     </div>
 
-    <!-- ═══ Toolbar ═══ -->
+    <!-- Toolbar -->
     <div v-if="collection" class="card !p-3">
       <div class="flex flex-wrap items-center gap-3">
         <!-- Search -->
         <div class="relative flex-1 min-w-52 max-w-sm">
-          <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/55" />
+          <SearchIcon class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground" />
           <input
             v-model="searchText"
             @keyup.enter="applySearch"
@@ -67,10 +131,10 @@
           />
           <button
             v-if="searchText"
-            class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md hover:bg-base-300/20 text-base-content/55 hover:text-base-content transition-colors"
+            class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md hover:bg-accent text-foreground hover:text-foreground transition-colors"
             @click="clearSearch"
           >
-            <X class="w-3.5 h-3.5" />
+            <XIcon class="w-3.5 h-3.5" />
           </button>
         </div>
 
@@ -78,52 +142,42 @@
         <div class="flex-1"></div>
 
         <!-- Soft delete toggles -->
-        <div class="hidden md:flex items-center gap-3 text-xs border-l border-base-300/40 pl-3">
-          <label class="flex items-center gap-1.5 cursor-pointer text-base-content/70 hover:text-base-content transition-colors">
+        <div class="hidden md:flex items-center gap-3 text-xs border-l border-border pl-3">
+          <label class="flex items-center gap-1.5 cursor-pointer text-foreground hover:text-foreground transition-colors">
             <input type="checkbox" v-model="withTrashed" @change="loadDocs" class="rounded" />
             withTrashed
           </label>
-          <label class="flex items-center gap-1.5 cursor-pointer text-base-content/70 hover:text-base-content transition-colors">
+          <label class="flex items-center gap-1.5 cursor-pointer text-foreground hover:text-foreground transition-colors">
             <input type="checkbox" v-model="onlyTrashed" @change="loadDocs" class="rounded" />
             onlyTrashed
           </label>
         </div>
 
-        <!-- Filter toggle -->
-        <button
-          class="btn btn-ghost btn-sm flex items-center gap-1.5"
-          :class="{ '!bg-primary !border-primary !text-primary': showFilters }"
-          @click="showFilters = !showFilters"
-        >
-          <Filter class="w-3.5 h-3.5" />
-          <span class="hidden sm:inline">Filters</span>
-        </button>
-
         <!-- Column toggle -->
         <div class="relative" ref="colMenuRef">
           <button class="btn btn-ghost btn-sm flex items-center gap-1.5" @click="colMenuOpen = !colMenuOpen">
-            <Columns3 class="w-3.5 h-3.5" />
+            <Columns3Icon class="w-3.5 h-3.5" />
             <span class="hidden sm:inline">Columns</span>
           </button>
           <Transition name="dropdown">
-            <div v-if="colMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-60 rounded-box bg-base-200 border border-base-300 shadow-xl z-50 p-2">
-              <div class="text-xs uppercase tracking-wider text-base-content/55 font-semibold px-3 py-2">
+            <div v-if="colMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-60 rounded-xl border border-border bg-card shadow-xl z-50 p-2">
+              <div class="text-xs uppercase tracking-wider text-foreground font-semibold px-3 py-2">
                 Toggle Columns ({{ visibleColCount }}/{{ allColumns.length }})
               </div>
               <div class="max-h-60 overflow-y-auto">
                 <label
                   v-for="col in allColumns"
                   :key="col.field"
-                  class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-base-300/30 rounded-field cursor-pointer w-full"
+                  class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-accent rounded-lg cursor-pointer w-full"
                 >
                   <input type="checkbox" v-model="col.visible" class="rounded" />
                   <span class="truncate">{{ col.label }}</span>
-                  <span class="text-xs text-base-content/50 font-mono ml-auto flex-shrink-0">{{ shortType(col.type) }}</span>
+                  <span class="text-xs text-muted-foreground font-mono ml-auto flex-shrink-0">{{ shortType(col.type) }}</span>
                 </label>
               </div>
-              <div class="border-t border-base-300/40 px-3 py-2 flex gap-2">
+              <div class="border-t border-border px-3 py-2 flex gap-2">
                 <button class="text-xs text-primary hover:text-primary" @click="showAllCols">Show all</button>
-                <button class="text-xs text-base-content/55 hover:text-base-content/70" @click="hideAllCols">Hide all</button>
+                <button class="text-xs text-foreground hover:text-foreground" @click="hideAllCols">Hide all</button>
               </div>
             </div>
           </Transition>
@@ -132,17 +186,17 @@
         <!-- Export -->
         <div class="relative" ref="exportMenuRef">
           <button class="btn btn-ghost btn-sm flex items-center gap-1.5" @click="exportMenuOpen = !exportMenuOpen">
-            <Download class="w-3.5 h-3.5" />
+            <DownloadIcon class="w-3.5 h-3.5" />
             <span class="hidden sm:inline">Export</span>
           </button>
           <Transition name="dropdown">
-            <div v-if="exportMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-60 rounded-box bg-base-200 border border-base-300 shadow-xl z-50 p-2 !w-44">
-              <button class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-base-300/30 rounded-field cursor-pointer w-full w-full" @click="exportJson">
-                <FileJson class="w-4 h-4 text-info" />
+            <div v-if="exportMenuOpen" class="dropdown-content absolute right-0 top-full mt-2 w-48 rounded-xl border border-border bg-card shadow-xl z-50 p-2">
+              <button class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-accent rounded-lg cursor-pointer w-full" @click="exportJson">
+                <FileJsonIcon class="w-4 h-4 text-info" />
                 <span>Export JSON</span>
               </button>
-              <button class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-base-300/30 rounded-field cursor-pointer w-full w-full" @click="exportCsv">
-                <FileSpreadsheet class="w-4 h-4 text-success" />
+              <button class="flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-accent rounded-lg cursor-pointer w-full" @click="exportCsv">
+                <FileSpreadsheetIcon class="w-4 h-4 text-success" />
                 <span>Export CSV</span>
               </button>
             </div>
@@ -151,34 +205,34 @@
 
         <!-- Refresh -->
         <button class="btn btn-ghost btn-sm !p-2" @click="loadDocs" title="Refresh data">
-          <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': loading }" />
+          <RefreshCwIcon class="w-4 h-4" :class="{ 'animate-spin': loading }" />
         </button>
       </div>
     </div>
 
-    <!-- ═══ Status Chips ═══ -->
+    <!-- Status Chips -->
     <div v-if="collection" class="flex flex-wrap items-center gap-2">
-      <span class="badge badge-info">
-        <Hash class="w-3 h-3 mr-1" />
+      <UiBadge color="info">
+        <HashIcon class="w-3 h-3 mr-1" />
         {{ total }} records
-      </span>
+      </UiBadge>
       <span v-if="searchText" class="badge badge-warning">
-        <Search class="w-3 h-3 mr-1" />
+        <SearchIcon class="w-3 h-3 mr-1" />
         Filtered: "{{ searchText }}"
-        <button @click="clearSearch" class="ml-1 hover:text-base-content"><X class="w-3 h-3 inline" /></button>
+        <button @click="clearSearch" class="ml-1 hover:text-foreground"><XIcon class="w-3 h-3 inline" /></button>
       </span>
       <span v-if="activeFilterCount" class="badge">
-        <Filter class="w-3 h-3 mr-1" />
+        <FilterIcon class="w-3 h-3 mr-1" />
         {{ activeFilterCount }} filter{{ activeFilterCount > 1 ? 's' : '' }}
-        <button @click="clearAllFilters" class="ml-1 hover:text-base-content"><X class="w-3 h-3 inline" /></button>
+        <button @click="clearAllFilters" class="ml-1 hover:text-foreground"><XIcon class="w-3 h-3 inline" /></button>
       </span>
       <span v-if="relationFields.length" class="badge badge-secondary">
-        <Link class="w-3 h-3 mr-1" />
+        <LinkIcon class="w-3 h-3 mr-1" />
         {{ relationFields.length }} relation{{ relationFields.length > 1 ? 's' : '' }}
       </span>
     </div>
 
-    <!-- ═══ Data Table ═══ -->
+    <!-- Data Table -->
     <div v-if="collection" class="card !p-0 overflow-hidden">
       <DataTable
         :columns="visibleColumns"
@@ -208,30 +262,30 @@
         @select-all="onSelectAll"
       >
         <template #bulk-actions="{ ids, clear }">
-          <button class="btn-sm !bg-error/90 hover:!bg-error !text-base-content flex items-center gap-1.5" @click="bulkDelete(ids, clear)">
-            <Trash2 class="w-3.5 h-3.5" />
+          <UiButton variant="destructive" size="sm" @click="bulkDelete(ids, clear)">
+            <Trash2Icon class="w-3.5 h-3.5" />
             Delete ({{ ids.length }})
-          </button>
+          </UiButton>
         </template>
       </DataTable>
     </div>
 
-    <!-- ═══ Empty State (no collection selected) ═══ -->
-    <div v-if="!collection" class="hero text-center py-24">
+    <!-- Empty State -->
+    <div v-if="!collection" class="p-8 text-center">
       <div class="w-20 h-20 rounded-2xl bg-primary border border-primary grid place-items-center mb-5 mx-auto">
-        <Table2 class="w-9 h-9 text-primary" />
+        <Table2Icon class="w-9 h-9 text-primary" />
       </div>
-      <div class="font-semibold text-base-content text-lg mb-1">Select a collection</div>
-      <div class="text-sm text-base-content/55 mb-6 max-w-sm mx-auto">
+      <div class="font-semibold text-foreground text-lg mb-1">Select a collection</div>
+      <div class="text-sm text-foreground mb-6 max-w-sm mx-auto">
         Choose a database and collection from the selectors above to browse and manage your documents
       </div>
-      <a href="/app/collections" class="btn-ghost inline-flex items-center gap-2">
-        <FolderOpen class="w-4 h-4" />
+      <a href="/app/collections" class="UiButton btn-ghost inline-flex items-center gap-2">
+        <FolderOpenIcon class="w-4 h-4" />
         Go to Collections
       </a>
     </div>
 
-    <!-- ═══ Document Form Modal ═══ -->
+    <!-- Document Form Modal -->
     <DocumentFormModal
       :visible="showModal"
       :document="editingDoc"
@@ -242,31 +296,31 @@
       @saved="onSaved"
     />
 
-    <!-- ═══ Delete Confirmation Modal ═══ -->
+    <!-- Delete Confirmation Modal -->
     <Teleport to="body">
       <div v-if="deleteTarget" class="fixed inset-0 z-50 flex items-center justify-center p-4" @keydown.escape="deleteTarget = null">
-        <div class="fixed inset-0 bg-base-100/80 backdrop-blur-sm" @click="deleteTarget = null"></div>
+        <div class="fixed inset-0 bg-card backdrop-blur-sm" @click="deleteTarget = null"></div>
         <div class="relative card w-full max-w-sm">
           <div class="flex items-start gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-error border border-error grid place-items-center flex-shrink-0">
-              <AlertTriangle class="w-5 h-5 text-error" />
+            <div class="w-10 h-10 rounded-xl bg-destructive border border-destructive grid place-items-center flex-shrink-0">
+              <AlertTriangleIcon class="w-5 h-5 text-destructive" />
             </div>
             <div>
-              <h3 class="font-bold text-base-content text-sm">Delete Document</h3>
-              <p class="text-xs text-base-content/70 mt-1">
+              <h3 class="font-bold text-foreground text-sm">Delete Document</h3>
+              <p class="text-xs text-foreground mt-1">
                 This will permanently delete
-                <span class="font-mono text-base-content">{{ deleteTarget._id }}</span>.
+                <span class="font-mono text-foreground">{{ deleteTarget._id }}</span>.
                 This action cannot be undone.
               </p>
             </div>
           </div>
           <div class="flex justify-end gap-2">
-            <button class="btn btn-ghost btn-sm" @click="deleteTarget = null">Cancel</button>
-            <button class="btn-sm !bg-error hover:!bg-error" @click="doDelete" :disabled="deleting">
-              <Loader2 v-if="deleting" class="w-3.5 h-3.5 animate-spin" />
-              <Trash2 v-else class="w-3.5 h-3.5" />
+            <UiButton variant="ghost" size="sm" @click="deleteTarget = null">Cancel</UiButton>
+            <UiButton variant="destructive" size="sm" @click="doDelete" :disabled="deleting">
+              <Loader2Icon v-if="deleting" class="w-3.5 h-3.5 animate-spin" />
+              <Trash2Icon v-else class="w-3.5 h-3.5" />
               Delete
-            </button>
+            </UiButton>
           </div>
         </div>
       </div>
@@ -286,6 +340,7 @@ import {
   Columns3, Download, FileJson, FileSpreadsheet, Hash, Link,
   Trash2, X, AlertTriangle, Loader2, Table2,
 } from '@lucide/vue'
+import { UiPageHeader, UiBadge, UiButton, UiInput } from '@/Components/UI'
 
 const api = axios.create({ baseURL: '' })
 const toast = useToast()

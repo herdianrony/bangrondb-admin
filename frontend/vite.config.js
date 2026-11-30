@@ -7,6 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': resolve(import.meta.dirname, 'src'),
+      cn: resolve(import.meta.dirname, 'src/lib/utils.js'),
     },
   },
   server: {

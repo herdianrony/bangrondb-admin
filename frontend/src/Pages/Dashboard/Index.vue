@@ -1,191 +1,159 @@
 <template>
-  <div class="space-y-6">
-    <!-- Header -->
-    <section class="hero bg-base-200 rounded-box border border-base-300 py-8">
-      <div class="hero-content flex-col lg:flex-row lg:justify-between w-full max-w-none px-6 gap-4">
-        <div class="flex items-center gap-4">
-          <div class="grid size-12 place-items-center rounded-box bg-primary text-primary-content">
-            <Box class="size-6" />
-          </div>
-          <div>
-            <h1 class="text-2xl font-bold tracking-tight">Databases</h1>
-            <p class="text-base-content/60 text-sm">Kelola database, koleksi, dan dokumen BangronDB</p>
-          </div>
-        </div>
-        <div class="join">
-          <button class="btn btn-ghost join-item" @click="load">
+  <div class="space-y-5">
+    <UiPageHeader
+      title="Databases"
+      description="Kelola database, koleksi, dan dokumen BangronDB"
+      :icon="BoxIcon"
+    >
+      <template #actions>
+        <div class="flex items-center gap-2">
+          <Button variant="outline" size="sm" @click="load">
             <RefreshCw class="size-4" :class="{ 'animate-spin': loading }" /> Refresh
-          </button>
-          <button class="btn btn-primary join-item" @click="actions.openCreate()">
+          </Button>
+          <Button size="sm" @click="actions.openCreate()">
             <Plus class="size-4" /> New Database
-          </button>
+          </Button>
         </div>
-      </div>
-    </section>
+      </template>
+    </UiPageHeader>
 
     <!-- KPI -->
-    <div class="stats stats-vertical lg:stats-horizontal shadow w-full bg-base-200 border border-base-300">
-      <div class="stat" v-for="k in kpis" :key="k.label">
-        <div class="stat-figure text-primary"><component :is="k.icon" class="size-5" /></div>
-        <div class="stat-title">{{ k.label }}</div>
-        <div class="stat-value text-3xl">{{ k.value }}</div>
-        <div class="stat-desc">live dari API</div>
-      </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Card v-for="k in kpis" :key="k.label" class="relative">
+        <CardHeader class="pb-2">
+          <CardTitle class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+            <component :is="k.icon" class="size-4 text-primary" /> {{ k.label }}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div class="text-3xl font-bold">{{ k.value }}</div>
+          <p class="mt-1 text-xs text-muted-foreground">live dari API</p>
+        </CardContent>
+      </Card>
     </div>
 
     <!-- Session strip -->
-    <div role="alert" class="alert alert-info alert-soft text-sm">
-      <Info class="size-4" />
-      <span>
-        Hi, <b>{{ username }}</b>
-        <span class="badge badge-sm ml-2" :class="{
-          'badge-error': role==='superadmin', 'badge-warning': role==='admin',
-          'badge-info': role==='editor', 'badge-ghost': !['superadmin','admin','editor'].includes(role)
-        }">{{ role }}</span>
-        <span class="text-base-content/60 ml-2">· Login: {{ auth?.login_at ? new Date(auth.login_at*1000).toLocaleString() : '-' }}</span>
-      </span>
-      <a v-if="['admin','superadmin'].includes(role)" href="/permissions" class="btn btn-ghost btn-sm ml-auto">Permissions</a>
-    </div>
+    <Alert variant="info">
+      <Info class="mt-0.5 size-4 shrink-0" />
+      <div class="flex flex-1 flex-wrap items-center gap-2 leading-relaxed">
+        <span>Hi, <b class="text-foreground">{{ username }}</b></span>
+        <Badge :variant="role==='superadmin' ? 'destructive' : role==='admin' ? 'warning' : 'secondary'">{{ role }}</Badge>
+        <span class="text-xs text-muted-foreground">· Login: {{ auth?.login_at ? new Date(auth.login_at*1000).toLocaleString() : '-' }}</span>
+        <a v-if="['admin','superadmin'].includes(role)" href="/permissions" class="ml-auto"><Button variant="ghost" size="xs">Permissions</Button></a>
+      </div>
+    </Alert>
 
-    <div class="grid lg:grid-cols-3 gap-4 items-start">
+    <div class="grid gap-4 lg:grid-cols-3 items-start">
       <!-- Databases -->
-      <section class="card card-bordered bg-base-200 lg:col-span-2">
-        <div class="card-body">
-          <div class="flex items-center justify-between">
-            <h2 class="card-title text-base">Recent Databases</h2>
-            <span class="badge badge-ghost">{{ list.length }}</span>
-          </div>
-
+      <Card class="lg:col-span-2">
+        <CardHeader class="flex flex-row items-center justify-between">
+          <CardTitle>Recent Databases</CardTitle>
+          <Badge variant="secondary">{{ list.length }}</Badge>
+        </CardHeader>
+        <CardContent>
           <div v-if="loading" class="space-y-2">
-            <div v-for="i in 3" :key="i" class="skeleton h-14 w-full"></div>
+            <Skeleton v-for="i in 3" :key="i" class="h-14 w-full" />
           </div>
-          <div v-else-if="!list.length" class="text-center py-10 text-base-content/60">
+          <div v-else-if="!list.length" class="py-10 text-center text-sm text-muted-foreground">
             Belum ada database. Buat database pertama kamu.
           </div>
-          <div v-else class="grid sm:grid-cols-2 gap-3">
-            <div v-for="db in list" :key="db" class="card card-bordered bg-base-100 shadow-sm hover:shadow-lg transition-shadow">
-              <div class="card-body gap-3">
-                <div class="flex items-center gap-2">
-                  <div class="grid size-8 place-items-center rounded-field bg-primary/15 text-primary"><Database class="size-4" /></div>
-                  <a :href="`/databases/${db}`" class="font-semibold hover:underline truncate">{{ db }}</a>
-                  <span class="badge badge-ghost badge-sm ml-auto">.bangron</span>
-                </div>
-                <div class="card-actions justify-end items-center">
-                  <a :href="`/databases/${db}`" class="btn btn-primary btn-xs">Open</a>
-                  <div class="dropdown dropdown-end">
-                    <div tabindex="0" role="button" class="btn btn-ghost btn-xs btn-square" aria-label="Aksi database">
-                      <MoreVertical :size="12" />
-                    </div>
-                    <ul tabindex="0" class="dropdown-content menu bg-base-100 border border-base-300/50 rounded-box z-30 w-44 p-2 shadow-lg">
-                      <li><button @click="actions.openRename(db)"><Pencil :size="12" /> Rename</button></li>
-                      <li><button class="text-error" @click="actions.openDrop(db)"><Trash2 :size="12" /> Drop database</button></li>
-                    </ul>
-                  </div>
-                </div>
+          <div v-else class="grid gap-3 sm:grid-cols-2">
+            <div v-for="db in list" :key="db" class="rounded-lg border border-border bg-background p-4 transition-shadow hover:shadow-md">
+              <div class="flex items-center gap-2">
+                <div class="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary"><Database class="size-4" /></div>
+                <a :href="`/databases/${db}`" class="truncate font-semibold hover:underline">{{ db }}</a>
+                <Badge variant="secondary" class="ml-auto">.bangron</Badge>
+              </div>
+              <div class="mt-4 flex justify-end gap-2">
+                <a :href="`/databases/${db}`"><Button size="xs">Open</Button></a>
+                <DropdownMenu>
+                  <template #trigger><Button variant="ghost" size="xs" class="px-2"><MoreVertical class="size-3" /></Button></template>
+                  <DropdownMenuItem @select="actions.openRename(db)"><Pencil class="size-3.5" /> Rename</DropdownMenuItem>
+                  <DropdownMenuItem class="text-destructive" @select="actions.openDrop(db)"><Trash2 class="size-3.5" /> Drop database</DropdownMenuItem>
+                </DropdownMenu>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </CardContent>
+      </Card>
 
-      <!-- Activity / Drafts / Health / Users -->
       <aside class="space-y-4">
-        <section v-if="['editor','user','author','admin','superadmin'].includes(role)" class="card card-bordered bg-base-200">
-          <div class="card-body">
-            <h2 class="card-title text-base"><FileEdit class="size-4 text-warning" /> My Drafts</h2>
-            <ul class="menu w-full">
-              <li v-for="(d,i) in myDrafts" :key="i">
-                <div class="flex justify-between items-center">
-                  <span class="truncate">{{ d.title || d.name || 'Untitled' }}</span>
-                  <span class="badge badge-warning badge-xs">{{ d.status || 'draft' }}</span>
-                </div>
-              </li>
-              <li v-if="!myDrafts.length"><span class="text-base-content/50 text-xs">No drafts</span></li>
-            </ul>
-          </div>
-        </section>
-
-        <section v-if="['admin','superadmin'].includes(role)" class="card card-bordered bg-base-200">
-          <div class="card-body">
-            <div class="flex items-center justify-between">
-              <h2 class="card-title text-base"><ClipboardList class="size-4 text-success" /> Audit Log</h2>
-              <a href="/audit" class="btn btn-ghost btn-xs">view all</a>
+        <Card v-if="['editor','user','author','admin','superadmin'].includes(role)">
+          <CardHeader><CardTitle class="flex items-center gap-2 text-base"><FileEdit class="size-4 text-warning" /> My Drafts</CardTitle></CardHeader>
+          <CardContent class="space-y-2">
+            <div v-for="(d,i) in myDrafts" :key="i" class="flex items-center justify-between gap-2 text-sm">
+              <span class="truncate">{{ d.title || d.name || 'Untitled' }}</span>
+              <Badge variant="warning">{{ d.status || 'draft' }}</Badge>
             </div>
-            <ul class="timeline timeline-vertical timeline-compact">
-              <li v-for="(log,i) in auditLogs" :key="i">
-                <div class="timeline-start text-xs text-base-content/50">{{ log.time || log.created_at?.slice(11,19) || 'now' }}</div>
-                <div class="timeline-middle"><span class="size-2 rounded-full bg-success"></span></div>
-                <div class="timeline-end timeline-box text-xs">
-                  <code class="text-primary">{{ log.action }}</code> · {{ log.user || log.username || 'system' }}
-                </div>
-                <hr v-if="i < auditLogs.length-1" />
-              </li>
-              <li v-if="!auditLogs.length"><span class="text-base-content/50 text-xs">Belum ada aktivitas.</span></li>
-            </ul>
-          </div>
-        </section>
+            <p v-if="!myDrafts.length" class="text-xs text-muted-foreground">No drafts</p>
+          </CardContent>
+        </Card>
 
-        <!-- System Health (superadmin) – radial-progress + progress -->
-        <section v-if="role==='superadmin' && healthMetrics" class="card card-bordered bg-base-200">
-          <div class="card-body">
-            <h2 class="card-title text-base"><Activity class="size-4 text-success" /> System Health</h2>
-            <div class="flex items-center gap-4">
-              <div class="radial-progress text-success" :style="{ '--value': 82, '--size': '4.5rem', '--thickness': '0.35rem' }" role="progressbar" aria-label="Health score">
-                <span class="text-xs">82%</span>
+        <Card v-if="['admin','superadmin'].includes(role)">
+          <CardHeader class="flex flex-row items-center justify-between">
+            <CardTitle class="flex items-center gap-2 text-base"><ClipboardList class="size-4 text-success" /> Audit Log</CardTitle>
+            <a href="/audit"><Button variant="ghost" size="xs">view all</Button></a>
+          </CardHeader>
+          <CardContent class="space-y-2">
+            <div v-for="(log,i) in auditLogs" :key="i" class="flex items-center justify-between gap-2 border-l-2 border-success pl-3 text-xs">
+              <span class="text-muted-foreground">{{ log.time || log.created_at?.slice(11,19) || 'now' }}</span>
+              <span class="truncate"><code class="text-primary">{{ log.action }}</code> · {{ log.user || log.username || 'system' }}</span>
+            </div>
+            <p v-if="!auditLogs.length" class="text-xs text-muted-foreground">Belum ada aktivitas.</p>
+          </CardContent>
+        </Card>
+
+        <Card v-if="role==='superadmin' && healthMetrics">
+          <CardHeader><CardTitle class="flex items-center gap-2 text-base"><Activity class="size-4 text-success" /> System Health</CardTitle></CardHeader>
+          <CardContent class="space-y-3">
+            <div class="space-y-2 text-xs">
+              <div v-for="m in [{label:'CPU', value: parseInt(healthMetrics.cpu)||0, color:'bg-primary'}, {label:'Memory', value:58, color:'bg-secondary'}]" :key="m.label">
+                <div class="mb-1 flex justify-between"><span>{{ m.label }}</span><span>{{ m.value }}%</span></div>
+                <div class="h-1.5 w-full rounded-full bg-muted"><div :class="m.color" class="h-full rounded-full" :style="{ width: m.value+'%' }"></div></div>
               </div>
-              <ul class="w-full space-y-2 text-xs text-base-content/70">
-                <li>
-                  <div class="flex justify-between"><span>CPU</span><span>{{ healthMetrics.cpu }}</span></div>
-                  <progress class="progress progress-primary w-full h-1.5" :value="parseInt(healthMetrics.cpu) || 0" max="100"></progress>
-                </li>
-                <li>
-                  <div class="flex justify-between"><span>Memory</span><span>{{ healthMetrics.memory }}</span></div>
-                  <progress class="progress progress-secondary w-full h-1.5" value="58" max="100"></progress>
-                </li>
-              </ul>
             </div>
-            <div class="text-xs text-base-content/55">uptime {{ healthMetrics.uptime }} · storage {{ healthMetrics.storage }} · status {{ healthMetrics.status }}</div>
-          </div>
-        </section>
+            <p class="text-xs text-muted-foreground">uptime {{ healthMetrics.uptime }} · storage {{ healthMetrics.storage }} · status {{ healthMetrics.status }}</p>
+          </CardContent>
+        </Card>
 
-        <!-- Recent Users (admin+) – avatar + badge -->
-        <section v-if="['admin','superadmin'].includes(role)" class="card card-bordered bg-base-200">
-          <div class="card-body">
-            <div class="flex items-center justify-between">
-              <h2 class="card-title text-base"><Users class="size-4 text-info" /> Recent Users</h2>
-              <a href="/users" class="btn btn-ghost btn-xs">manage</a>
+        <Card v-if="['admin','superadmin'].includes(role)">
+          <CardHeader class="flex flex-row items-center justify-between">
+            <CardTitle class="flex items-center gap-2 text-base"><Users class="size-4 text-info" /> Recent Users</CardTitle>
+            <a href="/users"><Button variant="ghost" size="xs">manage</Button></a>
+          </CardHeader>
+          <CardContent class="space-y-2">
+            <div v-for="(u,i) in recentUsers" :key="i" class="flex items-center gap-2 text-sm">
+              <div class="grid size-7 shrink-0 place-items-center rounded-full bg-info/20 text-xs text-info">{{ (u.username||'U').slice(0,2).toUpperCase() }}</div>
+              <span class="truncate text-xs">{{ u.username }}</span>
+              <Badge variant="secondary" class="ml-auto">{{ u.role }}</Badge>
             </div>
-            <ul class="menu w-full">
-              <li v-for="(u,i) in recentUsers" :key="i">
-                <div class="flex items-center gap-2">
-                  <div class="avatar placeholder">
-                    <div class="w-7 h-7 rounded-full bg-info/20 text-info text-xs">{{ (u.username||'U').slice(0,2).toUpperCase() }}</div>
-                  </div>
-                  <span class="truncate text-xs">{{ u.username }}</span>
-                  <span class="badge badge-ghost badge-xs ml-auto">{{ u.role }}</span>
-                </div>
-              </li>
-              <li v-if="!recentUsers.length"><span class="text-base-content/50 text-xs">Belum ada user terbaru.</span></li>
-            </ul>
-          </div>
-        </section>
+            <p v-if="!recentUsers.length" class="text-xs text-muted-foreground">Belum ada user terbaru.</p>
+          </CardContent>
+        </Card>
       </aside>
     </div>
 
-    <footer class="footer footer-center text-xs text-base-content/50 border-t border-base-300 pt-3">
-      <aside>Bangron Studio v2.3 Clarity • RBAC user→role→resource→action</aside>
+    <footer class="border-t border-border pt-3 text-center text-xs text-muted-foreground">
+      Bangron Studio v2.3 Clarity • RBAC user→role→resource→action
     </footer>
   </div>
 </template>
-
 
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import axios from 'axios'
 import { usePage } from '@inertiajs/vue3'
 import { useDatabaseActions } from '@/composables/useDatabaseActions'
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Skeleton } from '@/components/ui/skeleton'
+import { DropdownMenu, DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import { UiPageHeader, UiBadge } from '@/Components/UI'
+
 import { 
-  Box, Database, Plus, RefreshCw, ExternalLink, Pencil, Trash2, X, Zap, FolderOpen, FileText, MoreVertical,
+  Box as BoxIcon, Database, Plus, RefreshCw, ExternalLink, Pencil, Trash2, X, Zap, FolderOpen, FileText, MoreVertical,
   Users, Shield, KeyRound, Lock, FileEdit, ClipboardList, Activity, Server, Info, AlertTriangle, Clock
 } from '@lucide/vue'
 

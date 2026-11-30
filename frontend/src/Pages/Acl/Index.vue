@@ -1,78 +1,106 @@
 <template>
   <div class="space-y-5">
-    <!-- Auth / JWT login bar -->
-    <div class="card">
-      <div class="flex flex-wrap items-center gap-3 justify-between">
-        <div>
-          <div class="flex items-center gap-2">
-            <Shield :size="20" class="text-primary" />
-            <h2 class="font-bold text-lg">Access Control</h2>
-          </div>
-          <p class="text-xs text-base-content/70">RBAC with field-level rules, row-level filters, JWT, and audit logging</p>
-        </div>
+    <UiPageHeader
+      title="Access Control"
+      description="RBAC with field-level rules, row-level filters, JWT, and audit logging"
+      :icon="ShieldIcon"
+    >
+      <template #badge>
+        <span v-if="authUser" class="badge badge-info">
+          <UserIcon :size="12" class="inline mr-1" />
+          {{ authUser.username || authUser.sub }} · {{ (authUser.roles || []).join(',') }}
+        </span>
+        <span v-else class="badge">guest</span>
+      </template>
+      <template #actions>
         <div class="flex items-center gap-2 text-xs">
-          <span v-if="authUser" class="badge badge-info">
-            <User :size="12" class="inline mr-1" />
-            {{ authUser.username || authUser.sub }} · {{ (authUser.roles||[]).join(',') }}
-          </span>
-          <span v-else class="badge">guest</span>
           <button v-if="authToken" class="btn btn-ghost btn-sm" @click="logout">
-            <LogOut :size="14" class="inline mr-1" /> Logout
+            <LogOutIcon :size="14" class="inline mr-1" /> Logout
+          </button>
+        </div>
+      </template>
+    </UiPageHeader>
+
+    <!-- Auth / JWT login bar -->
+    <UiCard :padding="false">
+      <div class="p-4 border-b border-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-primary/10 border border-primary grid place-items-center">
+            <ShieldIcon class="w-4 h-4 text-primary" />
+          </div>
+          <div>
+            <div class="text-sm font-medium text-foreground">JWT / API Access</div>
+            <div class="text-xs text-muted-foreground">Login and manage access tokens</div>
+          </div>
+        </div>
+        <div class="flex items-end gap-2">
+          <button v-if="authToken" class="btn btn-ghost btn-sm" @click="copyToken" title="Copy token">
+            <CopyIcon :size="14" />
+          </button>
+          <button v-if="authToken" class="btn btn-ghost btn-sm" @click="testMe" title="Test /auth/me">
+            <PlayIcon :size="14" class="inline mr-1" /> /auth/me
           </button>
         </div>
       </div>
 
       <!-- JWT login mini -->
-      <div class="grid md:grid-cols-4 gap-2 mt-3 items-end" v-if="!authToken">
-        <input v-model="loginForm.username" placeholder="username / email" class="input input-sm"/>
-        <input v-model="loginForm.password" type="password" placeholder="password" class="input input-sm"/>
-        <button class="btn btn-sm" @click="doLogin">
-          <LogIn :size="14" class="inline mr-1" /> Sign In
-        </button>
-        <button class="btn btn-ghost btn-sm" @click="doRegister">Register</button>
+      <div v-if="!authToken" class="p-4 grid md:grid-cols-4 gap-2 items-end">
+        <UiInput v-model="loginForm.username" placeholder="username / email" class="input-sm" />
+        <UiInput v-model="loginForm.password" type="password" placeholder="password" class="input-sm" />
+        <UiButton @click="doLogin">
+          <LogInIcon :size="14" class="inline mr-1" />
+          Sign In
+        </UiButton>
+        <UiButton variant="ghost" @click="doRegister">Register</UiButton>
       </div>
-      <div v-else class="text-xs text-base-content/70 mt-2 break-all flex items-center gap-2">
-        <span>Token: {{ authToken.slice(0,60) }}…</span>
-        <button class="btn btn-ghost btn-sm" @click="copyToken" title="Copy token"><Copy :size="14" /></button>
-        <button class="btn btn-ghost btn-sm" @click="testMe" title="Test /auth/me">
-          <Play :size="14" class="inline mr-1" /> /auth/me
-        </button>
+
+      <div v-else class="p-4 text-xs text-foreground break-all flex items-center gap-2">
+        <span>Token: {{ authToken.slice(0, 60) }}…</span>
       </div>
-    </div>
+    </UiCard>
 
     <!-- collection selector + ACL toggle -->
-    <div class="card">
-      <div class="flex flex-wrap gap-3 items-end">
-        <div><label class="block text-xs font-medium text-base-content/60 mb-1.5">DB</label>
-          <input v-model="db" class="input input-sm w-36" placeholder="app"/></div>
-        <div><label class="block text-xs font-medium text-base-content/60 mb-1.5">Collection</label>
-          <input v-model="col" class="input input-sm w-44" placeholder="users"/></div>
-        <button class="btn btn-ghost btn-sm" @click="load">
-          <RefreshCw :size="14" class="inline mr-1" /> Load ACL
-        </button>
-        <button class="btn btn-sm" @click="save">
-          <Save :size="14" class="inline mr-1" /> Save ACL
-        </button>
+    <UiCard :padding="false">
+      <div class="p-4 border-b border-border flex flex-wrap gap-3 items-end">
+        <div class="w-full sm:w-36">
+          <div class="block text-xs font-medium text-foreground mb-1.5">DB</div>
+          <UiInput v-model="db" class="input-sm w-full" placeholder="app" />
+        </div>
+        <div class="w-full sm:w-44">
+          <div class="block text-xs font-medium text-foreground mb-1.5">Collection</div>
+          <UiInput v-model="col" class="input-sm w-full" placeholder="users" />
+        </div>
+        <UiButton @click="load">
+          <RefreshCwIcon :size="14" class="inline mr-1" />
+          Load ACL
+        </UiButton>
+        <UiButton @click="save">
+          <SaveIcon :size="14" class="inline mr-1" />
+          Save ACL
+        </UiButton>
         <label class="flex items-center gap-2 text-sm ml-auto">
-          <input type="checkbox" v-model="acl.enabled"/>
-          <span :class="acl.enabled ? 'text-success' : 'text-base-content/70'">
-            <Lock v-if="acl.enabled" :size="14" class="inline mr-1" />
-            <Unlock v-else :size="14" class="inline mr-1" />
+          <input type="checkbox" v-model="acl.enabled" class="rounded" />
+          <span :class="acl.enabled ? 'text-success' : 'text-foreground'">
             {{ acl.enabled ? 'ACL ON' : 'ACL OFF' }}
           </span>
         </label>
-        <select v-model="acl.default_role" class="bg-base-300/40 border border-base-300/50 rounded-lg px-2 py-1.5 text-xs">
+        <select v-model="acl.default_role" class="bg-accent border border-border rounded-lg px-2 py-1.5 text-xs ml-auto">
           <option v-for="r in Object.keys(acl.roles)" :key="r" :value="r">default: {{ r }}</option>
         </select>
       </div>
-    </div>
+    </UiCard>
 
     <div class="grid lg:grid-cols-3 gap-4">
       <!-- roles matrix -->
       <div class="card lg:col-span-2">
-        <h3 class="font-semibold mb-3">Roles & Permissions</h3>
-        <div class="table-container">
-        <table class="table table-zebra table-sm">
+        <div class="p-4 border-b border-border flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <ShieldIcon :size="20" class="text-primary" />
+            <h3 class="font-semibold">Roles & Permissions</h3>
+          </div>
+        </div>
+        <div class="p-2 overflow-x-auto">
+        <table class="table table-zebra table-sm min-w-full">
           <thead>
             <tr>
               <th class="text-left">Role</th>
@@ -90,45 +118,57 @@
                 <input type="checkbox"
                   :checked="perms.includes('*') || perms.includes(p)"
                   :disabled="perms.includes('*') && p!=='*'"
-                  @change="togglePerm(role,p,$event.target.checked)"/>
+                  @change="togglePerm(role,p,$event.target.checked)"
+                  class="rounded"/>
               </td>
               <td class="text-right">
-                <button class="btn btn-ghost btn-sm text-error" @click="removeRole(role)" title="Remove role"><X :size="14" /></button>
+                <UiButton variant="ghost" size="sm" @click="removeRole(role)" title="Remove role" class="text-destructive px-2">
+                  <XIcon :size="14" />
+                </UiButton>
               </td>
             </tr>
           </tbody>
         </table>
         </div>
-        <div class="flex gap-2 mt-3 items-center">
-          <input v-model="newRole" placeholder="new_role" class="input input-sm w-40"/>
-          <button class="btn-ghost btn-sm" @click="addRole">
-            <Plus :size="14" class="inline mr-1" /> Role
-          </button>
-          <span class="text-xs text-base-content/70 ml-auto">* = all · read=find · create=insert · update · delete</span>
+        <div class="p-4 flex gap-2 items-center border-t border-border">
+          <input v-model="newRole" placeholder="new_role" class="input input-sm w-40" />
+          <UiButton variant="ghost" size="sm" @click="addRole">
+            <PlusIcon :size="14" class="inline mr-1" />
+            Role
+          </UiButton>
+          <span class="text-xs text-foreground ml-auto">* = all · read=find · create=insert · update · delete</span>
         </div>
       </div>
 
       <!-- test + auth -->
       <div class="card space-y-3">
-        <h3 class="font-semibold">Test Access</h3>
-        <input v-model="testRole" placeholder="editor,user" class="input input-sm"/>
-        <select v-model="testAction" class="input input-sm">
-          <option v-for="p in allPerms.filter(x=>x!=='*')" :key="p" :value="p">{{ p }}</option>
-        </select>
-        <div class="grid grid-cols-2 gap-2">
-          <button class="btn btn-sm" @click="testAccess">
-            <Play :size="14" class="inline mr-1" /> Test API
-          </button>
-          <button class="btn-ghost btn-sm" @click="testWithToken">
-            <Key :size="14" class="inline mr-1" /> Test + JWT
-          </button>
+        <div class="p-4 border-b border-border">
+          <h3 class="font-semibold">Test Access</h3>
         </div>
-        <pre class="mockup-code text-xs overflow-auto rounded-box">{{ testResult }}</pre>
-        <div class="text-xs text-base-content/70">
-          Headers used by server:<br/>
-          <code>X-Role: admin,editor</code><br/>
-          <code>X-API-Key: sk_...</code><br/>
-          <code>Authorization: Bearer &lt;jwt&gt;</code>
+        <div class="p-4 space-y-3">
+          <div class="flex items-center gap-2">
+            <UiInput v-model="testRole" placeholder="editor,user" class="input-sm" />
+            <UiSelect v-model="testAction" class="input-sm w-40" :options="allPerms.filter(x=>x!=='*').map(p=>({value:p,label:p}))" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <UiButton @click="testAccess">
+              <PlayIcon :size="14" class="inline mr-1" />
+              Test API
+            </UiButton>
+            <UiButton variant="ghost" @click="testWithToken">
+              <KeyIcon :size="14" class="inline mr-1" />
+              Test + JWT
+            </UiButton>
+          </div>
+          <div class="rounded-md border border-border bg-muted p-2 overflow-auto">
+            <pre class="text-xs text-foreground font-mono whitespace-pre-wrap">{{ testResult }}</pre>
+          </div>
+          <div class="text-xs text-foreground">
+            Headers used by server:<br />
+            <code>X-Role: admin,editor</code><br />
+            <code>X-API-Key: sk_...</code><br />
+            <code>Authorization: Bearer &lt;jwt&gt;</code>
+          </div>
         </div>
       </div>
     </div>
@@ -136,50 +176,64 @@
     <!-- field-level allow/deny + row filter -->
     <div class="grid lg:grid-cols-2 gap-4">
       <div class="card">
-        <div class="flex justify-between items-center mb-2">
-          <h3 class="font-semibold">Field-level ACL</h3>
-          <span class="badge badge-warning">allowlist & denylist</span>
+        <div class="p-4 border-b border-border flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <ShieldIcon :size="16" class="text-warning" />
+            <h3 class="font-semibold">Field-level ACL</h3>
+          </div>
+          <UiBadge color="warning" size="sm">allowlist & denylist</UiBadge>
         </div>
-        <div v-for="role in Object.keys(acl.roles)" :key="role" class="mb-4 border border-base-300/50 rounded-xl p-3">
-          <div class="flex justify-between items-center mb-2">
-            <b class="text-primary">{{ role }}</b>
-            <select :value="getFieldMode(role)" @change="setFieldMode(role, $event.target.value)"
-              class="bg-base-300/40 border border-base-300/50 rounded px-2 py-1 text-xs">
-              <option value="deny">Deny list (default allow)</option>
-              <option value="allow">Allow list (default deny)</option>
-            </select>
+        <div class="p-4">
+          <div v-for="role in Object.keys(acl.roles)" :key="role" class="mb-4 border border-border rounded-xl p-3">
+            <div class="flex justify-between items-center mb-2">
+              <b class="text-primary">{{ role }}</b>
+              <select :value="getFieldMode(role)" @change="setFieldMode(role, $event.target.value)"
+                class="bg-accent border border-border rounded px-2 py-1 text-xs">
+                <option value="deny">Deny list (default allow)</option>
+                <option value="allow">Allow list (default deny)</option>
+              </select>
+            </div>
+            <div v-for="(mode, field) in getFieldRules(role)" :key="field" class="flex gap-2 mb-1 items-center">
+              <input :value="field" disabled class="input input-sm flex-1 opacity-80" />
+              <select :value="mode" @change="setFieldRule(role, field, $event.target.value)"
+                class="bg-accent border border-border rounded px-2 py-1 text-xs w-24">
+                <option value="allow">allow</option>
+                <option value="deny">deny</option>
+              </select>
+              <UiButton variant="ghost" size="sm" @click="removeFieldRule(role, field)" title="Remove" class="text-destructive px-2">
+                <XIcon :size="14" />
+              </UiButton>
+            </div>
+            <div class="flex gap-2 mt-2">
+              <input v-model="fieldRuleInput[role]" @keyup.enter="addFieldRule(role,'deny')"
+                placeholder="field.path" class="input input-sm flex-1" />
+              <UiButton variant="ghost" size="sm" @click="addFieldRule(role,'deny')">deny</UiButton>
+              <UiButton variant="ghost" size="sm" @click="addFieldRule(role,'allow')">allow</UiButton>
+            </div>
+            <p class="text-xs text-foreground mt-1.5">
+              {{ Object.keys(getFieldRules(role)).length }} field rules for {{ role }}
+            </p>
           </div>
-          <div v-for="(mode, field) in getFieldRules(role)" :key="field" class="flex gap-2 mb-1 items-center">
-            <input :value="field" disabled class="input input-sm flex-1 opacity-80"/>
-            <select :value="mode" @change="setFieldRule(role, field, $event.target.value)"
-              class="bg-base-300/40 border border-base-300/50 rounded px-2 py-1 text-xs w-24">
-              <option value="allow">allow</option>
-              <option value="deny">deny</option>
-            </select>
-            <button class="btn btn-ghost btn-sm text-error" @click="removeFieldRule(role, field)" title="Remove"><X :size="14" /></button>
-          </div>
-          <div class="flex gap-2 mt-2">
-            <input v-model="fieldRuleInput[role]" @keyup.enter="addFieldRule(role,'deny')"
-              placeholder="field.path" class="input input-sm flex-1"/>
-            <button class="btn-ghost btn-sm text-xs" @click="addFieldRule(role,'deny')">deny</button>
-            <button class="btn-ghost btn-sm text-xs" @click="addFieldRule(role,'allow')">allow</button>
-          </div>
+          <p class="text-xs text-foreground">Allowlist mode: only explicitly allowed fields are returned. Deny always overrides allow.</p>
         </div>
-        <p class="text-xs text-base-content/55">Allowlist mode: only explicitly allowed fields are returned. Deny always overrides allow.</p>
       </div>
 
       <div class="card">
-        <h3 class="font-semibold mb-2">Row-level filter</h3>
-        <div v-for="role in Object.keys(acl.roles)" :key="role" class="mb-3">
-          <label class="block text-xs font-medium text-base-content/60 mb-1.5">{{ role }}</label>
-          <textarea :value="JSON.stringify(acl.row_filters?.[role] || {}, null, 2)"
-            @change="setRowFilter(role, $event.target.value)"
-            rows="2" class="input font-mono text-xs"></textarea>
+        <div class="p-4 border-b border-border">
+          <h3 class="font-semibold">Row-level filter</h3>
         </div>
-        <div class="text-xs text-base-content/70">
-          Example:<br/>
-          editor → <code>{"status":{"$ne":"draft"}}</code><br/>
-          user → <code>{"owner_id":"$user.sub"}</code> (supports variables)
+        <div class="p-4 space-y-3">
+          <div v-for="role in Object.keys(acl.roles)" :key="role" class="mb-3">
+            <label class="block text-xs font-medium text-foreground mb-1.5">{{ role }}</label>
+            <textarea :value="JSON.stringify(acl.row_filters?.[role] || {}, null, 2)"
+              @change="setRowFilter(role, $event.target.value)"
+              rows="2" class="input font-mono text-xs"></textarea>
+          </div>
+          <div class="text-xs text-foreground">
+            Example:<br />
+            editor → <code>{"status":{"$ne":"draft"}}</code><br />
+            user → <code>{"owner_id":"$user.sub"}</code> (supports variables)
+          </div>
         </div>
       </div>
     </div>
@@ -187,12 +241,12 @@
     <!-- API keys + Audit -->
     <div class="grid lg:grid-cols-2 gap-4">
       <div class="card">
-        <div class="flex items-center gap-2 mb-2">
-          <Key :size="16" class="text-primary" />
+        <div class="p-4 border-b border-border flex items-center gap-2">
+          <KeyIcon :size="16" class="text-primary" />
           <h3 class="font-semibold">API Keys</h3>
         </div>
-        <div class="table-container">
-          <table class="table table-zebra table-sm table table-zebra table-sm">
+        <div class="p-2 overflow-x-auto">
+          <table class="table table-zebra table-sm min-w-full">
             <thead>
               <tr><th class="text-left">Key</th><th>Roles</th><th></th></tr>
             </thead>
@@ -201,37 +255,39 @@
                 <td class="font-mono">{{ k.key }}</td>
                 <td>{{ (k.roles||[]).join(', ') }}</td>
                 <td class="text-right">
-                  <button @click="acl.api_keys.splice(i,1)" class="btn btn-ghost btn-sm text-error" title="Delete">
-                    <X :size="14" />
-                  </button>
+                  <UiButton variant="ghost" size="sm" @click="acl.api_keys.splice(i,1)" title="Delete" class="text-destructive px-2">
+                    <XIcon :size="14" />
+                  </UiButton>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <div class="flex gap-2 mt-2">
-          <input v-model="newApiKey" placeholder="sk_..." class="input input-sm flex-1"/>
-          <input v-model="newApiRoles" placeholder="roles" class="input input-sm w-32"/>
-          <button class="btn btn-ghost btn-sm" @click="addApiKey">
-            <Plus :size="14" class="inline mr-1" /> Add
-          </button>
-          <button class="btn btn-ghost btn-sm" @click="genApiKey">
-            <RefreshCw :size="14" class="inline mr-1" /> Generate
-          </button>
+        <div class="p-4 flex gap-2 border-t border-border">
+          <input v-model="newApiKey" placeholder="sk_..." class="input input-sm flex-1" />
+          <input v-model="newApiRoles" placeholder="roles" class="input input-sm w-32" />
+          <UiButton variant="ghost" size="sm" @click="addApiKey">
+            <PlusIcon :size="14" class="inline mr-1" />
+            Add
+          </UiButton>
+          <UiButton variant="ghost" size="sm" @click="genApiKey">
+            <RefreshCwIcon :size="14" class="inline mr-1" />
+            Generate
+          </UiButton>
         </div>
       </div>
 
       <div class="card">
-        <div class="flex justify-between items-center mb-2">
+        <div class="p-4 border-b border-border flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <FileText :size="16" class="text-primary" />
+            <FileTextIcon :size="16" class="text-primary" />
             <h3 class="font-semibold">Audit Log</h3>
           </div>
-          <button class="btn btn-ghost btn-sm" @click="loadAudit" title="Refresh">
-            <RefreshCw :size="14" />
-          </button>
+          <UiButton variant="ghost" size="sm" @click="loadAudit" title="Refresh">
+            <RefreshCwIcon :size="14" />
+          </UiButton>
         </div>
-        <div class="table-container max-h-64 overflow-auto text-xs">
+        <div class="p-2 overflow-auto max-h-64 text-xs">
           <table class="table table-zebra table-sm w-full">
             <thead>
               <tr>
@@ -241,16 +297,16 @@
             <tbody>
               <tr v-for="a in audit" :key="a._id">
                 <td>{{ new Date(a.created_at).toLocaleTimeString() }}</td>
-                <td>{{ a.username || a.user_id || 'anon' }}<br><span class="text-base-content/55">{{ (a.roles||[]).join(',') }}</span></td>
+                <td>{{ a.username || a.user_id || 'anon' }}<br><span class="text-xs text-muted-foreground">{{ (a.roles||[]).join(',') }}</span></td>
                 <td class="font-mono">{{ a.action }}</td>
                 <td>{{ a.db }}<span v-if="a.collection">.{{a.collection}}</span></td>
                 <td>
-                  <span :class="a.status==='ok' || a.status==='allowed' ? 'badge badge-success' : a.status==='forbidden' ? 'badge badge-error' : 'badge badge-warning'">
+                  <span class="badge" :class="a.status==='ok' || a.status==='allowed' ? 'badge-success' : a.status==='forbidden' ? 'badge-error' : 'badge-warning'">
                     {{ a.status }}
                   </span>
                 </td>
               </tr>
-              <tr v-if="!audit.length"><td colspan="5" class="hero text-center">No audit logs yet — make a request with X-Role / JWT</td></tr>
+              <tr v-if="!audit.length"><td colspan="5" class="text-center py-4 text-xs text-muted-foreground">No audit logs yet — make a request with X-Role / JWT</td></tr>
             </tbody>
           </table>
         </div>
@@ -258,8 +314,12 @@
     </div>
 
     <details class="card">
-      <summary class="cursor-pointer text-sm text-base-content">View Full ACL JSON</summary>
-      <pre class="mockup-code text-xs overflow-auto rounded-box mt-2">{{ JSON.stringify(acl, null, 2) }}</pre>
+      <summary class="cursor-pointer text-sm text-foreground p-4 border-b border-border">View Full ACL JSON</summary>
+      <div class="p-4">
+        <div class="rounded-md border border-border bg-muted p-2 overflow-auto">
+          <pre class="text-xs text-foreground font-mono whitespace-pre-wrap">{{ JSON.stringify(acl, null, 2) }}</pre>
+        </div>
+      </div>
     </details>
   </div>
 </template>
@@ -269,6 +329,7 @@ import { ref, reactive, onMounted } from 'vue'
 import axios from 'axios'
 import { Shield, User, Lock, Unlock, Plus, X, RefreshCw, Play, Key, FileText, LogIn, LogOut, Copy } from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
+import { UiPageHeader, UiCard, UiBadge, UiButton, UiInput, UiSelect } from '@/Components/UI'
 
 const toast = useToast()
 
