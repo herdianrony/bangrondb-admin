@@ -109,7 +109,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import axios from 'axios'
-import { Wrench, Plus, Download, Upload } from 'lucide-vue-next'
+import { Wrench, Plus, Download, Upload } from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 import { confirm as confirmDialog } from '@/composables/useConfirm'
 

@@ -55,7 +55,7 @@
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-import { Search, Play, Filter, Database, FolderOpen } from 'lucide-vue-next'
+import { Search, Play, Filter, Database, FolderOpen } from '@lucide/vue'
 
 const db = ref('app')
 const col = ref('users')

@@ -27,7 +27,7 @@
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-import { Trash2, RotateCcw, AlertTriangle, Save } from 'lucide-vue-next'
+import { Trash2, RotateCcw, AlertTriangle, Save } from '@lucide/vue'
 const db=ref('app'); const col=ref('users'); const enabled=ref(true)
 const filter=ref('{ "username": "johndoe" }')
 const filter2=ref('{ "status": "banned" }')

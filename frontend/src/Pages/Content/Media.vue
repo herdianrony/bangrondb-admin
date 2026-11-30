@@ -56,7 +56,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
-import { Image as ImageIcon, Upload, FileText } from 'lucide-vue-next'
+import { Image as ImageIcon, Upload, FileText } from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 import { confirm as confirmDialog } from '@/composables/useConfirm'
 

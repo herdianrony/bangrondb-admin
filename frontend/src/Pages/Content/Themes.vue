@@ -67,7 +67,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
-import { Palette, ExternalLink } from 'lucide-vue-next'
+import { Palette, ExternalLink } from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 
 const toast = useToast()

@@ -162,7 +162,7 @@ import { confirm as confirmDialog } from '@/composables/useConfirm'
 import {
   Database, Search, Plus, ArrowLeft, RefreshCw, Filter,
   Columns3, Hash, Trash2, X, AlertTriangle, Loader2,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 const page = usePage()
 const db = computed(() => page.props.db || '')

@@ -70,7 +70,7 @@ import axios from 'axios'
 import {
   RefreshCw, Inbox, Box, Calendar, FileText, Users, ShoppingCart,
   Activity, Settings, Play, Trash2, Check
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 import { confirm as confirmDialog } from '@/composables/useConfirm'
 

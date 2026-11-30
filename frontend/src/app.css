@@ -1,24 +1,53 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: bangron --default, light;
+}
+@plugin "daisyui/theme" {
+  name: "bangron";
+  default: true;
+  color-scheme: dark;
+  --color-base-100: oklch(19% 0.02 270);
+  --color-base-200: oklch(23% 0.02 270);
+  --color-base-300: oklch(29% 0.02 270);
+  --color-base-content: oklch(90% 0.01 270);
+  --color-primary: oklch(63% 0.19 277);
+  --color-primary-content: oklch(99% 0.01 277);
+  --color-secondary: oklch(65% 0.18 310);
+  --color-secondary-content: oklch(99% 0.01 310);
+  --color-accent: oklch(80% 0.13 195);
+  --color-accent-content: oklch(19% 0.02 195);
+  --color-neutral: oklch(28% 0.02 270);
+  --color-neutral-content: oklch(90% 0.01 270);
+  --color-info: oklch(75% 0.12 230);
+  --color-info-content: oklch(19% 0.02 230);
+  --color-success: oklch(75% 0.15 155);
+  --color-success-content: oklch(19% 0.02 155);
+  --color-warning: oklch(82% 0.14 85);
+  --color-warning-content: oklch(20% 0.03 85);
+  --color-error: oklch(68% 0.19 25);
+  --color-error-content: oklch(98% 0.01 25);
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --radius-selector: 1rem;
+}
 
 :root {
   color-scheme: dark;
   --sidebar-w: 260px;
-  --border-subtle: oklch(var(--bc) / 0.08);
+  --border-subtle: color-mix(in oklch, var(--color-base-content) 8%, transparent);
 }
 
-* { scrollbar-width: thin; scrollbar-color: oklch(var(--bc) / 0.2) transparent; }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in oklch, var(--color-base-content) 20%, transparent) transparent; }
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: oklch(var(--bc) / 0.2); border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: oklch(var(--bc) / 0.35); }
+::-webkit-scrollbar-thumb { background: color-mix(in oklch, var(--color-base-content) 20%, transparent); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in oklch, var(--color-base-content) 35%, transparent); }
 
 body {
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background: oklch(var(--b1));
-  color: oklch(var(--bc));
+  background: var(--color-base-100);
+  color: var(--color-base-content);
 }
 
 /* ── Surface & Cards (DaisyUI tokens) ── */
@@ -35,16 +64,16 @@ body {
 
 /* ── Buttons: DaisyUI provides .btn, .btn-sm, .btn-ghost ── */
 .btn {
-  background-color: oklch(var(--p));
-  border-color: oklch(var(--p));
-  color: oklch(var(--pc));
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-content);
 }
 .btn:hover {
-  background-color: oklch(var(--p) / 0.88);
-  border-color: oklch(var(--p) / 0.88);
+  background-color: color-mix(in oklch, var(--color-primary) 88%, transparent);
+  border-color: color-mix(in oklch, var(--color-primary) 88%, transparent);
 }
 .btn-ghost-sm {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-btn
+  @apply inline-flex items-center justify-center gap-1.5 rounded-field
          border border-base-300/50 text-base-content/60 hover:text-base-content
          hover:bg-base-300/30 active:scale-[0.97] transition-all duration-150
          text-xs px-2.5 py-1.5;
@@ -55,9 +84,9 @@ body {
 /* ── Badges: DaisyUI provides .badge and semantic variants ── */
 .badge-danger {
   @apply badge text-[11px];
-  color: oklch(var(--er));
-  background-color: oklch(var(--er) / 0.12);
-  border-color: oklch(var(--er) / 0.25);
+  color: var(--color-error);
+  background-color: color-mix(in oklch, var(--color-error) 12%, transparent);
+  border-color: color-mix(in oklch, var(--color-error) 25%, transparent);
 }
 .badge-violet {
   @apply badge text-[11px];
@@ -104,13 +133,13 @@ body {
   @apply text-[10px] uppercase tracking-[0.1em] text-base-content/40 font-semibold px-3;
 }
 .nav-item {
-  @apply flex items-center gap-3 px-3 py-2 rounded-btn text-[13px] font-medium
+  @apply flex items-center gap-3 px-3 py-2 rounded-field text-[13px] font-medium
          text-base-content/50 hover:text-base-content hover:bg-base-300/30
          transition-all duration-150 mx-0;
 }
 .nav-item.active {
   @apply bg-primary/15 text-primary;
-  box-shadow: inset 0 0 0 1px oklch(var(--p) / 0.25);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-primary) 25%, transparent);
 }
 .nav-item-icon {
   @apply w-[18px] h-[18px] flex-shrink-0;
@@ -124,10 +153,10 @@ body {
   @apply fixed bottom-0 left-0 right-0 z-50 lg:hidden
          bg-base-200/95 backdrop-blur-2xl
          px-2 py-1 flex justify-around items-center;
-  border-top: 1px solid oklch(var(--bc) / 0.08);
+  border-top: 1px solid color-mix(in oklch, var(--color-base-content) 8%, transparent);
 }
 .bottom-nav-item {
-  @apply flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-btn
+  @apply flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-field
          text-base-content/40 text-[10px] font-medium
          active:scale-95 transition-all duration-100;
 }
@@ -187,8 +216,8 @@ body {
   @apply fixed top-4 right-4 z-[100] flex flex-col gap-2;
 }
 .toast {
-  @apply px-4 py-3 rounded-xl text-sm font-medium shadow-2xl
-         animate-slide-in max-w-sm;
+  @apply px-4 py-3 rounded-xl text-sm font-medium shadow-2xl max-w-sm;
+  animation: slideIn 0.2s ease-out;
 }
 .toast-success { @apply bg-success/15 border border-success/30 text-success; }
 .toast-error   { @apply bg-error/15 border border-error/30 text-error; }

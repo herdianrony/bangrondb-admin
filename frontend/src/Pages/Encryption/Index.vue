@@ -60,7 +60,7 @@ $col->saveConfiguration();</pre>
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-import { KeyRound, Lock, Shield, Save, CheckCircle } from 'lucide-vue-next'
+import { KeyRound, Lock, Shield, Save, CheckCircle } from '@lucide/vue'
 
 const db = ref('app'); const col = ref('users')
 const key = ref(''); const fields = ref('email, phone'); const hash = ref(true)

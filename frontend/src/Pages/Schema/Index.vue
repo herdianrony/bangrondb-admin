@@ -124,7 +124,7 @@ import axios from 'axios'
 import SchemaBuilder from '@/Components/SchemaBuilder.vue'
 import { useToast } from '@/composables/useToast'
 import { confirm as confirmDialog } from '@/composables/useConfirm'
-import { Puzzle, FileJson, Check, Save, Code2, ArrowLeftRight } from 'lucide-vue-next'
+import { Puzzle, FileJson, Check, Save, Code2, ArrowLeftRight } from '@lucide/vue'
 
 const toast = useToast()
 

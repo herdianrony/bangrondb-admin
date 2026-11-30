@@ -116,7 +116,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
-import { Blocks, Box, Plus } from 'lucide-vue-next'
+import { Blocks, Box, Plus } from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 import { confirm as confirmDialog } from '@/composables/useConfirm'
 

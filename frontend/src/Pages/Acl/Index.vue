@@ -267,7 +267,7 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import axios from 'axios'
-import { Shield, User, Lock, Unlock, Plus, X, RefreshCw, Play, Key, FileText, LogIn, LogOut, Copy } from 'lucide-vue-next'
+import { Shield, User, Lock, Unlock, Plus, X, RefreshCw, Play, Key, FileText, LogIn, LogOut, Copy } from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 
 const toast = useToast()

@@ -59,7 +59,7 @@
 import { ref, reactive } from 'vue'
 import axios from 'axios'
 import AuthLayout from '@/Layouts/AuthLayout.vue'
-import { Box, User, Lock, Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-vue-next'
+import { Box, User, Lock, Eye, EyeOff, AlertCircle, Loader2 } from '@lucide/vue'
 
 defineOptions({ layout: AuthLayout })
 

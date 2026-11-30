@@ -124,7 +124,7 @@
 <script setup>
 import { ref, reactive, onMounted, computed } from 'vue'
 import axios from 'axios'
-import { Shield as ShieldIcon, Pencil, Trash2, Plus, Save } from 'lucide-vue-next'
+import { Shield as ShieldIcon, Pencil, Trash2, Plus, Save } from '@lucide/vue'
 
 const roles = ref([])
 const permsList = ref([])

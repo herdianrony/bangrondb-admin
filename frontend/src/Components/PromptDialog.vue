@@ -28,7 +28,7 @@
 
 <script setup>
 import { watch, ref, nextTick } from 'vue'
-import { X } from 'lucide-vue-next'
+import { X } from '@lucide/vue'
 import AppModal from '@/Components/AppModal.vue'
 
 const props = defineProps({

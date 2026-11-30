@@ -23,7 +23,7 @@
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-import { Anchor, Code2, RefreshCw } from 'lucide-vue-next'
+import { Anchor, Code2, RefreshCw } from '@lucide/vue'
 const db=ref('app'); const col=ref('users'); const out=ref('[]')
 const hooks=[
   {event:'beforeInsert', desc:'Mutate document before insert', code:"$c->on('beforeInsert', fn($doc)=>[...])"},

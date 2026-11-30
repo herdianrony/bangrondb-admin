@@ -70,7 +70,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
-import { KeyRound, RefreshCw, AlertTriangle, Shield } from 'lucide-vue-next'
+import { KeyRound, RefreshCw, AlertTriangle, Shield } from '@lucide/vue'
 const tokens = ref([])
 const blacklist = ref([])
 async function load(){ const r = await axios.get('/auth/tokens'); tokens.value = r.data.data||[] }

@@ -29,7 +29,7 @@
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-import { Link, Play, Database } from 'lucide-vue-next'
+import { Link, Play, Database } from '@lucide/vue'
 const db=ref('app'); const col=ref('posts'); const localField=ref('author_id'); const foreign=ref('app.users'); const as=ref('author'); const filter=ref('{}')
 const out=ref('[]')
 async function run(){

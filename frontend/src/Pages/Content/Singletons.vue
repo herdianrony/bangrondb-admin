@@ -66,7 +66,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
-import { Settings2, Save, Settings, SlidersHorizontal, Box } from 'lucide-vue-next'
+import { Settings2, Save, Settings, SlidersHorizontal, Box } from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 
 const toast = useToast()

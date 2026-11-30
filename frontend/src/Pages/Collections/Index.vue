@@ -268,7 +268,7 @@ import {
   Layers,
   Search,
   AlertCircle,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 const api = axios.create({ baseURL: '' })
 const toast = useToast()

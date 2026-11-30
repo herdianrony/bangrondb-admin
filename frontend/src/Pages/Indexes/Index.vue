@@ -26,7 +26,7 @@
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-import { Zap, Plus, RefreshCw } from 'lucide-vue-next'
+import { Zap, Plus, RefreshCw } from '@lucide/vue'
 const db=ref('app'); const col=ref('users'); const field=ref('email'); const idxName=ref('')
 const metrics=ref({})
 async function load(){ const r=await axios.get(`/databases/${db.value}/indexes`); metrics.value=r.data }

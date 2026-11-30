@@ -217,7 +217,7 @@ import { useDatabaseActions } from '@/composables/useDatabaseActions'
 import { 
   Box, Database, Plus, RefreshCw, ExternalLink, Pencil, Trash2, X, Zap, FolderOpen, FileText,
   Users, Shield, KeyRound, Lock, FileEdit, ClipboardList, Activity, Server, AlertTriangle, Clock
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 const page = usePage()
 const stats = computed(() => page.props.stats || {})

@@ -21,7 +21,7 @@
 <script setup>
 import { computed } from 'vue'
 import { usePage } from '@inertiajs/vue3'
-import { LayoutDashboard, Users, Shield, KeyRound, LogIn } from 'lucide-vue-next'
+import { LayoutDashboard, Users, Shield, KeyRound, LogIn } from '@lucide/vue'
 
 const page = usePage()
 const currentPath = computed(() => page.url || window.location.pathname)

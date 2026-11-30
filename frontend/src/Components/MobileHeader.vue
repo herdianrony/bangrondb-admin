@@ -15,7 +15,7 @@
 <script setup>
 import { computed } from 'vue'
 import { usePage } from '@inertiajs/vue3'
-import { Menu, Box } from 'lucide-vue-next'
+import { Menu, Box } from '@lucide/vue'
 
 defineEmits(['open'])
 

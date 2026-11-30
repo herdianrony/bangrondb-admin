@@ -305,7 +305,7 @@ import {
   List, Tag,
   Calendar, CalendarClock, Clock, Link,
   Eye, EyeOff, ClipboardCopy, Layers,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 import { confirm as confirmDialog } from '@/composables/useConfirm'
 

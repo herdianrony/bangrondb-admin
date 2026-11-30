@@ -134,7 +134,7 @@ import SchemaForm from '@/Components/SchemaForm.vue'
 import {
   Plus, Pencil, X, Save, FileJson, LayoutGrid, ShieldCheck,
   AlertCircle, AlertTriangle, Loader2, AlignLeft,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 const api = axios.create({ baseURL: '/api' })
 

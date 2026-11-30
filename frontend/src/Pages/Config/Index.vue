@@ -31,7 +31,7 @@
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-import { Settings, Save, RefreshCw } from 'lucide-vue-next'
+import { Settings, Save, RefreshCw } from '@lucide/vue'
 const db=ref('app'); const col=ref('users'); const cfg=ref({})
 const idMode=ref('auto'); const prefix=ref('USR')
 async function load(){ const r=await axios.get(`/databases/${db.value}/collections/${col.value}/config`); cfg.value=r.data }

@@ -148,7 +148,7 @@ import { useToast } from '@/composables/useToast'
 import {
   Database, FolderOpen, FolderPlus, Plus, ExternalLink, Trash2,
   RefreshCw, Hash, Layers, X, AlertCircle, Loader2, ArrowLeft,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 const page = usePage()
 const db = computed(() => page.props.db || '')

@@ -222,7 +222,7 @@ import {
   LayoutTemplate, Download, RefreshCw, Plus, Eye, Send, Undo2, Trash2, Save,
   ArrowUp, ArrowDown, Copy, ChevronDown,
   PanelsTopLeft, TextQuote, Image as ImageIcon, LayoutGrid, Code2, Box
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 import { confirm as confirmDialog } from '@/composables/useConfirm'
 

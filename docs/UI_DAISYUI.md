@@ -1,37 +1,36 @@
-# UI — DaisyUI
+# UI — DaisyUI 5 + Tailwind 4
 
-Frontend Bangron Studio memakai **DaisyUI 4** di atas Tailwind CSS 3.
+Frontend Bangron Studio memakai **Tailwind CSS 4.3** dan **DaisyUI 5.8** (versi terbaru), dengan Inertia.js 3 dan Vue 3.5.
 
 ## Setup
 
-- Dependency: `daisyui@4` (devDependency)
-- `tailwind.config.js`: `plugins: [daisyui]`, tema kustom `bangron` sebagai `darkTheme`
-- `src/app.css`: @tailwind directives + bridge classes memakai token DaisyUI (`--p`, `--b1`, `--bc`, `--b2`, dll.)
+- `postcss.config.js` → `@tailwindcss/postcss` (bukan plugin `tailwindcss` lama)
+- `src/app.css` → `@import "tailwindcss"` + `@plugin "daisyui"` + `@plugin "daisyui/theme"`
+- Tidak ada `tailwind.config.js`: konfigurasi pindah ke CSS (CSS-first config)
 - HTML Inertia: `<html data-theme="bangron">`
+- Ikon: `@lucide/vue` (menggantikan `lucide-vue-next` yang deprecated)
 
 ## Tema `bangron`
 
-Palette gelap:
-- `base-100` `#0f1117`, `base-200` `#161922`, `base-300` `#242836`
-- `primary` `#6366f1`, `secondary` `#a855f7`, `accent` `#22d3ee`
-- semantic: `success`, `warning`, `error`, `info`
+Didefinisikan di `src/app.css` via `@plugin "daisyui/theme"`, color-scheme dark.
+Palette: base `#0f1117`/`#161922`/`#242836`, primary ungu `#6366f1`, secondary `#a855f7`, accent cyan `#22d3ee`, plus semantic `info`/`success`/`warning`/`error`.
 
-Tema `light` juga tersedia; ganti `data-theme` di `backend/src/Inertia/Inertia.php` atau via JS (`document.documentElement.dataset.theme = 'light'`).
+Tema `light` juga tersedia. Ganti lewat `document.documentElement.dataset.theme = 'light'`.
 
-## Class yang dipakai
+## Class
 
-DaisyUI langsung: `btn`, `btn-sm`, `btn-ghost`, `input`, `input-sm`, `badge`, `badge-success`, `badge-warning`, `badge-info`, `badge-ghost`, `rounded-box`, `rounded-btn`.
+DaisyUI langsung: `btn`, `btn-sm`, `btn-ghost`, `input`, `input-sm`, `badge`, `badge-success`, `badge-warning`, `badge-info`, `badge-ghost`, `rounded-box`, `rounded-field`.
 
-Bridge untuk nama lama yang masih dipakai banyak template:
-- `.card` → surface DaisyUI + padding
-- `.card-hover`, `.glass`
-- `.btn-ghost-sm` → tombol ghost ukuran kecil
-- `.badge-danger`, `.badge-violet`
+Bridge untuk nama lama yang masih dipakai template:
+- `.card`, `.card-hover`, `.glass`
+- `.btn-ghost-sm`, `.badge-danger`, `.badge-violet`
 - `.nav-item`, `.nav-group-label`, `.section-label`, `.code-block`, `.toast-*`
 - `.dt-*` (spreadsheet DataTable) tetap dipertahankan
 
-## Catatan
+## Catatan penting
 
-- DaisyUI 4.12 menghasilkan variabel warna **oklch**, bukan `hsl`. Gunakan `oklch(var(--p))`, bukan `hsl(var(--p))`.
-- Perubahan tema/font butuh `npm run build` agar masuk ke `backend/public/build`.
-- Tema publik (`/t/{slug}`) sepenuhnya terpisah dari tema admin dan punya CSS sendiri per folder tema.
+- DaisyUI 5 memakai variabel `--color-primary`, `--color-base-100`, dll. (bukan `--p`/`--b1` seperti v4).
+- `@apply` tidak bisa memakai class komponen (`@apply card`, `@apply badge`). Gunakan utilitas Tailwind atau CSS biasa.
+- Semua perubahan CSS butuh `npm run build` agar masuk ke `backend/public/build`.
+- Tema publik (`/t/{slug}`) terpisah dari tema admin, dengan CSS sendiri per folder tema.
+- Inertia 3 membaca initial page dari `<script data-page="app" type="application/json">`, bukan dari atribut `data-page` pada `#app`.

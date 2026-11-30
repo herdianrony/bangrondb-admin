@@ -36,7 +36,7 @@
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-import { Heart, RefreshCw, HardDrive } from 'lucide-vue-next'
+import { Heart, RefreshCw, HardDrive } from '@lucide/vue'
 const db = ref('app')
 const health = ref({})
 const metrics = ref({})

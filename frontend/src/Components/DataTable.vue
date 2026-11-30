@@ -396,7 +396,7 @@ import {
   ChevronUp, ChevronDown, ChevronsUpDown, ChevronLeft, ChevronRight, ChevronRight as ChevronRightIcon,
   Pencil, Trash2, Check, X, Filter, FileJson, ClipboardCopy, ExternalLink,
   Inbox, Search,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 const props = defineProps({
   columns: { type: Array, default: () => [] },

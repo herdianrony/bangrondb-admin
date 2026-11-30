@@ -285,7 +285,7 @@ import {
   Database, FolderOpen, Search, Plus, ArrowLeft, RefreshCw, Filter,
   Columns3, Download, FileJson, FileSpreadsheet, Hash, Link,
   Trash2, X, AlertTriangle, Loader2, Table2,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 const api = axios.create({ baseURL: '' })
 const toast = useToast()

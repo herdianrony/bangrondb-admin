@@ -43,7 +43,10 @@ class Inertia
             $cssFile = $entry['css'][0] ?? '';
         }
 
-        $pageJson = htmlspecialchars(json_encode($page), ENT_QUOTES, 'UTF-8');
+        $pageJson = htmlspecialchars(json_encode($page, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), ENT_QUOTES, 'UTF-8');
+        // Inertia v3 reads the initial page from a JSON script element.
+        $pageScript = json_encode($page, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $pageScript = str_replace(['<', '>', '&'], ['\\u003c', '\\u003e', '\\u0026'], $pageScript);
 
         // Build CSS link
         $cssTag = $cssFile ? '<link rel="stylesheet" href="/build/' . $cssFile . '">' : '';
@@ -127,6 +130,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;backgrou
     <div class="card-s"></div>
   </div>
 </div>
+<script data-page="app" type="application/json">{$pageScript}</script>
 {$jsTag}
 </body>
 </html>

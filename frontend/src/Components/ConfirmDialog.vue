@@ -21,7 +21,7 @@
 </template>
 
 <script setup>
-import { AlertTriangle } from 'lucide-vue-next'
+import { AlertTriangle } from '@lucide/vue'
 import AppModal from '@/Components/AppModal.vue'
 
 const props = defineProps({

@@ -95,7 +95,7 @@ import SetupLayout from '@/Layouts/SetupLayout.vue'
 import {
   Box, User, Mail, Lock, Rocket, Loader2, CheckCircle,
   ArrowRight, AlertCircle, Shield, Eye, EyeOff, HardDrive
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 defineOptions({ layout: SetupLayout })
 

@@ -241,7 +241,7 @@ import {
   Users, Shield, KeyRound, Lock, ShieldCheck,
   FileEdit, ClipboardList, Activity, Settings, LayoutTemplate, Image as ImageIcon, Settings2, Wrench, Palette, Blocks, Inbox, ShoppingCart,
   Box, Menu, X, Plus, ChevronRight, ChevronDown, Search, LogOut, LogIn
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import ToastContainer from '@/Components/ToastContainer.vue'
 
 const mobileOpen = ref(false)
@@ -409,36 +409,3 @@ const breadcrumb = computed(()=>{
 })
 </script>
 
-<style>
-/* Design System v3 – Clarity */
-@reference "tailwindcss";
-.nav-section { @apply text-[10px] uppercase tracking-wider text-slate-500 px-3 mb-1.5 font-[600]; }
-.nav-group-label { @apply text-[10px] uppercase tracking-wider text-slate-500 px-3; }
-.nav-item { @apply flex items-center gap-2.5 px-3 py-2 mx-1 rounded-xl text-[13px] text-slate-300 hover:bg-white/[0.04] hover:text-white transition-all; }
-.nav-item.active { @apply bg-indigo-500/10 text-indigo-300 border border-indigo-500/15; }
-.nav-item-icon { @apply w-[16px] h-[16px] opacity-80; }
-.card { @apply bg-[#181c25]/90 backdrop-blur border border-white/[0.07] rounded-2xl p-5 shadow-sm; }
-.card-hover { @apply card hover:border-white/[0.12] transition; }
-.btn { @apply px-3.5 py-2 rounded-xl text-[13px] font-[550] bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow hover:opacity-95 active:scale-[0.98] transition; }
-.btn-ghost { @apply px-3 py-2 rounded-xl text-[13px] border border-white/[0.1] text-slate-300 hover:bg-white/[0.04]; }
-.btn-sm { @apply px-3 py-1.5 rounded-xl text-[12px] font-[550] bg-indigo-600 text-white; }
-.btn-ghost-sm { @apply px-2.5 py-1.5 rounded-lg text-[12px] border border-white/[0.1] text-slate-300 hover:bg-white/[0.04]; }
-.input { @apply w-full bg-[#0f131c] border border-white/[0.1] rounded-xl px-3 py-2 text-[13px] text-slate-100 outline-none focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/15; }
-.badge { @apply text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700; }
-.data-table { @apply w-full text-[13px]; }
-.data-table th { @apply text-left text-[11px] uppercase tracking-wider text-slate-500 font-[600] py-2 border-b border-white/[0.07]; }
-.data-table td { @apply py-2.5 border-b border-white/[0.04]; }
-.code-block { @apply bg-black/40 border border-white/[0.06] rounded-xl p-3 text-[11px] font-mono text-indigo-200 overflow-auto; }
-
-/* bottom nav mobile */
-.bottom-nav { @apply fixed lg:hidden bottom-0 inset-x-0 bg-[#141824]/95 backdrop-blur-xl border-t border-white/[0.06] flex justify-around py-1.5 z-40; }
-.bottom-nav-item { @apply flex flex-col items-center text-[10px] text-slate-500 px-3 py-1 rounded-lg; }
-.bottom-nav-item.active { @apply text-indigo-300; }
-.bottom-nav-item svg { @apply w-[18px] h-[18px] mb-0.5; }
-
-/* animations */
-@keyframes fade-in { from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:translateY(0)} }
-.animate-fade-in { animation:fade-in .25s ease-out; }
-@keyframes scale-in { from{opacity:0; transform:scale(.97)} to{opacity:1; transform:scale(1)} }
-.animate-scale-in { animation:scale-in .2s ease-out; }
-</style>

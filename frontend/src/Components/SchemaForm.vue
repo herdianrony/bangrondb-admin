@@ -127,7 +127,7 @@
 <script setup>
 import { reactive, ref, watch, computed } from 'vue'
 import axios from 'axios'
-import { RefreshCw, X, Plus, AlertTriangle, Check, Link } from 'lucide-vue-next'
+import { RefreshCw, X, Plus, AlertTriangle, Check, Link } from '@lucide/vue'
 
 const props = defineProps({
   schema: { type: Object, default: ()=>({}) },

@@ -5,12 +5,12 @@
   "license": "MIT",
   "require": {
     "php": ">=8.1",
-    "monolog/monolog": "^3.10",
-    "firebase/php-jwt": "^7.1",
+    "monolog/monolog": "^3.13",
+    "firebase/php-jwt": "^7.2",
     "ext-pdo_sqlite": "*",
     "ext-openssl": "*",
     "ext-json": "*",
-    "flightphp/core": "^3.18"
+    "flightphp/core": "^3.19"
   },
   "autoload": {
     "psr-4": {
@@ -24,7 +24,7 @@
     }
   },
   "require-dev": {
-    "phpunit/phpunit": "^10"
+    "phpunit/phpunit": "^13.4"
   },
   "scripts": {
     "post-autoload-dump": [

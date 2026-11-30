@@ -126,7 +126,7 @@ import {
   LayoutDashboard, Database, FolderOpen, Users,
   X, Box, Plus, ChevronRight,
   Shield, KeyRound, Lock, ShieldCheck, LogIn, LogOut,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { useDatabaseActions, DB_CHANGED_EVENT } from '@/composables/useDatabaseActions'
 
 const props = defineProps({

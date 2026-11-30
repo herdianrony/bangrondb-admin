@@ -92,7 +92,7 @@
 
 <script setup>
 import { watch, ref, nextTick } from 'vue'
-import { Plus, X, Loader2, Pencil, Trash2, AlertTriangle } from 'lucide-vue-next'
+import { Plus, X, Loader2, Pencil, Trash2, AlertTriangle } from '@lucide/vue'
 import AppModal from '@/Components/AppModal.vue'
 import { useDatabaseActions } from '@/composables/useDatabaseActions'
 

@@ -68,7 +68,7 @@
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
 import { confirm as confirmDialog, prompt as promptDialog } from '@/composables/useConfirm'
-import { Database, Plus, RefreshCw, ExternalLink, Pencil, Trash2 } from 'lucide-vue-next'
+import { Database, Plus, RefreshCw, ExternalLink, Pencil, Trash2 } from '@lucide/vue'
 
 const list = ref([])
 const name = ref('')

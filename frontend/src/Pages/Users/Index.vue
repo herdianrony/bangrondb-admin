@@ -199,7 +199,7 @@ import axios from 'axios'
 import {
   Users as UsersIcon, RefreshCw, Pencil, Trash2, Key, KeyRound,
   Ban, CheckCircle, AlertTriangle, UserPlus
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { useToast } from '@/composables/useToast'
 
 const toast = useToast()
