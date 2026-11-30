@@ -12,11 +12,11 @@
             <p class="text-base-content/60 text-sm">Kelola database, koleksi, dan dokumen BangronDB</p>
           </div>
         </div>
-        <div class="flex gap-2">
-          <button class="btn btn-ghost" @click="load">
+        <div class="join">
+          <button class="btn btn-ghost join-item" @click="load">
             <RefreshCw class="size-4" :class="{ 'animate-spin': loading }" /> Refresh
           </button>
-          <button class="btn btn-primary" @click="actions.openCreate()">
+          <button class="btn btn-primary join-item" @click="actions.openCreate()">
             <Plus class="size-4" /> New Database
           </button>
         </div>
@@ -29,6 +29,7 @@
         <div class="stat-figure text-primary"><component :is="k.icon" class="size-5" /></div>
         <div class="stat-title">{{ k.label }}</div>
         <div class="stat-value text-3xl">{{ k.value }}</div>
+        <div class="stat-desc">live dari API</div>
       </div>
     </div>
 
@@ -69,10 +70,17 @@
                   <a :href="`/databases/${db}`" class="font-semibold hover:underline truncate">{{ db }}</a>
                   <span class="badge badge-ghost badge-sm ml-auto">.bangron</span>
                 </div>
-                <div class="card-actions justify-end">
-                  <a :href="`/databases/${db}`" class="btn btn-ghost btn-xs">Open</a>
-                  <button class="btn btn-ghost btn-xs" @click="actions.openRename(db)" title="Rename"><Pencil class="size-3.5" /></button>
-                  <button class="btn btn-ghost btn-xs text-error" @click="actions.openDrop(db)" title="Delete"><Trash2 class="size-3.5" /></button>
+                <div class="card-actions justify-end items-center">
+                  <a :href="`/databases/${db}`" class="btn btn-primary btn-xs">Open</a>
+                  <div class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-ghost btn-xs btn-square" aria-label="Aksi database">
+                      <MoreVertical :size="12" />
+                    </div>
+                    <ul tabindex="0" class="dropdown-content menu bg-base-100 border border-base-300/50 rounded-box z-30 w-44 p-2 shadow-lg">
+                      <li><button @click="actions.openRename(db)"><Pencil :size="12" /> Rename</button></li>
+                      <li><button class="text-error" @click="actions.openDrop(db)"><Trash2 :size="12" /> Drop database</button></li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
@@ -80,7 +88,7 @@
         </div>
       </section>
 
-      <!-- Activity / Drafts -->
+      <!-- Activity / Drafts / Health / Users -->
       <aside class="space-y-4">
         <section v-if="['editor','user','author','admin','superadmin'].includes(role)" class="card card-bordered bg-base-200">
           <div class="card-body">
@@ -92,7 +100,7 @@
                   <span class="badge badge-warning badge-xs">{{ d.status || 'draft' }}</span>
                 </div>
               </li>
-              <li v-if="!myDrafts.length"><span class="text-base-content/50 text-xs">No drafts 🎉</span></li>
+              <li v-if="!myDrafts.length"><span class="text-base-content/50 text-xs">No drafts</span></li>
             </ul>
           </div>
         </section>
@@ -116,6 +124,51 @@
             </ul>
           </div>
         </section>
+
+        <!-- System Health (superadmin) – radial-progress + progress -->
+        <section v-if="role==='superadmin' && healthMetrics" class="card card-bordered bg-base-200">
+          <div class="card-body">
+            <h2 class="card-title text-base"><Activity class="size-4 text-success" /> System Health</h2>
+            <div class="flex items-center gap-4">
+              <div class="radial-progress text-success" :style="{ '--value': 82, '--size': '4.5rem', '--thickness': '0.35rem' }" role="progressbar" aria-label="Health score">
+                <span class="text-xs">82%</span>
+              </div>
+              <ul class="w-full space-y-2 text-xs text-base-content/70">
+                <li>
+                  <div class="flex justify-between"><span>CPU</span><span>{{ healthMetrics.cpu }}</span></div>
+                  <progress class="progress progress-primary w-full h-1.5" :value="parseInt(healthMetrics.cpu) || 0" max="100"></progress>
+                </li>
+                <li>
+                  <div class="flex justify-between"><span>Memory</span><span>{{ healthMetrics.memory }}</span></div>
+                  <progress class="progress progress-secondary w-full h-1.5" value="58" max="100"></progress>
+                </li>
+              </ul>
+            </div>
+            <div class="text-xs text-base-content/55">uptime {{ healthMetrics.uptime }} · storage {{ healthMetrics.storage }} · status {{ healthMetrics.status }}</div>
+          </div>
+        </section>
+
+        <!-- Recent Users (admin+) – avatar + badge -->
+        <section v-if="['admin','superadmin'].includes(role)" class="card card-bordered bg-base-200">
+          <div class="card-body">
+            <div class="flex items-center justify-between">
+              <h2 class="card-title text-base"><Users class="size-4 text-info" /> Recent Users</h2>
+              <a href="/users" class="btn btn-ghost btn-xs">manage</a>
+            </div>
+            <ul class="menu w-full">
+              <li v-for="(u,i) in recentUsers" :key="i">
+                <div class="flex items-center gap-2">
+                  <div class="avatar placeholder">
+                    <div class="w-7 h-7 rounded-full bg-info/20 text-info text-xs">{{ (u.username||'U').slice(0,2).toUpperCase() }}</div>
+                  </div>
+                  <span class="truncate text-xs">{{ u.username }}</span>
+                  <span class="badge badge-ghost badge-xs ml-auto">{{ u.role }}</span>
+                </div>
+              </li>
+              <li v-if="!recentUsers.length"><span class="text-base-content/50 text-xs">Belum ada user terbaru.</span></li>
+            </ul>
+          </div>
+        </section>
       </aside>
     </div>
 
@@ -132,7 +185,7 @@ import axios from 'axios'
 import { usePage } from '@inertiajs/vue3'
 import { useDatabaseActions } from '@/composables/useDatabaseActions'
 import { 
-  Box, Database, Plus, RefreshCw, ExternalLink, Pencil, Trash2, X, Zap, FolderOpen, FileText,
+  Box, Database, Plus, RefreshCw, ExternalLink, Pencil, Trash2, X, Zap, FolderOpen, FileText, MoreVertical,
   Users, Shield, KeyRound, Lock, FileEdit, ClipboardList, Activity, Server, Info, AlertTriangle, Clock
 } from '@lucide/vue'
 

@@ -2,6 +2,8 @@
 @plugin "daisyui" {
   themes: bangron --default, light;
 }
+
+/* ── Bangron dark theme (default) ────────────────────────────── */
 @plugin "daisyui/theme" {
   name: "bangron";
   default: true;
@@ -26,12 +28,34 @@
   --color-warning-content: oklch(20% 0.03 85);
   --color-error: oklch(68% 0.19 25);
   --color-error-content: oklch(98% 0.01 25);
-  --radius-field: 0.75rem;
+  --radius-field: 0.5rem;
   --radius-box: 1rem;
-  --radius-selector: 1rem;
+  --radius-selector: 0.75rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
   --depth: 1;
   --noise: 0;
+}
+
+/* ── Drawer state variants (collapse sidebar) ────────────────── */
+@custom-variant is-drawer-open (&:where(.is-drawer-open *));
+@custom-variant is-drawer-close (&:where(.is-drawer-close *));
+
+/* ── Global refinements ──────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+::selection {
+  background: color-mix(in oklch, var(--color-primary) 35%, transparent);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-base-300) transparent;
+}
+.menu :where(li > a, li > button:not(.menu-title)) {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.card {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
